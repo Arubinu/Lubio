@@ -793,15 +793,14 @@ class DataSettingsPage extends StatelessWidget {
             children: [
               Text(context.l10n.backupExplain, style: body),
               const SizedBox(height: 12),
-              LimeButton(
-                label: context.l10n.exportBackup,
-                expand: true,
+              _BackupCard(
+                export: true,
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ExportBackupScreen())),
               ),
-              const SizedBox(height: 8),
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ImportBackupScreen())),
-                child: Text(context.l10n.importBackup),
+              const SizedBox(height: 10),
+              _BackupCard(
+                export: false,
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ImportBackupScreen())),
               ),
             ],
           ),
@@ -815,6 +814,29 @@ class DataSettingsPage extends StatelessWidget {
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () async {
+                  if (s.treatments.isNotEmpty || s.intakes.isNotEmpty || s.journal.isNotEmpty) {
+                    final choice = await showDialog<String>(
+                      context: context,
+                      builder: (c) => AlertDialog(
+                        title: Text(context.l10n.demoConfirmTitle),
+                        content: Text(context.l10n.demoConfirmText),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(c), child: Text(context.l10n.cancel)),
+                          TextButton(onPressed: () => Navigator.pop(c, 'backup'), child: Text(context.l10n.backupFirst)),
+                          TextButton(
+                            style: TextButton.styleFrom(foregroundColor: k.mandarin),
+                            onPressed: () => Navigator.pop(c, 'replace'),
+                            child: Text(context.l10n.replace),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (!context.mounted || choice == null) return;
+                    if (choice == 'backup') {
+                      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ExportBackupScreen()));
+                      return;
+                    }
+                  }
                   await s.resetDemo();
                   if (context.mounted) showToast(context, context.l10n.demoLoaded);
                 },
@@ -854,6 +876,56 @@ class DataSettingsPage extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Export or import, with its direction drawn so the two are not confused.
+class _BackupCard extends StatelessWidget {
+  const _BackupCard({required this.export, required this.onTap});
+
+  final bool export;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    return Material(
+      color: export ? k.accent.withValues(alpha: 0.12) : k.chip,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: export ? k.accentText.withValues(alpha: 0.35) : k.border),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              SizedBox(width: 96, child: BackupDirection(export: export, compact: true)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      export ? context.l10n.exportBackup : context.l10n.importBackup,
+                      style: lubioText(14, weight: FontWeight.w600, color: k.text),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      export ? context.l10n.exportDirection : context.l10n.importDirection,
+                      style: lubioText(12, color: k.textSecondary, height: 1.35),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: k.textMuted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

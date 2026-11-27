@@ -112,9 +112,11 @@ class _BlisterViewState extends State<BlisterView> {
                 runSpacing: 8,
                 children: [
                   _Legend(dot: PillDot(color: t.color, size: 10), label: context.l10n.legendTaken),
-                  _Legend(dot: const PillDot(color: PillColor.mandarin, size: 10), label: context.l10n.legendOutside),
+                  _Legend(dot: LateDot(color: t.color, size: 10), label: context.l10n.legendOutside),
                   _Legend(
-                    dot: const PillDot(color: PillColor.cobalt, size: 10),
+                    dot: t.kind == RhythmKind.cyclic
+                        ? const PauseDot(size: 10)
+                        : SizedBox(width: 10, child: Text('—', textAlign: TextAlign.center, style: lubioText(10, color: k.textMuted))),
                     label: t.kind == RhythmKind.cyclic ? context.l10n.legendPause : context.l10n.legendNoDose,
                   ),
                   _Legend(
@@ -232,8 +234,8 @@ class _Well extends StatelessWidget {
 
     final Widget visual = switch (status) {
       CellStatus.taken => PillDot(color: t.color),
-      CellStatus.late => const PillDot(color: PillColor.mandarin),
-      CellStatus.pause => const PillDot(color: PillColor.cobalt, opacity: 0.8),
+      CellStatus.late => LateDot(color: t.color),
+      CellStatus.pause => const PauseDot(),
       CellStatus.today => Container(
         width: 16,
         height: 16,

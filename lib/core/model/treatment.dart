@@ -15,7 +15,45 @@ enum RhythmKind {
   prn,
 }
 
-enum PillColor { lime, cobalt, mandarin, white }
+/// Colour of a pill: one of the presets or any custom colour.
+class PillColor {
+  const PillColor(this.argb, [this.name]);
+
+  /// 0xAARRGGBB.
+  final int argb;
+
+  /// Name of a preset, null for a custom colour.
+  final String? name;
+
+  static const lime = PillColor(0xFFC8F169, 'lime');
+  static const cobalt = PillColor(0xFF4F8BFF, 'cobalt');
+  static const mandarin = PillColor(0xFFFF8A4C, 'mandarin');
+  static const white = PillColor(0xFFE4E7EE, 'white');
+  static const presets = [lime, cobalt, mandarin, white];
+
+  bool get isCustom => name == null;
+
+  /// Preset name, or `#rrggbb`.
+  String toJson() => name ?? '#${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+
+  static PillColor fromJson(String? v) {
+    if (v == null) return lime;
+    if (v.startsWith('#')) {
+      final rgb = int.tryParse(v.substring(1), radix: 16);
+      return rgb == null ? lime : PillColor(0xFF000000 | rgb);
+    }
+    for (final p in presets) {
+      if (p.name == v) return p;
+    }
+    return lime;
+  }
+
+  @override
+  bool operator ==(Object other) => other is PillColor && other.argb == argb && other.name == name;
+
+  @override
+  int get hashCode => Object.hash(argb, name);
+}
 
 /// Id of the treatment linked to the reminders of the prototype.
 const mainTreatmentId = 'main';
@@ -35,6 +73,7 @@ class Treatment {
     this.color = PillColor.lime,
     this.stockCount = 28,
     this.stockPerBox = 28,
+    this.packSize,
     this.stockDate,
     this.toleranceMinutes = 120,
     this.stockAlertDays = 7,
@@ -64,6 +103,10 @@ class Treatment {
   /// Units in stock at [stockDate]; current stock = this minus intakes since.
   final int stockCount;
   final int stockPerBox;
+
+  /// Pills per pack (blister) for non-cyclic treatments, when a box holds
+  /// several packs; null: one pack is one box.
+  final int? packSize;
   final String? stockDate;
 
   /// Window chosen by the user around the planned time (default ± 2 h).
@@ -96,9 +139,11 @@ class Treatment {
     bool clearPrescriptionEnd = false,
     int? prescriptionAlertDays,
     bool? reminders,
+    PillColor? color,
+    String? name,
   }) => Treatment(
     id: id,
-    name: name,
+    name: name ?? this.name,
     alias: alias,
     kind: kind,
     startDate: startDate ?? this.startDate,
@@ -107,9 +152,10 @@ class Treatment {
     intervalDays: intervalDays ?? this.intervalDays,
     minutes: minutes ?? this.minutes,
     minIntervalHours: minIntervalHours,
-    color: color,
+    color: color ?? this.color,
     stockCount: stockCount ?? this.stockCount,
     stockPerBox: stockPerBox ?? this.stockPerBox,
+    packSize: packSize,
     stockDate: stockDate ?? this.stockDate,
     toleranceMinutes: toleranceMinutes,
     stockAlertDays: stockAlertDays ?? this.stockAlertDays,
@@ -129,9 +175,10 @@ class Treatment {
     'intervalDays': intervalDays,
     'minutes': minutes,
     'minIntervalHours': minIntervalHours,
-    'color': color.name,
+    'color': color.toJson(),
     'stockCount': stockCount,
     'stockPerBox': stockPerBox,
+    'packSize': packSize,
     'stockDate': stockDate,
     'toleranceMinutes': toleranceMinutes,
     'stockAlertDays': stockAlertDays,
@@ -151,9 +198,10 @@ class Treatment {
     intervalDays: j['intervalDays'] as int? ?? 2,
     minutes: j['minutes'] as int? ?? 18 * 60,
     minIntervalHours: j['minIntervalHours'] as int? ?? 4,
-    color: PillColor.values.byName(j['color'] as String? ?? 'lime'),
+    color: PillColor.fromJson(j['color'] as String?),
     stockCount: j['stockCount'] as int? ?? 28,
     stockPerBox: j['stockPerBox'] as int? ?? 28,
+    packSize: j['packSize'] as int?,
     stockDate: j['stockDate'] as String?,
     toleranceMinutes: j['toleranceMinutes'] as int? ?? 120,
     stockAlertDays: j['stockAlertDays'] as int? ?? 7,

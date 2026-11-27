@@ -22,13 +22,16 @@ int _offset(Treatment t, DateTime date) => daysBetween(parseDay(t.startDate), da
 const maxPackDays = 42;
 
 /// Length of one pack / display period, in days. Cyclic: active + pause
-/// days. Otherwise one box: [Treatment.stockPerBox] doses, spread over the
-/// rhythm, kept between 1 and 6 weeks so that the grid stays readable.
-int periodLength(Treatment t) => switch (t.kind) {
-  RhythmKind.cyclic => t.activeDays + t.pauseDays,
-  RhythmKind.everyNDays => (t.stockPerBox * t.intervalDays).clamp(7, maxPackDays),
-  _ => t.stockPerBox.clamp(7, maxPackDays),
-};
+/// days. Otherwise one pack ([Treatment.packSize], else the box), spread
+/// over the rhythm, kept between 1 and 6 weeks so the grid stays readable.
+int periodLength(Treatment t) {
+  final pills = t.packSize ?? t.stockPerBox;
+  return switch (t.kind) {
+    RhythmKind.cyclic => t.activeDays + t.pauseDays,
+    RhythmKind.everyNDays => (pills * t.intervalDays).clamp(7, maxPackDays),
+    _ => pills.clamp(7, maxPackDays),
+  };
+}
 
 bool isDoseDay(Treatment t, DateTime date) {
   final d = _offset(t, date);

@@ -46,6 +46,19 @@ class SystemBridge {
     }
   }
 
+  /// Whether a saved file can be opened in another app (Android only).
+  static bool get canOpenDocuments => _android;
+
+  /// Opens a saved file (content:// URI) in the app chosen by the user.
+  static Future<bool> openDocument(String uri, String mimeType) async {
+    if (!_android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('openDocument', {'uri': uri, 'mime': mimeType}) ?? false;
+    } on Exception {
+      return false;
+    }
+  }
+
   /// Hides the app content in the recent apps screen (FLAG_SECURE).
   static Future<void> setSecure(bool on) async {
     if (!_android) return;

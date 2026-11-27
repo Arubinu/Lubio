@@ -17,6 +17,8 @@ import '../export/pdf_report.dart';
 import '../journal/journal_view.dart';
 import '../regularity/regularity_screen.dart';
 import '../supply/supply_sheet.dart';
+import '../../core/platform/system_bridge.dart';
+import '../../shared/pill_color_picker.dart';
 
 String rhythmLabel(L10n l, Treatment t) => switch (t.kind) {
   RhythmKind.cyclic => l.rhythmLabelCyclic(t.activeDays, t.pauseDays, minutesLabel(t.minutes)),
@@ -44,7 +46,18 @@ Future<void> exportPdfReport(BuildContext context) async {
       bytes: bytes,
       mimeType: 'application/pdf',
     );
-    if (uri != null && context.mounted) showToast(context, l.reportSaved);
+    if (uri == null || !context.mounted) return;
+    showToast(
+      context,
+      l.reportSaved,
+      actionLabel: SystemBridge.canOpenDocuments ? l.open : null,
+      onAction: SystemBridge.canOpenDocuments
+          ? () async {
+              final ok = await SystemBridge.openDocument(uri.toString(), 'application/pdf');
+              if (!ok && context.mounted) showToast(context, l.noAppToOpen);
+            }
+          : null,
+    );
   } on Exception {
     if (context.mounted) showToast(context, l.saveFailed);
   }
@@ -174,6 +187,10 @@ class _Details extends StatelessWidget {
           ),
           const SizedBox(height: 8),
         ],
+        Text(l.pillColorChange, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
+        const SizedBox(height: 8),
+        PillColorPicker(value: t.color, onChanged: (c) => s.updateTreatment(t.copyWith(color: c))),
+        const SizedBox(height: 14),
         SheetButton(
           label: l.stockAndPrescription,
           trailing: '›',
@@ -381,30 +398,7 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
         const SizedBox(height: 14),
         Text(l.pillColor, style: label),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            for (final c in PillColor.values)
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Semantics(
-                  selected: _color == c,
-                  button: true,
-                  label: c.name,
-                  child: GestureDetector(
-                    onTap: () => setState(() => _color = c),
-                    child: Container(
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: _color == c ? k.text : Colors.transparent, width: 2),
-                      ),
-                      child: PillDot(color: c, size: 28),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        PillColorPicker(value: _color, onChanged: (c) => setState(() => _color = c)),
         const SizedBox(height: 20),
         LimeButton(label: l.addToPlan, expand: true, onTap: _save),
         const SizedBox(height: 8),

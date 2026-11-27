@@ -18,6 +18,8 @@ import '../backup/backup_screens.dart';
 import '../settings/permission_checklist.dart';
 import '../settings/settings_screen.dart';
 import '../../l10n/l10n.dart';
+import '../../core/schedule/schedule.dart';
+import '../../shared/pill_color_picker.dart';
 
 enum _Rhythm { c21, c24, continuous, other }
 
@@ -41,20 +43,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   PillColor _color = PillColor.lime;
   TimeOfDay _time = const TimeOfDay(hour: 20, minute: 0);
   int? _stock;
+  int _continuousPack = 28;
+  int? _perBox;
   DateTime? _rxEnd;
   bool _reminders = ReminderNotifications.supported;
 
   int get _packLength => switch (_rhythm) {
     _Rhythm.c21 => 28,
     _Rhythm.c24 => 28,
-    _Rhythm.continuous => 28,
+    _Rhythm.continuous => _continuousPack,
     _Rhythm.other => _active + _pause,
   };
 
   (int, int) get _cycle => switch (_rhythm) {
     _Rhythm.c21 => (21, 7),
     _Rhythm.c24 => (24, 4),
-    _Rhythm.continuous => (28, 0),
+    _Rhythm.continuous => (_continuousPack, 0),
     _Rhythm.other => (_active, _pause),
   };
 
@@ -82,6 +86,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _go(int page) {
     FocusScope.of(context).unfocus();
+    // An emptied name comes back as the default one.
+    if (_name.text.trim().isEmpty) _name.text = context.l10n.defaultPillName;
     setState(() => _page = page);
     _controller.animateToPage(page, duration: const Duration(milliseconds: 300), curve: Curves.easeOutCubic);
   }
@@ -103,7 +109,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         minutes: _time.hour * 60 + _time.minute,
         color: _color,
         stockCount: _stock ?? _defaultStock,
-        stockPerBox: active,
+        stockPerBox: _perBox ?? active,
+        packSize: pause == 0 ? active : null,
         stockDate: dayKey(now),
         prescriptionEnd: _rxEnd == null ? null : dayKey(_rxEnd!),
       ),
@@ -317,6 +324,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         },
         style: lubioText(11, color: k.textMuted),
       ),
+      if (_rhythm == _Rhythm.continuous) ...[
+        const SizedBox(height: 10),
+        _StepperRow(
+          label: context.l10n.tabletsPerPack,
+          value: _continuousPack,
+          min: 7,
+          max: maxPackDays,
+          onChanged: (v) => setState(() {
+            _continuousPack = v;
+            _dayInPack = _dayInPack.clamp(1, _packLength);
+          }),
+        ),
+      ],
       if (_rhythm == _Rhythm.other) ...[
         const SizedBox(height: 10),
         _StepperRow(label: context.l10n.activeDays, value: _active, min: 1, max: 90, onChanged: (v) => setState(() => _active = v)),
@@ -340,30 +360,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       const SizedBox(height: 18),
       Text(context.l10n.pillColor, style: label),
       const SizedBox(height: 8),
-      Row(
-        children: [
-          for (final c in PillColor.values)
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: Semantics(
-                selected: _color == c,
-                button: true,
-                label: c.name,
-                child: GestureDetector(
-                  onTap: () => setState(() => _color = c),
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: _color == c ? k.text : Colors.transparent, width: 2),
-                    ),
-                    child: PillDot(color: c, size: 28),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+      PillColorPicker(value: _color, onChanged: (c) => setState(() => _color = c)),
     ]);
   }
 
@@ -395,6 +392,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         onChanged: (v) => setState(() => _stock = v),
       ),
       Text(context.l10n.boxButtonsHint, style: lubioText(11, color: k.textMuted)),
+      const SizedBox(height: 12),
+      _StepperRow(
+        label: context.l10n.tabletsPerBox,
+        value: _perBox ?? _cycle.$1,
+        min: 1,
+        max: 999,
+        bigStep: _cycle.$1,
+        onChanged: (v) => setState(() => _perBox = v),
+      ),
+      Text(context.l10n.obBoxHint, style: lubioText(11, color: k.textMuted)),
       const SizedBox(height: 18),
       Text(context.l10n.prescriptionEndOptional, style: label),
       const SizedBox(height: 6),

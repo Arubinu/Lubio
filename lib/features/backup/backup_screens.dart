@@ -13,6 +13,8 @@ import '../../core/format/format.dart';
 import '../../shared/widgets.dart';
 import '../settings/settings_screen.dart';
 import '../../l10n/l10n.dart';
+import '../../core/notifications/reminder_notifications.dart';
+import '../settings/permission_checklist.dart';
 
 // -----------------------------------------------------------------------------
 // Export
@@ -70,6 +72,8 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
     return SettingsPage(
       title: context.l10n.exportBackup,
       children: [
+        const BackupDirection(export: true),
+        const SizedBox(height: 14),
         Text(
           context.l10n.backupExportIntro,
           style: body,
@@ -276,8 +280,14 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
     setState(() => _busy = true);
     await s.importBackup(_content!);
     if (!mounted) return;
-    Navigator.of(context).popUntil((r) => r.isFirst);
+    final nav = Navigator.of(context)..popUntil((r) => r.isFirst);
     showToast(context, context.l10n.backupImported);
+    // Same as at the end of the first-run tour: if the imported reminders
+    // cannot work yet, show what Android still has to allow.
+    await s.checkPermissions();
+    if (ReminderNotifications.supported && s.remindersEnabled && !s.permissions.essentialOk && nav.mounted) {
+      await showPermissionSheet(nav.context);
+    }
   }
 
   @override
@@ -290,6 +300,8 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
     return SettingsPage(
       title: context.l10n.importBackup,
       children: [
+        const BackupDirection(export: false),
+        const SizedBox(height: 14),
         Text(context.l10n.importIntro, style: body),
         const SizedBox(height: 14),
         SettingsSection(
@@ -332,7 +344,6 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
                         autofillHints: const [AutofillHints.password],
                         keyboardType: TextInputType.visiblePassword,
                         textAlign: TextAlign.center,
-                        textCapitalization: TextCapitalization.characters,
                         autocorrect: false,
                         enableSuggestions: false,
                         style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
@@ -341,6 +352,7 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
                           hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
                           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
                           errorText: _error.isEmpty ? null : _error,
+                          helperText: context.l10n.codeIgnored,
                           filled: true,
                           fillColor: k.inner,
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
@@ -457,6 +469,56 @@ class _Line extends StatelessWidget {
           Expanded(child: Text(label, style: lubioText(13, color: k.textSecondary))),
           Text(value, style: lubioText(13, weight: FontWeight.w600, color: k.text, tabular: true)),
         ],
+      ),
+    );
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Direction of a backup, so that export and import are not confused
+
+/// "This phone -> backup file" (export) or the reverse (import).
+class BackupDirection extends StatelessWidget {
+  const BackupDirection({super.key, required this.export, this.compact = false});
+
+  final bool export;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    Widget end(IconData icon, String label) => Expanded(
+      child: Column(
+        children: [
+          Icon(icon, size: compact ? 22 : 28, color: k.text),
+          if (!compact) ...[
+            const SizedBox(height: 4),
+            Text(label, textAlign: TextAlign.center, style: lubioText(11, color: k.textSecondary)),
+          ],
+        ],
+      ),
+    );
+    final phone = end(Icons.smartphone_rounded, context.l10n.thisPhone);
+    final file = end(Icons.insert_drive_file_outlined, context.l10n.backupFile);
+    return Semantics(
+      label: export
+          ? '${context.l10n.thisPhone} → ${context.l10n.backupFile}'
+          : '${context.l10n.backupFile} → ${context.l10n.thisPhone}',
+      excludeSemantics: true,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: compact ? 8 : 12),
+        decoration: BoxDecoration(
+          color: k.inner,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: k.border),
+        ),
+        child: Row(
+          children: [
+            export ? phone : file,
+            Icon(Icons.arrow_forward_rounded, color: k.accentText),
+            export ? file : phone,
+          ],
+        ),
       ),
     );
   }

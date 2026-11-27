@@ -80,12 +80,24 @@ class PillDot extends StatelessWidget {
   final bool capsule;
   final double opacity;
 
-  static (Color, Color) gradientOf(PillColor c) => switch (c) {
-    PillColor.lime => (const Color(0xFFE3FF9E), const Color(0xFFA8D63E)),
-    PillColor.cobalt => (const Color(0xFF8CB5FF), const Color(0xFF3B73E0)),
-    PillColor.mandarin => (const Color(0xFFFFB78E), const Color(0xFFE56B27)),
-    PillColor.white => (const Color(0xFFFFFFFF), const Color(0xFFB8BDC9)),
-  };
+  static (Color, Color) gradientOf(PillColor c) {
+    switch (c.name) {
+      case 'lime':
+        return (const Color(0xFFE3FF9E), const Color(0xFFA8D63E));
+      case 'cobalt':
+        return (const Color(0xFF8CB5FF), const Color(0xFF3B73E0));
+      case 'mandarin':
+        return (const Color(0xFFFFB78E), const Color(0xFFE56B27));
+      case 'white':
+        return (const Color(0xFFFFFFFF), const Color(0xFFB8BDC9));
+    }
+    // Custom colour: lighter highlight, darker edge.
+    final hsl = HSLColor.fromColor(Color(c.argb));
+    return (
+      hsl.withLightness((hsl.lightness + 0.18).clamp(0, 0.97)).toColor(),
+      hsl.withLightness((hsl.lightness - 0.14).clamp(0.05, 1)).toColor(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +124,39 @@ class PillDot extends StatelessWidget {
 }
 
 /// Pill in a recessed square, as in the hero card and the protocol list.
+/// Dose taken outside the window: the pill with a warning ring, so that it
+/// stays readable whatever the colour of the pill.
+class LateDot extends StatelessWidget {
+  const LateDot({super.key, required this.color, this.size = 16});
+
+  final PillColor color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.all(size * 0.12),
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      border: Border.all(color: context.tokens.mandarin, width: size * 0.14),
+    ),
+    child: PillDot(color: color, size: size * 0.62),
+  );
+}
+
+/// Pause day of a pack: a neutral, flat dot.
+class PauseDot extends StatelessWidget {
+  const PauseDot({super.key, this.size = 14});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(shape: BoxShape.circle, color: context.tokens.textMuted.withValues(alpha: 0.35)),
+  );
+}
+
 class PillTile extends StatelessWidget {
   const PillTile({super.key, required this.color, this.size = 56, this.capsule = false});
 
@@ -483,8 +528,9 @@ class LimeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final k = context.tokens;
+    final enabled = onTap != null;
     return Material(
-      color: k.accent,
+      color: enabled ? k.accent : k.chip,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -494,7 +540,7 @@ class LimeButton extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: lubioText(expand ? 14 : 12, weight: FontWeight.w700, color: LubioColors.ink),
+            style: lubioText(expand ? 14 : 12, weight: FontWeight.w700, color: enabled ? LubioColors.ink : k.textMuted),
           ),
         ),
       ),
@@ -530,10 +576,16 @@ class ChipButton extends StatelessWidget {
   }
 }
 
-void showToast(BuildContext context, String message) {
+void showToast(BuildContext context, String message, {String? actionLabel, VoidCallback? onAction}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message), duration: const Duration(milliseconds: 2800)));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: Duration(milliseconds: onAction == null ? 2800 : 6000),
+        action: onAction == null ? null : SnackBarAction(label: actionLabel ?? '', onPressed: onAction),
+      ),
+    );
 }
 
 /// Section header of each tab: small caps overline + title.

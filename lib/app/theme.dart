@@ -125,12 +125,7 @@ class LubioTokens extends ThemeExtension<LubioTokens> {
     chip: const Color(0x0D0D0E11),
   );
 
-  Color pill(PillColor c) => switch (c) {
-    PillColor.lime => LubioColors.lime,
-    PillColor.cobalt => LubioColors.cobalt,
-    PillColor.mandarin => LubioColors.mandarin,
-    PillColor.white => const Color(0xFFE4E7EE),
-  };
+  Color pill(PillColor c) => Color(c.argb);
 
   @override
   LubioTokens copyWith() => this;

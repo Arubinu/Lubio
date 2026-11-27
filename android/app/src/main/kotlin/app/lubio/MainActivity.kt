@@ -36,6 +36,14 @@ class MainActivity : FlutterFragmentActivity() {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                         result.success(start(intent))
                     }
+                    // Open a file saved by the user (PDF summary) in another app.
+                    "openDocument" -> {
+                        val uri = Uri.parse(call.argument<String>("uri"))
+                        val intent = Intent(Intent.ACTION_VIEW)
+                            .setDataAndType(uri, call.argument<String>("mime"))
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                        result.success(start(intent))
+                    }
                     // App lock on: hide the content in the recent apps
                     // screen (and block screenshots).
                     "setSecure" -> {
