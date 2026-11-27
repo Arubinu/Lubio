@@ -212,6 +212,7 @@ class _Setting extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: lubioText(13, color: k.textSecondary))),
+          const SizedBox(width: 10),
           ChipButton(label: '−', onTap: onMinus),
           Container(
             constraints: const BoxConstraints(minWidth: 124),

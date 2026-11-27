@@ -478,6 +478,7 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
           child: Row(
             children: [
               Expanded(child: Text(l.tabletsPerBox, style: lubioText(13, color: k.textSecondary))),
+              const SizedBox(width: 10),
               ChipButton(label: '−', onTap: _perBox > 1 ? () => setState(() => _perBox--) : null),
               SizedBox(
                 width: 48,

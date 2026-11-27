@@ -34,6 +34,7 @@ class QuantityRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(l.quantityPerDose, style: lubioText(13, color: k.textSecondary))),
+          const SizedBox(width: 10),
           ChipButton(label: '−', onTap: value > _step ? () => onChanged(value - _step) : null),
           Container(
             constraints: const BoxConstraints(minWidth: 104),

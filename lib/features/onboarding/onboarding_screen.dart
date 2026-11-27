@@ -588,6 +588,7 @@ class _StepperRow extends StatelessWidget {
         child: Row(
           children: [
             Expanded(child: Text(label, style: lubioText(13, color: k.textSecondary))),
+            const SizedBox(width: 6),
             if (bigStep != null) btn(context.l10n.minusBox, -bigStep!),
             btn('−', -step),
             Semantics(
