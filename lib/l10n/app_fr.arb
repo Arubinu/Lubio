@@ -1,0 +1,1156 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Lubio",
+  "notifChannelReminders": "Rappels de prise",
+  "notifChannelRemindersDesc": "Rappel à l'heure prévue",
+  "notifChannelFollowUps": "Relances",
+  "notifChannelFollowUpsDesc": "Relances tant que la prise n'est pas validée",
+  "notifChannelConfirmations": "Confirmations",
+  "notifChannelConfirmationsDesc": "Confirmation discrète après validation",
+  "notifChannelSupply": "Stock et ordonnance",
+  "notifChannelSupplyDesc": "Stock bientôt épuisé, fin d'ordonnance proche",
+  "notifActionTaken": "Pris ✓",
+  "notifActionSnooze": "+15 min",
+  "notifReminderBody": "C'est l'heure : {name}",
+  "@notifReminderBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFollowUpBody": "Rappel : {name} n'est pas encore validé.",
+  "@notifFollowUpBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSnoozeBody": "Rappel reporté : {name}",
+  "@notifSnoozeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTestBody": "C'est l'heure de la prise.",
+  "notifTestName": "test",
+  "notifConfirmation": "Prise enregistrée à {time}",
+  "@notifConfirmation": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStockBody": "Stock de « {name} » : environ {days} jours restants (dernier jour couvert : {date}).",
+  "@notifStockBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrescriptionBody": "Ordonnance de « {name} » : fin le {date}. Pensez à prévoir son renouvellement.",
+  "@notifPrescriptionBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Bonsoir",
+  "greetingDay": "Bonjour",
+  "stealthOn": "Mode discret activé : noms masqués",
+  "stealthOff": "Mode discret désactivé",
+  "stealthButton": "Discret",
+  "settings": "Réglages",
+  "alertRemindersBlockedTitle": "Rappels peut-être bloqués",
+  "alertRemindersBlockedText": "Une autorisation Android manque ({done}/3). Touchez pour la valider.",
+  "@alertRemindersBlockedText": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "alertStockTitle": "Stock bas : {name}",
+  "@alertStockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStockEmpty": "Stock épuisé. Touchez pour ajouter une boîte.",
+  "alertStockCovered": "Couvert jusqu'au {date} inclus.",
+  "@alertStockCovered": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRxTitle": "Ordonnance : {name}",
+  "@alertRxTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRxEnded": "Terminée le {date}. Pensez à la renouveler.",
+  "@alertRxEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRxEnding": "Se termine le {date}. Pensez à prévoir son renouvellement.",
+  "@alertRxEnding": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmCycle": "Cycle {active}/{pause}",
+  "@rhythmCycle": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "pause": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmDaily": "Quotidien",
+  "rhythmEveryN": "1 jour sur {n}",
+  "@rhythmEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmOnDemand": "À la demande",
+  "heroPause": "Pause",
+  "heroPauseUntil": "Pause • reprise {date}",
+  "@heroPauseUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "heroTaken": "✓ Validé pour aujourd'hui",
+  "heroPlanned": "Prévu à {time}",
+  "@heroPlanned": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "heroLate": "Non validé • {time}",
+  "@heroLate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "heroWindow": "Fenêtre active • {time}",
+  "@heroWindow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "heroCycleDay": "Cycle J{day} / {length}",
+  "@heroCycleDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "heroDose": "1 comprimé • {rhythm} ({time} ± {window})",
+  "@heroDose": {
+    "placeholders": {
+      "rhythm": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "slideToConfirm": "Glisser pour valider",
+  "quickConfirm": "Validation rapide (1 tap)",
+  "snoozed": "Rappel décalé de 15 minutes ({time})",
+  "@snoozed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "takenAtPrefix": "Pris à ",
+  "viaNotification": " • notification",
+  "inWindow": "Dans votre fenêtre (± {window})",
+  "@inWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "outsideWindow": "Hors de votre fenêtre ({delta})",
+  "@outsideWindow": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Annuler",
+  "noDoseToday": "Aucune prise prévue aujourd'hui.",
+  "noDoseTodayNext": "Aucune prise prévue aujourd'hui. Prochaine plaquette : {date} à {time}.",
+  "@noDoseTodayNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noMainTreatment": "Aucun traitement principal. Ajoutez-en un dans Protocoles.",
+  "today": "Aujourd'hui",
+  "tomorrow": "Demain",
+  "doseRecordedFor": "{name} : prise enregistrée",
+  "@doseRecordedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "everyNBadge": "1 JOUR / {n}",
+  "@everyNBadge": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "toTakePrefix": "À prendre : ",
+  "nextPrefix": "Prochaine : ",
+  "stockBox": "Stock boîte",
+  "stockAlertBadge": "ALERTE",
+  "stockYearsBadge": "+2 ANS",
+  "stockDaysBadge": "{days} J",
+  "@stockDaysBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "stockPerBox": "/ {n} comp.",
+  "@stockPerBox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coversYears": "Couvre plus de deux ans",
+  "coversDays": "{days, plural, =0{Ne couvre aucun jour} =1{Couvre 1 jour} other{Couvre {days} jours}}",
+  "@coversDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onDemandBadge": "Ponctuel",
+  "onDemandWaiting": "Pris à {time} • intervalle choisi jusqu'à {until}",
+  "@onDemandWaiting": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "onDemandAvailable": "Disponible • intervalle choisi : {interval}",
+  "@onDemandAvailable": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "onDemandRecorded": "Enregistré",
+  "onDemandAdd": "+ Prise",
+  "onDemandLogged": "Prise ponctuelle enregistrée",
+  "regularityCardTitle": "Régularité sur 30 jours • détails ›",
+  "streakDays": "  • {n} j sans oubli",
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tabBlister": "Plaquette",
+  "noTreatment": "Aucun traitement",
+  "blisterCyclicTitle": "Plaquette {month} ({cells} alvéoles)",
+  "@blisterCyclicTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
+  "blisterCyclicSubtitle": "{active} actifs + {pause} pause",
+  "@blisterCyclicSubtitle": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "pause": {
+        "type": "int"
+      }
+    }
+  },
+  "blisterEveryNTitle": "Rythme 1 jour sur {n}",
+  "@blisterEveryNTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "blisterEveryNSubtitle": "{doses} prises sur {days} jours",
+  "@blisterEveryNSubtitle": {
+    "placeholders": {
+      "doses": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "blisterDailyTitle": "Suivi quotidien ({days} jours)",
+  "@blisterDailyTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "blisterDailySubtitle": "Prise continue sans interruption",
+  "blisterOverline": "Jumeau numérique",
+  "blisterTitle": "Plaquette & rythmes",
+  "blisterTapHint": "Touchez un jour",
+  "legendTaken": "Pris",
+  "legendOutside": "Hors fenêtre",
+  "legendPause": "Pause",
+  "legendNoDose": "Sans prise",
+  "legendUpcoming": "À venir",
+  "tipLabel": "Astuce : ",
+  "blisterTip": "appuyez sur une alvéole passée ou du jour pour corriger un horaire ou signaler un oubli.",
+  "statusTaken": "pris",
+  "statusLate": "pris hors fenêtre",
+  "statusMissed": "non pris",
+  "statusToday": "aujourd'hui, en attente",
+  "statusPause": "pause",
+  "statusSkip": "sans prise",
+  "statusUpcoming": "à venir",
+  "cellSemantics": "Jour {number}, {date}, {status}",
+  "@cellSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "cellSheetTitle": "Jour {number} • {date}",
+  "@cellSheetTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cellSheetStatus": "Statut : {status}",
+  "@cellSheetStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "markOnTime": "Marquer pris à l'heure ({time})",
+  "@markOnTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayUpdated": "Jour {number} mis à jour",
+  "@dayUpdated": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "takenOtherTime": "Pris à une autre heure…",
+  "undoConfirmation": "Annuler la validation",
+  "undoneToast": "Validation annulée : de nouveau « à prendre »",
+  "backToPending": "Remettre « à prendre »",
+  "remindersRestored": "Rappels du jour rétablis",
+  "notTakenToday": "Non pris aujourd'hui (arrêter les rappels)",
+  "notTakenTodayToast": "Noté : plus de rappel aujourd'hui",
+  "notTaken": "Non pris",
+  "reportTitle": "Synthèse des prises",
+  "reportPeriod": "Du {from} au {to}",
+  "@reportPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportGenerated": "Document généré par Lubio le {date}",
+  "@reportGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDisclaimer": "Établi à partir des saisies de l'utilisateur. Ce document ne constitue pas un avis médical.",
+  "reportPlannedAt": "Heure prévue : {time} (fenêtre ± {window})",
+  "@reportPlannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "reportStats": "{taken} prises validées sur {planned} prévues ({percent} %) • {inWindow} dans la fenêtre • {outside} hors fenêtre • {missed} non prises",
+  "@reportStats": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "inWindow": {
+        "type": "int"
+      },
+      "outside": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "reportColDate": "Date",
+  "reportColStatus": "Statut",
+  "reportColTime": "Heure",
+  "reportColOffset": "Écart",
+  "reportColTags": "Repères",
+  "reportColNote": "Note",
+  "reportOnDemand": "Prises ponctuelles",
+  "reportNoOnDemand": "Aucune prise sur la période.",
+  "reportJournal": "Journal",
+  "reportNoJournal": "Aucune note sur la période.",
+  "reportOnTime": "à l'heure",
+  "reportFileName": "lubio-synthese-{date}.pdf",
+  "@reportFileName": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tabFocus": "Focus",
+  "tabTreatments": "Protocoles",
+  "tabJournal": "Journal",
+  "close": "Fermer",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "journalOverline": "Journal de bord",
+  "journalTitle": "Journal",
+  "journalAdd": "+ Note",
+  "journalEmpty": "Aucune note pour l'instant. Notez ce que vous voulez retenir d'une journée : un symptôme, un oubli, un rendez-vous…",
+  "journalNewEntry": "Nouvelle note",
+  "journalEditEntry": "Modifier la note",
+  "journalDay": "Jour",
+  "journalTags": "Repères",
+  "journalNote": "Note",
+  "journalNoteHint": "Ce que vous voulez retenir…",
+  "journalSaved": "Note enregistrée",
+  "journalDeleted": "Note supprimée",
+  "journalPrivacy": "Le journal reste chiffré sur ce téléphone. Lubio ne l'interprète pas : parlez-en à votre médecin ou à votre pharmacien si besoin.",
+  "journalRecent": "30 derniers jours",
+  "journalTagCount": "{tag} ×{count}",
+  "@journalTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagHeadache": "Maux de tête",
+  "tagNausea": "Nausées",
+  "tagBleeding": "Saignements",
+  "tagSpotting": "Petits saignements",
+  "tagPain": "Douleurs",
+  "tagFatigue": "Fatigue",
+  "tagMood": "Humeur",
+  "tagSleep": "Sommeil",
+  "tagSkin": "Peau",
+  "tagOther": "Autre",
+  "protocolsOverline": "Moteur de rythmes",
+  "protocolsTitle": "Mes protocoles",
+  "protocolsNew": "+ Nouveau",
+  "rhythmLabelCyclic": "Cyclique {active}/{pause} • {time}",
+  "@rhythmLabelCyclic": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "pause": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmLabelDaily": "Quotidien • {time}",
+  "@rhythmLabelDaily": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmLabelEveryN": "1 jour sur {n} • {time}",
+  "@rhythmLabelEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmLabelPrn": "Ponctuel • intervalle {hours} h",
+  "@rhythmLabelPrn": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "pillReminders": "Rappels",
+  "pillNoReminders": "Sans rappel",
+  "pillOnDemand": "Ponctuel",
+  "reportCardTitle": "Synthèse praticien (PDF)",
+  "reportCardSubtitle": "Historique des prises et journal sur 90 jours",
+  "export": "Exporter",
+  "reportSaved": "Synthèse enregistrée",
+  "saveFailed": "L'enregistrement a échoué",
+  "treatmentReminders": "Rappels pour ce traitement",
+  "treatmentRemindersOff": "Les rappels sont désactivés dans les réglages.",
+  "doseTime": "Heure de prise",
+  "stockAndPrescription": "Stock et ordonnance",
+  "viewRegularity": "Voir la régularité",
+  "deleteProtocol": "Supprimer ce protocole",
+  "protocolDeleted": "Protocole supprimé",
+  "newProtocol": "Nouveau protocole",
+  "defaultTreatmentName": "Mon traitement",
+  "protocolAlias": "Protocole #{n}",
+  "@protocolAlias": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "protocolAdded": "« {name} » ajouté",
+  "@protocolAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kindDaily": "Quotidien",
+  "kindEveryOther": "1 jour sur 2",
+  "kindCyclic": "Cyclique (21/7)",
+  "kindOnDemand": "À la demande",
+  "treatmentName": "Nom du traitement",
+  "treatmentNameHint": "Ex. : Magnésium",
+  "rhythmType": "Type de rythme",
+  "pillColor": "Couleur du comprimé",
+  "addToPlan": "Ajouter au planning",
+  "addHint": "Les rappels suivent l'interrupteur général des réglages.",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "themeSystem": "Système",
+  "lockNone": "Pas de verrouillage",
+  "lockDevice": "Verrouillage du téléphone",
+  "lockPin": "Code Lubio",
+  "accentSystem": "Système",
+  "accentLime": "Citron vert",
+  "accentMint": "Menthe",
+  "accentLavender": "Lavande",
+  "accentRose": "Rose",
+  "accentAmber": "Ambre",
+  "hubPermissionMissing": "Une autorisation Android manque pour que les rappels sonnent à l'heure.",
+  "hubFix": "Régler",
+  "reminders": "Rappels",
+  "remindersAndroidOnly": "Disponibles dans l'application Android",
+  "remindersOnSummary": "{count, plural, =1{1 traitement avec rappels} other{{count} traitements avec rappels}}",
+  "@remindersOnSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersOff": "Désactivés",
+  "appearance": "Apparence",
+  "privacy": "Confidentialité",
+  "discreetSuffix": " • discret",
+  "alertsOff": "Alertes désactivées",
+  "alertsOn": "Alertes activées",
+  "alertsCurrent": "{count, plural, =1{1 alerte en cours} other{{count} alertes en cours}}",
+  "@alertsCurrent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "data": "Données",
+  "dataSummary": "Uniquement sur ce téléphone",
+  "about": "À propos",
+  "aboutSummary": "Version 1.0 • logiciel libre, sans publicité",
+  "disclaimer": "Lubio ne fournit aucun avis médical. En cas de doute, consultez la notice, votre pharmacien ou votre médecin.",
+  "stepNotifications": "Notifications",
+  "stepExact": "Heure exacte",
+  "stepBattery": "Batterie",
+  "webNoReminders": "Version web : les rappels programmés ne sont pas disponibles. Installez l'application Android pour des rappels fiables.",
+  "enableReminders": "Activer les rappels",
+  "remindersExplain": "Rappel puis relances à +15, +30 et +60 min tant que la prise n'est pas validée. Aucun rappel les jours de pause.",
+  "remindersPerTreatment": "Par traitement",
+  "remindersAt": "à {time}",
+  "@remindersAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "test": "Tester",
+  "testExplain": "Une notification dans 1 min, puis 2 relances (+1 et +2 min). Fermez l'app, puis appuyez sur « Pris ✓ » depuis la notification. Le test ne compte pas comme une prise.",
+  "testScheduled": "Notification test dans 1 minute",
+  "runTest": "Lancer le test",
+  "theme": "Thème",
+  "accentColor": "Couleur d'accent",
+  "language": "Langue",
+  "languageSystem": "Système",
+  "languageHint": "« Système » suit la langue du téléphone (anglais si elle n'est pas disponible).",
+  "lockDisabled": "Verrouillage désactivé",
+  "lockDeviceOn": "Lubio se verrouille avec votre téléphone",
+  "lockCheckCancelled": "Vérification annulée : rien n'a changé",
+  "pinSaved": "Code enregistré",
+  "lockTitle": "Verrouiller Lubio",
+  "lockNoneSubtitle": "Lubio s'ouvre directement.",
+  "lockDeviceSubtitle": "Empreinte, visage, ou le code du téléphone.",
+  "lockDeviceUnavailable": "Indisponible : aucun verrouillage n'est configuré sur cet appareil.",
+  "lockPinChange": "Touchez pour changer de code.",
+  "lockPinSubtitle": "Un code de 4 ou 6 chiffres, différent de celui du téléphone.",
+  "lockWhenLeaving": "Se verrouille quand on quitte l'app",
+  "lockAtOnce": "Aussitôt",
+  "lockNote": "Le bouton « Pris ✓ » des notifications fonctionne même quand Lubio est verrouillé. Le contenu de l'app est masqué dans l'écran des applications récentes.",
+  "stealthMode": "Mode discret",
+  "stealthTitle": "Masquer le nom des traitements",
+  "stealthSubtitle": "Affiche un alias (« Routine #01 ») dans l'app et les notifications.",
+  "pinChoose": "Choisissez un code",
+  "pinConfirm": "Confirmez le code",
+  "pinChooseHint": "Il vous sera demandé à l'ouverture de Lubio.",
+  "pinConfirmHint": "Tapez-le une seconde fois.",
+  "pinDigits": "{n} chiffres",
+  "@pinDigits": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pinMismatch": "Les deux codes sont différents. Recommencez.",
+  "pinForgetWarning": "Si vous l'oubliez, il faudra effacer les données de Lubio : notez-le en lieu sûr.",
+  "alerts": "Alertes",
+  "supplyAlertsTitle": "Prévenir avant la rupture et la fin d'ordonnance",
+  "supplyAlertsSubtitle": "Une notification à 10 h, et un bandeau dans l'onglet Focus.",
+  "inStock": "{n} en stock",
+  "@inStock": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prescriptionUntil": " • ordonnance jusqu'au {date}",
+  "@prescriptionUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whereData": "Où sont vos données",
+  "whereDataText": "Tout reste sur ce téléphone : pas de compte, pas de serveur, rien n'est envoyé sur Internet. Elles y sont chiffrées. Si vous désinstallez Lubio, elles sont supprimées avec lui : pensez à exporter une sauvegarde avant de changer de téléphone.",
+  "backup": "Sauvegarde",
+  "backupExplain": "Un fichier chiffré par un code, pour retrouver vos données sur un autre appareil.",
+  "exportBackup": "Exporter une sauvegarde",
+  "importBackup": "Importer une sauvegarde",
+  "demoData": "Données d'exemple",
+  "demoExplain": "Remplace vos traitements par ceux de la démonstration.",
+  "demoLoaded": "Données d'exemple chargées",
+  "loadDemo": "Charger les données d'exemple",
+  "eraseAll": "Tout effacer",
+  "eraseExplain": "Traitements, historique, réglages et verrouillage. Le premier tour recommence.",
+  "eraseConfirmTitle": "Tout effacer ?",
+  "eraseConfirmText": "Cette action est définitive.",
+  "eraseAndRestart": "Tout effacer et recommencer",
+  "aboutVersion": "Lubio 1.0",
+  "aboutText": "Rappels de prise de pilule et de traitements. Logiciel libre (licence GPL-3.0), gratuit, sans publicité ni pisteur.",
+  "warning": "Avertissement",
+  "aboutDisclaimer": "Lubio aide à se souvenir des prises que vous avez vous-même décidées avec votre médecin. Il ne donne aucun avis médical et ne remplace ni la notice, ni votre pharmacien, ni votre médecin.",
+  "permissionsGranted": "Autorisations accordées",
+  "permissionsToGrant": "Autorisations à valider",
+  "permissionsSteps": "{done} sur 3 étapes • voir le détail",
+  "@permissionsSteps": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "themeHint": "« Système » suit le mode clair ou sombre de votre téléphone.",
+  "accentHintSystem": "« Système » reprend la couleur de votre fond d'écran (Android 12 et plus). Le bleu (pris) et l'orange (hors fenêtre) gardent toujours leur sens.",
+  "accentHint": "Le bleu (pris) et l'orange (hors fenêtre) gardent toujours leur sens.",
+  "accentSemantics": "Accent {name}",
+  "@accentSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "permTitle": "Rendre les rappels fiables",
+  "permSubtitle": "Android demande votre accord pour chaque étape.",
+  "permWeb": "Les rappels programmés ne sont pas disponibles sur le web. Installez l'application Android pour des rappels fiables.",
+  "permNotifTitle": "Afficher les notifications",
+  "permNotifDenied": "Refusé. Dans l'écran qui s'ouvre, activez « Autoriser les notifications ».",
+  "permNotifHelp": "Android affiche une fenêtre : choisissez « Autoriser ».",
+  "permOpen": "Ouvrir",
+  "permAllow": "Autoriser",
+  "permExactTitle": "Rappels à l'heure exacte",
+  "permExactHelp": "Dans l'écran qui s'ouvre, activez « Autoriser les alarmes et les rappels », puis revenez.",
+  "permBatteryTitle": "Ne pas être mis en veille",
+  "permBatteryHelp": "Évite que le téléphone retarde les rappels pour économiser la batterie. Choisissez « Autoriser » (ou « Sans restriction »).",
+  "permAllReady": "Tout est prêt.",
+  "permEssentialReady": "Les rappels fonctionneront. L'étape 3 reste conseillée.",
+  "permProgress": "{done} étapes sur {total} terminées",
+  "@permProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "permRecommended": "CONSEILLÉ",
+  "permDone": "C'est fait.",
+  "lockedTitle": "Lubio est verrouillé",
+  "lockedEnterCode": "Entrez votre code",
+  "lockedUseDevice": "Utilisez le verrouillage de votre téléphone",
+  "lockedTooMany": "Trop d'essais. Réessayez dans {seconds} s.",
+  "@lockedTooMany": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedWrongCode": "Code incorrect",
+  "lockedForgot": "Code oublié ?",
+  "unlock": "Déverrouiller",
+  "unlockReason": "Déverrouiller Lubio",
+  "forgotTitle": "Code oublié",
+  "forgotText": "Lubio ne garde aucune copie de votre code et n'a pas de compte en ligne : il n'existe aucun moyen de le récupérer.\n\nLa seule solution est d'effacer toutes les données de Lubio sur ce téléphone (traitements, historique, réglages) et de recommencer.",
+  "back": "Retour",
+  "pinDigitsProgress": "{entered} chiffres sur {total}",
+  "@pinDigitsProgress": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "erase": "Effacer",
+  "stockUnits": "{n, plural, =0{comprimé en stock} =1{comprimé en stock} other{comprimés en stock}}",
+  "@stockUnits": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "onDemandTreatment": "Traitement ponctuel",
+  "outOfStock": "Stock épuisé",
+  "coversUntil": "Couvre jusqu'au {date} inclus",
+  "@coversUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "newBox": "J'ai une nouvelle boîte (+{n})",
+  "@newBox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stockNow": "Stock : {n} comprimés",
+  "@stockNow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "correctCount": "Corriger le nombre…",
+  "tabletsInStock": "Comprimés en stock",
+  "warnWhenLeft": "Prévenir quand il reste",
+  "nDays": "{n, plural, =1{1 jour} other{{n} jours}}",
+  "@nDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prescription": "Ordonnance",
+  "prescriptionEnd": "Fin de l'ordonnance",
+  "addEndDate": "Ajouter la date de fin",
+  "endsOn": "Fin le {date}",
+  "@endsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planRenewal": "Pensez à prévoir son renouvellement.",
+  "tapToEdit": "Touchez pour modifier",
+  "removeDate": "Retirer la date",
+  "warn": "Prévenir",
+  "nDaysBefore": "{n, plural, =1{1 jour avant} other{{n} jours avant}}",
+  "@nDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "alertsInAppOnly": "Les alertes sont désactivées dans les réglages : elles ne s'affichent que dans l'app.",
+  "regularity": "Régularité",
+  "nDaysShort": "{n} jours",
+  "@nDaysShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dosesConfirmed": "Prises validées",
+  "noDosePlanned": "Aucune prise prévue sur la période.",
+  "dosesOfPlanned": "{taken} sur {planned} prises prévues (aujourd'hui non compté tant qu'il est en cours)",
+  "@dosesOfPlanned": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "withinWindow": "Dans la fenêtre",
+  "offsetTitle": "Écart à l'heure prévue",
+  "offsetSubtitle": "Prévu à {time} • zone claire : votre fenêtre de ± {window}",
+  "@offsetSubtitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
+  "tapPoint": "Touchez un point pour voir le détail.",
+  "longestStreak": "Plus longue série sans oubli",
+  "nDoses": "{n, plural, =1{1 prise} other{{n} prises}}",
+  "@nDoses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medianOffset": "Écart médian",
+  "fromNotification": "Validées depuis la notification",
+  "dayByDay": "Détail jour par jour",
+  "regularityDisclaimer": "Ces chiffres reprennent vos saisies. Pour toute question sur votre traitement, consultez la notice, votre pharmacien ou votre médecin.",
+  "takenAtOffset": "Pris à {time} ({offset})",
+  "@takenAtOffset": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "fromNotificationSuffix": " • depuis la notification",
+  "chartSemantics": "Graphique des écarts. {inWindow} prises dans la fenêtre, {outside} hors fenêtre, {missed} non prises. Le détail jour par jour est disponible plus bas.",
+  "@chartSemantics": {
+    "placeholders": {
+      "inWindow": {
+        "type": "int"
+      },
+      "outside": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "chartPlanned": "prévu",
+  "saveBackupDialog": "Enregistrer la sauvegarde",
+  "backupSaved": "Sauvegarde enregistrée",
+  "backupExportIntro": "Un fichier chiffré avec tous vos traitements, l'historique, le journal et les réglages, à importer sur un autre téléphone. Le verrouillage de l'app n'en fait pas partie.",
+  "backupCode": "Code de la sauvegarde",
+  "anotherCode": "Un autre",
+  "copy": "Copier",
+  "codeCopied": "Code copié",
+  "codeMinLength": "Au moins {n} caractères",
+  "@codeMinLength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeIgnored": "Les espaces, tirets et majuscules ne comptent pas.",
+  "useGeneratedCode": "Utiliser un code généré",
+  "chooseOwnCode": "Choisir mon propre code",
+  "codeWarning": "Ce code sera demandé à l'import. Lubio ne le conserve pas : sans lui, la sauvegarde ne pourra pas être ouverte.",
+  "codeNoted": "J'ai noté ce code en lieu sûr",
+  "createBackup": "Créer la sauvegarde",
+  "pickBackupDialog": "Choisir la sauvegarde Lubio",
+  "errWrongCode": "Code incorrect.",
+  "errNotBackup": "Ce fichier n'est pas une sauvegarde Lubio.",
+  "errNewerVersion": "Sauvegarde créée par une version plus récente de Lubio : mettez l'app à jour.",
+  "backupImported": "Sauvegarde importée",
+  "importIntro": "Récupérez vos données depuis un fichier exporté par Lubio.",
+  "stepFile": "1. Fichier",
+  "noFileChosen": "Aucun fichier choisi",
+  "choose": "Choisir",
+  "change": "Changer",
+  "stepCode": "2. Code de la sauvegarde",
+  "openBackup": "Ouvrir la sauvegarde",
+  "stepContent": "3. Contenu",
+  "createdOn": "Créée le",
+  "dateAtTime": "{date} à {time}",
+  "@dateAtTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "treatmentsCount": "Traitements",
+  "intakesCount": "Prises enregistrées",
+  "journalCount": "Notes du journal",
+  "importReplaces": "Les données actuelles de ce téléphone seront remplacées. Le verrouillage de l'app est conservé.",
+  "import": "Importer",
+  "replaceAndImport": "Remplacer et importer",
+  "dataErrorTitle": "Données illisibles",
+  "dataErrorText": "Les données de Lubio sont chiffrées avec une clé propre à ce téléphone, et cette clé n'est plus disponible (par exemple après une restauration du système). Vous pouvez importer une sauvegarde, ou tout effacer et recommencer.",
+  "defaultPillName": "Ma pilule",
+  "stepOf": "Étape {step} sur {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "setupTreatment": "Configurer mon traitement",
+  "haveBackup": "J'ai une sauvegarde à importer",
+  "exploreDemo": "Explorer avec des données d'exemple",
+  "start": "Commencer",
+  "continueLabel": "Continuer",
+  "tagline": "Ne plus jamais oublier sa prise.",
+  "welcomeReminderTitle": "Un rappel, un bouton",
+  "welcomeReminderText": "Validez « Pris ✓ » directement depuis la notification, même app fermée.",
+  "welcomeBlisterTitle": "Votre plaquette à l'écran",
+  "welcomeBlisterText": "Chaque alvéole montre ce qui a été pris, en pause ou à venir.",
+  "welcomePrivacyTitle": "Rien ne quitte le téléphone",
+  "welcomePrivacyText": "Pas de compte, pas de serveur, pas de publicité.",
+  "welcomeDisclaimer": "Lubio aide à se souvenir, il ne donne aucun avis médical. En cas de doute, consultez la notice, votre pharmacien ou votre médecin.",
+  "stepN": "Étape {n}",
+  "@stepN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "obTreatmentTitle": "Votre traitement",
+  "obTreatmentSubtitle": "Recopiez ce qui figure sur votre boîte ou votre ordonnance.",
+  "name": "Nom",
+  "packRhythm": "Rythme de la plaquette",
+  "continuous": "Continu",
+  "other": "Autre",
+  "rhythm21": "21 jours de prise, puis 7 jours de pause.",
+  "rhythm24": "24 jours de prise, puis 4 jours de pause.",
+  "rhythmContinuous": "Une prise chaque jour, sans pause.",
+  "rhythmOther": "{active} jours de prise, puis {pause} jours de pause.",
+  "@rhythmOther": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "pause": {
+        "type": "int"
+      }
+    }
+  },
+  "activeDays": "Jours de prise",
+  "pauseDays": "Jours de pause",
+  "whereAreYou": "Où en êtes-vous aujourd'hui ?",
+  "dayOfPack": "Jour de la plaquette",
+  "todayIsBreak": "Aujourd'hui est un jour de pause.",
+  "day1Hint": "Le jour 1 est celui de la première prise de la plaquette.",
+  "obTimeTitle": "Heure et stock",
+  "obTimeSubtitle": "L'heure de votre rappel, et ce qu'il vous reste pour être prévenu à temps.",
+  "pillsLeft": "Comprimés restants (toutes boîtes)",
+  "inStockLabel": "En stock",
+  "boxButtonsHint": "Les boutons « ± boîte » ajoutent ou retirent une plaquette entière.",
+  "prescriptionEndOptional": "Fin de l'ordonnance (facultatif)",
+  "noDate": "Aucune date",
+  "rxWarnHint": "Lubio vous préviendra 14 jours avant, pour avoir le temps de la renouveler.",
+  "obRemindersSubtitle": "Un rappel à {time}, puis des relances tant que la prise n'est pas validée.",
+  "@obRemindersSubtitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "obRemindersWeb": "Sur le web, les rappels ne fonctionnent que lorsque la page est ouverte. Installez l'application Android pour des rappels fiables.",
+  "whatAndroidAsks": "Ce qu'Android va vous demander",
+  "obAppearanceSubtitle": "Vous pourrez la changer à tout moment dans les réglages.",
+  "themeAndColour": "Thème et couleur",
+  "hideTreatmentName": "Masquer le nom du traitement",
+  "stealthObSubtitle": "Affiche « Routine #01 » à la place, dans l'app et les notifications.",
+  "lock": "Verrouillage",
+  "lockObSubtitle": "Empêche d'ouvrir Lubio sans votre empreinte ou un code.",
+  "minusBox": "− boîte",
+  "plusBox": "+ boîte"
+}

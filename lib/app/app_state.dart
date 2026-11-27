@@ -1,0 +1,522 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// App-wide state for the UI. Reads everything from IntakeStore so that a
+// validation made from the notification (background isolate) and one made
+// in the app always end up in the same place.
+
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/backup/backup.dart';
+import '../core/intake/intake_store.dart';
+import '../core/model/journal.dart';
+import '../core/storage/vault.dart';
+import '../l10n/l10n.dart';
+import '../core/lock/app_lock.dart';
+import '../core/model/treatment.dart';
+import '../core/notifications/reminder_notifications.dart';
+import '../core/platform/system_bridge.dart';
+import '../core/schedule/schedule.dart';
+import 'theme.dart';
+
+/// What the reminders need from the system, checked on every resume.
+class Permissions {
+  const Permissions({this.notifications = false, this.exactAlarms = false, this.battery = false});
+
+  final bool notifications;
+  final bool exactAlarms;
+
+  /// Exempt from battery optimisation (recommended, not required).
+  final bool battery;
+
+  /// Required steps done.
+  bool get essentialOk => notifications && exactAlarms;
+  int get done => [notifications, exactAlarms, battery].where((x) => x).length;
+}
+
+enum SupplyKind { stock, prescription }
+
+/// A stock or prescription alert shown in the app.
+class SupplyWarning {
+  const SupplyWarning(this.treatment, this.kind, this.date);
+
+  final Treatment treatment;
+  final SupplyKind kind;
+
+  /// Run-out day (stock) or last day of the prescription.
+  final DateTime date;
+}
+
+class AppState extends ChangeNotifier with WidgetsBindingObserver {
+  AppState([IntakeStore? store]) : _store = store ?? IntakeStore();
+
+  final IntakeStore _store;
+  Timer? _poll;
+
+  bool loaded = false;
+  bool onboarded = true;
+  List<Treatment> treatments = const [];
+  List<IntakeRecord> intakes = const [];
+  List<JournalEntry> journal = const [];
+
+  /// The encrypted data cannot be read on this device (key lost).
+  bool dataError = false;
+  bool stealth = false;
+  ThemeMode themeMode = ThemeMode.system;
+
+  /// 'system' | 'fr' | 'en', and the language it resolves to.
+  String language = 'system';
+  Locale locale = const Locale('fr');
+  AccentChoice accentChoice = AccentChoice.lime;
+  Accent? systemAccent;
+  bool remindersEnabled = false;
+  bool supplyAlerts = true;
+  Permissions permissions = const Permissions();
+  LockMode lockMode = LockMode.none;
+  int lockDelay = 0;
+
+  /// The lock screen covers the app.
+  bool locked = false;
+  bool deviceLockAvailable = false;
+  DateTime? _backgroundAt;
+  bool _authenticating = false;
+  DateTime now = DateTime.now();
+
+  Future<void> start() async {
+    WidgetsBinding.instance.addObserver(this);
+    await _loadSystem();
+    await refresh(reschedule: true);
+    // "Pris ✓" from the notification is handled in a background isolate:
+    // poll so open screens reflect it.
+    _poll = Timer.periodic(const Duration(seconds: 3), (_) => refresh());
+  }
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      // The system unlock prompt itself sends the app to the background.
+      if (!_authenticating) _backgroundAt ??= DateTime.now();
+    }
+    if (state == AppLifecycleState.resumed) {
+      final since = _backgroundAt;
+      _backgroundAt = null;
+      if (lockMode != LockMode.none &&
+          since != null &&
+          DateTime.now().difference(since).inSeconds >= lockDelay) {
+        locked = true;
+        notifyListeners();
+      }
+      // Back from the system settings: permissions or the wallpaper (and so
+      // the system accent) may have changed.
+      _loadSystem().then((_) => refresh(reschedule: true));
+    }
+  }
+
+  Future<void> _loadSystem() async {
+    final colors = await SystemBridge.accentColors();
+    systemAccent = colors == null ? null : Accent(Color(colors.$1), Color(colors.$2));
+    deviceLockAvailable = await AppLock.deviceLockAvailable();
+    await checkPermissions();
+  }
+
+  Future<void> checkPermissions() async {
+    permissions = Permissions(
+      notifications: await ReminderNotifications.notificationsEnabled(),
+      exactAlarms: await ReminderNotifications.exactAlarmsAllowed(),
+      battery: await SystemBridge.isIgnoringBatteryOptimizations(),
+    );
+    notifyListeners();
+  }
+
+  Future<void> refresh({bool reschedule = false}) async {
+    if (reschedule) await ReminderNotifications.rescheduleWindow();
+    try {
+      onboarded = await _store.onboarded();
+      treatments = await _store.treatments();
+      intakes = await _store.intakes();
+      journal = await _store.journal();
+      dataError = false;
+    } on VaultException {
+      dataError = true;
+      loaded = true;
+      notifyListeners();
+      return;
+    }
+    stealth = await _store.stealth();
+    remindersEnabled = await _store.reminderEnabled();
+    supplyAlerts = await _store.supplyAlerts();
+    themeMode = switch (await _store.theme()) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+    accentChoice = AccentChoice.parse(await _store.accent());
+    language = await _store.language();
+    final resolved = resolveLocale(language);
+    if (resolved != locale || !loaded) {
+      locale = resolved;
+      await applyLocale(locale);
+    }
+    final mode = LockMode.parse(await _store.lockMode());
+    if (mode != lockMode || !loaded) {
+      // Locked at launch; content hidden from the recent apps screen.
+      if (!loaded) locked = mode != LockMode.none;
+      await SystemBridge.setSecure(mode != LockMode.none);
+    }
+    lockMode = mode;
+    lockDelay = await _store.lockDelay();
+    now = DateTime.now();
+    loaded = true;
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Queries
+
+  /// System accent is only offered where the system provides one.
+  bool get systemAccentAvailable => systemAccent != null;
+
+  Accent get accent => accentChoice == AccentChoice.system
+      ? (systemAccent ?? AccentChoice.lime.preset!)
+      : accentChoice.preset!;
+
+  Treatment? get main => _first((t) => t.isMain);
+
+  /// First "every N days" treatment, shown in the small bento card.
+  Treatment? get alternate => _first((t) => t.kind == RhythmKind.everyNDays);
+
+  Treatment? get onDemand => _first((t) => t.kind == RhythmKind.prn);
+
+  List<Treatment> get scheduled =>
+      treatments.where((t) => t.kind != RhythmKind.prn).toList();
+
+  Treatment? _first(bool Function(Treatment) test) {
+    for (final t in treatments) {
+      if (test(t)) return t;
+    }
+    return null;
+  }
+
+  String displayName(Treatment t) => stealth ? t.alias : t.name;
+
+  String get today => dayKey(now);
+
+  IntakeRecord? recordFor(Treatment t, String day) {
+    for (final r in intakes) {
+      if (r.treatmentId == t.id && r.day == day && !r.test) return r;
+    }
+    return null;
+  }
+
+  CellStatus statusOn(Treatment t, DateTime date) =>
+      cellStatus(t, date, now, recordFor(t, dayKey(date)));
+
+  Adherence adherenceOf(Treatment t) =>
+      adherence(t, now, (day) => recordFor(t, day));
+
+  List<DosePoint> historyOf(Treatment t, int days) =>
+      doseHistory(t, now, (day) => recordFor(t, day), days: days);
+
+  /// Current stock: stock at stockDate minus the doses taken since.
+  int stockOf(Treatment t) => stockLeft(t, intakes);
+
+  DateTime? runOutDay(Treatment t) => stockRunOutDay(
+    t,
+    now,
+    stockOf(t),
+    takenToday: recordFor(t, today)?.status == IntakeStatus.taken,
+  );
+
+  /// Calendar days (from today) the current stock still covers.
+  int stockDaysLeft(Treatment t) {
+    final d = runOutDay(t);
+    return d == null ? 999 : daysBetween(now, d);
+  }
+
+  bool stockLow(Treatment t) =>
+      t.kind != RhythmKind.prn && stockDaysLeft(t) <= t.stockAlertDays;
+
+  /// Alerts to show in the app (the notification only fires once).
+  List<SupplyWarning> get supplyWarnings {
+    final out = <SupplyWarning>[];
+    final today = dateOnly(now);
+    for (final t in treatments) {
+      if (stockLow(t)) out.add(SupplyWarning(t, SupplyKind.stock, runOutDay(t)!));
+      final rx = prescriptionAlertDay(t);
+      if (rx != null && !today.isBefore(rx)) {
+        out.add(SupplyWarning(t, SupplyKind.prescription, parseDay(t.prescriptionEnd!)));
+      }
+    }
+    return out;
+  }
+
+  IntakeRecord? lastOnDemand(Treatment t) {
+    for (final r in intakes) {
+      if (r.treatmentId == t.id && !r.test) return r;
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Actions
+
+  /// Validates today's dose and cancels its pending reminders.
+  Future<void> takeToday(Treatment t) async {
+    await ReminderNotifications.markTaken(today, IntakeSource.app, treatmentId: t.id);
+    await refresh();
+  }
+
+  Future<void> undoToday(Treatment t) async {
+    await ReminderNotifications.undoTaken(today, treatmentId: t.id);
+    await refresh();
+  }
+
+  Future<void> snoozeToday(Treatment t) => ReminderNotifications.snooze(today, treatmentId: t.id);
+
+  Future<void> logOnDemand(Treatment t) async {
+    await _store.addIntake(
+      IntakeRecord(day: today, takenAt: DateTime.now(), source: IntakeSource.app, treatmentId: t.id),
+      allowMultiple: true,
+    );
+    await refresh();
+  }
+
+  /// Edit of a blister cell: taken at [takenAt], or not taken.
+  ///
+  /// "Not taken" on a past day simply removes the entry (no entry already
+  /// means not taken). On today it is stored, so the reminders of the day
+  /// stop; removing it brings the day back to "to take".
+  Future<void> setCell(Treatment t, DateTime date, {DateTime? takenAt, bool notTaken = false, bool clear = false}) async {
+    final day = dayKey(date);
+    final isToday = daysBetween(now, date) == 0;
+    if (clear || (notTaken && !isToday)) {
+      await _store.removeIntakeFor(day, treatmentId: t.id);
+    } else {
+      await _store.setIntake(
+        IntakeRecord(
+          day: day,
+          takenAt: takenAt ?? DateTime.now(),
+          source: IntakeSource.app,
+          treatmentId: t.id,
+          status: notTaken ? IntakeStatus.missed : IntakeStatus.taken,
+        ),
+      );
+    }
+    // Reminders of the day must follow the edit.
+    await refresh(reschedule: true);
+  }
+
+  Future<void> addTreatment(Treatment t) async {
+    await _store.saveTreatments([...treatments, t]);
+    await refresh(reschedule: true);
+  }
+
+  Future<void> updateTreatment(Treatment t) async {
+    await _store.saveTreatments([for (final x in treatments) x.id == t.id ? t : x]);
+    if (t.isMain) await _store.setReminderMinutes(t.minutes);
+    await refresh(reschedule: true);
+  }
+
+  /// Sets the stock to [units] as of now. Doses already taken today are
+  /// added back because stockLeft() subtracts every dose since stockDate.
+  Future<void> setStock(Treatment t, int units) async {
+    final takenToday = intakes
+        .where((r) => r.treatmentId == t.id && r.day == today && !r.test && r.status == IntakeStatus.taken)
+        .length;
+    await updateTreatment(t.copyWith(stockCount: units.clamp(0, 99999) + takenToday, stockDate: today));
+  }
+
+  Treatment? byId(String id) {
+    for (final t in treatments) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+
+  Future<void> removeTreatment(Treatment t) async {
+    await _store.saveTreatments(treatments.where((x) => x.id != t.id).toList());
+    await refresh(reschedule: true);
+  }
+
+  Future<void> toggleStealth() async {
+    await _store.setStealth(!stealth);
+    await refresh();
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    await _store.setTheme(switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      _ => 'system',
+    });
+    await refresh();
+  }
+
+  Future<void> setLanguage(String value) async {
+    await _store.setLanguage(value);
+    await refresh();
+    // Channel names and pending notifications in the new language.
+    await ReminderNotifications.createChannels();
+    await refresh(reschedule: true);
+  }
+
+  Future<void> setTreatmentReminders(Treatment t, bool on) => updateTreatment(t.copyWith(reminders: on));
+
+  Future<void> setAccent(AccentChoice choice) async {
+    await _store.setAccent(choice.name);
+    await refresh();
+  }
+
+  Future<void> setRemindersEnabled(bool value) async {
+    await _store.setReminderEnabled(value);
+    await refresh(reschedule: true);
+  }
+
+  Future<void> setSupplyAlerts(bool value) async {
+    await _store.setSupplyAlerts(value);
+    await refresh(reschedule: true);
+  }
+
+  /// End of the first-run tour with the user's own treatment.
+  Future<void> finishOnboarding(Treatment main, {required bool reminders}) async {
+    await _store.saveTreatments([main]);
+    await _store.setReminderMinutes(main.minutes);
+    await _store.setReminderEnabled(reminders);
+    await _store.setOnboarded(true);
+    await refresh(reschedule: true);
+  }
+
+  /// End of the first-run tour with the example data.
+  Future<void> resetDemo() async {
+    await _store.seedDemoIfEmpty(force: true);
+    await _store.setOnboarded(true);
+    await refresh(reschedule: true);
+  }
+
+  /// Erases everything and shows the first-run tour again.
+  // ---------------------------------------------------------------------------
+  // Journal
+
+  Future<void> putJournalEntry(JournalEntry e) async {
+    await _store.putJournalEntry(e);
+    await refresh();
+  }
+
+  Future<void> removeJournalEntry(String id) async {
+    await _store.removeJournalEntry(id);
+    await refresh();
+  }
+
+  List<JournalEntry> journalOn(String day) => [for (final e in journal) if (e.day == day) e];
+
+  // ---------------------------------------------------------------------------
+  // Backup
+
+  Future<Uint8List> exportBackup(String code) async =>
+      encryptBackup(await BackupContent.collect(_store), code);
+
+  /// Replaces the data of this device with [content].
+  /// The app lock of this device is kept (it is not part of backups).
+  Future<void> importBackup(BackupContent content) async {
+    final mode = await _store.lockMode();
+    final delay = await _store.lockDelay();
+    final pin = await _store.pin();
+    await _store.clearAll();
+    await content.restore(_store);
+    await _store.setLockMode(mode);
+    await _store.setLockDelay(delay);
+    if (pin != null) await _store.setPin(pin.$1, pin.$2, pin.$3);
+    dataError = false;
+    locked = false;
+    await refresh(reschedule: true);
+  }
+
+  Future<void> startOver() async {
+    await _store.clearAll();
+    dataError = false;
+    locked = false;
+    await refresh(reschedule: true);
+  }
+
+  // ---------------------------------------------------------------------------
+  // App lock
+
+  Future<bool> unlockWithDevice() async {
+    _authenticating = true;
+    final ok = await AppLock.authenticateWithDevice(lookupL10n(locale).unlockReason);
+    _authenticating = false;
+    _backgroundAt = null;
+    if (ok) {
+      locked = false;
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  /// Wrong codes in a row; after 5, a 30 s pause per further attempt.
+  int _pinFailures = 0;
+  DateTime? pinBlockedUntil;
+
+  Future<bool> unlockWithPin(String pin) async {
+    final stored = await _store.pin();
+    if (stored == null) return false;
+    final ok = AppLock.hashPin(pin, stored.$2) == stored.$1;
+    if (ok) {
+      _pinFailures = 0;
+      pinBlockedUntil = null;
+      locked = false;
+    } else if (++_pinFailures >= 5) {
+      pinBlockedUntil = DateTime.now().add(const Duration(seconds: 30));
+    }
+    notifyListeners();
+    return ok;
+  }
+
+  Future<int?> pinLength() async => (await _store.pin())?.$3;
+
+  /// Turns on the phone lock, after a successful prompt (so that the user
+  /// cannot lock themselves out with a lock that does not work).
+  Future<bool> enableDeviceLock() async {
+    if (!await unlockWithDevice()) return false;
+    await _store.clearPin();
+    await _store.setLockMode(LockMode.device.name);
+    await refresh();
+    return true;
+  }
+
+  Future<void> enablePinLock(String pin) async {
+    final salt = AppLock.newSalt();
+    await _store.setPin(AppLock.hashPin(pin, salt), salt, pin.length);
+    await _store.setLockMode(LockMode.pin.name);
+    await refresh();
+  }
+
+  Future<void> disableLock() async {
+    await _store.clearPin();
+    await _store.setLockMode(LockMode.none.name);
+    await refresh();
+  }
+
+  Future<void> setLockDelay(int seconds) async {
+    await _store.setLockDelay(seconds);
+    await refresh();
+  }
+}
+
+/// Gives the widgets below access to [AppState] and rebuilds them on change.
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
+
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}

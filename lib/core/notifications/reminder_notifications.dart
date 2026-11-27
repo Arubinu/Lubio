@@ -1,0 +1,466 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Dose reminders with a "Pris ✓" action handled while the app is closed
+// (background isolate), escalating follow-ups cancelled as soon as the dose
+// is validated, a +15 min snooze, and stock / prescription alerts.
+//
+// Every scheduled treatment with reminders on gets its own series.
+// Notification ids (see [doseNotificationId]):
+//   <treatment index> * 10 000 000 + <day number % 1 000 000> * 10 + slot
+//   slot 0 = reminder, 1..3 = follow-ups, 4 = snooze.
+// Test series, confirmation and supply alerts use ids from 1 900 000 000.
+
+import 'dart:convert';
+import 'dart:ui' show DartPluginRegistrant;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../l10n/l10n.dart';
+import '../format/format.dart';
+import '../intake/intake_store.dart';
+import '../model/treatment.dart';
+import '../schedule/schedule.dart';
+import '../time/timezone_setup.dart';
+
+const _actionTake = 'take';
+const _actionSnooze = 'snooze';
+
+const _channelReminders = 'reminders';
+const _channelFollowUps = 'follow_ups';
+const _channelConfirm = 'confirmations';
+const _channelSupply = 'supply';
+
+const slotReminder = 0;
+const slotSnooze = 4;
+
+/// Follow-up delays after the planned time (slot 1, 2, 3).
+const followUpDelays = [
+  Duration(minutes: 15),
+  Duration(minutes: 30),
+  Duration(minutes: 60),
+];
+
+/// Shorter delays for the test series so it can be checked in a few minutes.
+const _testFollowUpDelays = [Duration(minutes: 1), Duration(minutes: 2)];
+
+const maxTreatments = 100;
+const _testBase = 1900000000;
+const _confirmId = 1950000000;
+
+/// Stock alerts: _stockBase + treatment index; prescription: _rxBase + index.
+const _stockBase = 1960000000;
+const _rxBase = 1970000000;
+const _supplyEnd = 1980000000;
+
+/// Time of day of the stock / prescription alerts.
+const _supplyHour = 10;
+
+/// Number of days scheduled ahead (rolling window, see PLAN.md § 5.3).
+const scheduleWindowDays = 7;
+
+int _dayNumber(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day).difference(DateTime.utc(1970)).inDays;
+
+/// Id of a dose notification: unique per (treatment, day, slot) for more
+/// than 2 700 years, and always below the reserved ids.
+int doseNotificationId(int treatmentIndex, String day, int slot) {
+  assert(treatmentIndex >= 0 && treatmentIndex < maxTreatments);
+  assert(slot >= 0 && slot <= slotSnooze);
+  return treatmentIndex * 10000000 + (_dayNumber(DateTime.parse(day)) % 1000000) * 10 + slot;
+}
+
+bool isDoseNotificationId(int id) => id < _testBase;
+
+final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+
+/// Entry point of the background isolate for actions that do not open the
+/// app. Must stay a top-level function annotated as an entry point.
+@pragma('vm:entry-point')
+Future<void> onBackgroundNotificationResponse(NotificationResponse r) async {
+  DartPluginRegistrant.ensureInitialized();
+  await setupTimezone();
+  await ReminderNotifications.handleResponse(r);
+}
+
+class _Payload {
+  const _Payload(this.day, {this.treatmentId = mainTreatmentId, this.test = false});
+
+  final String day;
+  final String treatmentId;
+  final bool test;
+
+  String encode() => jsonEncode({'day': day, 't': treatmentId, 'test': test});
+
+  static _Payload? decode(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    final m = jsonDecode(raw) as Map<String, Object?>;
+    return _Payload(
+      m['day']! as String,
+      treatmentId: m['t'] as String? ?? mainTreatmentId,
+      test: m['test'] as bool? ?? false,
+    );
+  }
+}
+
+class ReminderNotifications {
+  ReminderNotifications._();
+
+  static final IntakeStore _store = IntakeStore();
+
+  /// Scheduled notifications are not available on the web (PLAN.md § 5.4).
+  static bool get supported =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  static AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  /// Texts in the language chosen in the app (works in the background
+  /// isolate too, where there is no widget tree).
+  static Future<L10n> _texts() async => l10nFor(await _store.language());
+
+  /// Called once at startup, from the main isolate, and again when the
+  /// language changes (channel names are shown in the system settings).
+  static Future<void> init({VoidCallback? onChanged}) async {
+    if (!supported) return;
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      ),
+      onDidReceiveNotificationResponse: (r) async {
+        await handleResponse(r);
+        onChanged?.call();
+      },
+      onDidReceiveBackgroundNotificationResponse:
+          onBackgroundNotificationResponse,
+    );
+    await createChannels();
+  }
+
+  static Future<void> createChannels() async {
+    if (!supported) return;
+    final t = await _texts();
+    for (final (id, name, description, importance, quiet) in [
+      (_channelReminders, t.notifChannelReminders, t.notifChannelRemindersDesc, Importance.high, false),
+      (_channelFollowUps, t.notifChannelFollowUps, t.notifChannelFollowUpsDesc, Importance.max, false),
+      (_channelConfirm, t.notifChannelConfirmations, t.notifChannelConfirmationsDesc, Importance.low, true),
+      (_channelSupply, t.notifChannelSupply, t.notifChannelSupplyDesc, Importance.defaultImportance, false),
+    ]) {
+      await _android?.createNotificationChannel(
+        AndroidNotificationChannel(
+          id,
+          name,
+          description: description,
+          importance: importance,
+          playSound: !quiet,
+          enableVibration: !quiet,
+        ),
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Permissions & diagnostics
+
+  static Future<bool> notificationsEnabled() async =>
+      await _android?.areNotificationsEnabled() ?? false;
+
+  static Future<bool> exactAlarmsAllowed() async =>
+      await _android?.canScheduleExactNotifications() ?? false;
+
+  static Future<void> requestNotifications() async =>
+      _android?.requestNotificationsPermission();
+
+  static Future<void> requestExactAlarms() async =>
+      _android?.requestExactAlarmsPermission();
+
+  static Future<int> pendingCount() async {
+    if (!supported) return 0;
+    return (await _plugin.pendingNotificationRequests()).length;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Scheduling
+
+  static int _testId(int slot) => _testBase + slot;
+
+  static Future<AndroidScheduleMode> _mode() async => await exactAlarmsAllowed()
+      ? AndroidScheduleMode.exactAllowWhileIdle
+      : AndroidScheduleMode.inexactAllowWhileIdle;
+
+  static NotificationDetails _details(L10n t, {required bool followUp, required String group}) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      followUp ? _channelFollowUps : _channelReminders,
+      followUp ? t.notifChannelFollowUps : t.notifChannelReminders,
+      importance: followUp ? Importance.max : Importance.high,
+      priority: Priority.high,
+      category: AndroidNotificationCategory.reminder,
+      // Discreet by default: content hidden on the lock screen.
+      visibility: NotificationVisibility.private,
+      // Reminder and follow-ups of a dose are grouped together;
+      // validating any of them cancels all of them.
+      groupKey: group,
+      actions: [
+        AndroidNotificationAction(_actionTake, t.notifActionTaken, showsUserInterface: false, cancelNotification: true),
+        AndroidNotificationAction(_actionSnooze, t.notifActionSnooze, showsUserInterface: false, cancelNotification: true),
+      ],
+    ),
+  );
+
+  static Future<void> _schedule(
+    L10n t, {
+    required int id,
+    required tz.TZDateTime at,
+    required String body,
+    required _Payload payload,
+    required bool followUp,
+    required AndroidScheduleMode mode,
+  }) => _plugin.zonedSchedule(
+    id: id,
+    scheduledDate: at,
+    title: 'Lubio',
+    body: body,
+    payload: payload.encode(),
+    notificationDetails: _details(t, followUp: followUp, group: 'dose-${payload.treatmentId}'),
+    androidScheduleMode: mode,
+  );
+
+  /// Rebuilds the rolling window of reminders + follow-ups of every
+  /// treatment, and the stock and prescription alerts. Days already
+  /// validated are skipped; pending snoozes are kept.
+  static Future<void> rescheduleWindow() async {
+    if (!supported) return;
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      final dose = isDoseNotificationId(p.id) && p.id % 10 != slotSnooze;
+      final supply = p.id >= _stockBase && p.id < _supplyEnd;
+      if (dose || supply) await _plugin.cancel(id: p.id);
+    }
+    final t = await _texts();
+    final list = await _store.treatments();
+    final intakes = await _store.intakes();
+    final stealth = await _store.stealth();
+    await _scheduleSupplyAlerts(t, list, intakes, stealth);
+    if (!await _store.reminderEnabled()) return;
+
+    final mode = await _mode();
+    final now = tz.TZDateTime.now(tz.local);
+
+    for (var i = 0; i < list.length && i < maxTreatments; i++) {
+      final treatment = list[i];
+      if (treatment.kind == RhythmKind.prn || !treatment.reminders) continue;
+      final name = stealth ? treatment.alias : treatment.name;
+      for (var d = 0; d < scheduleWindowDays; d++) {
+        final date = DateTime(now.year, now.month, now.day + d);
+        final day = dayKey(date);
+        // Pause days of the pack (or off days) get no reminder.
+        if (!isDoseDay(treatment, date)) continue;
+        if (intakes.any((r) => r.treatmentId == treatment.id && r.day == day && !r.test)) continue;
+
+        final planned = tz.TZDateTime(
+          tz.local,
+          date.year,
+          date.month,
+          date.day,
+          treatment.minutes ~/ 60,
+          treatment.minutes % 60,
+        );
+        final times = [planned, for (final delay in followUpDelays) planned.add(delay)];
+        for (var slot = 0; slot < times.length; slot++) {
+          if (!times[slot].isAfter(now)) continue;
+          await _schedule(
+            t,
+            id: doseNotificationId(i, day, slot),
+            at: times[slot],
+            body: slot == slotReminder ? t.notifReminderBody(name) : t.notifFollowUpBody(name),
+            payload: _Payload(day, treatmentId: treatment.id),
+            followUp: slot != slotReminder,
+            mode: mode,
+          );
+        }
+      }
+    }
+  }
+
+  static Future<void> _scheduleSupplyAlerts(L10n t, List<Treatment> list, List<IntakeRecord> intakes, bool stealth) async {
+    if (!await _store.supplyAlerts()) return;
+    final mode = await _mode();
+    final now = tz.TZDateTime.now(tz.local);
+
+    Future<void> show(int id, DateTime day, String body) async {
+      final when = tz.TZDateTime(tz.local, day.year, day.month, day.day, _supplyHour);
+      if (!when.isAfter(now)) return; // past: the app shows it instead
+      await _plugin.zonedSchedule(
+        id: id,
+        scheduledDate: when,
+        title: 'Lubio',
+        body: body,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelSupply,
+            t.notifChannelSupply,
+            category: AndroidNotificationCategory.reminder,
+            visibility: NotificationVisibility.private,
+          ),
+        ),
+        androidScheduleMode: mode,
+      );
+    }
+
+    for (var i = 0; i < list.length && i < 1000; i++) {
+      final treatment = list[i];
+      final name = stealth ? treatment.alias : treatment.name;
+      if (treatment.kind != RhythmKind.prn) {
+        final takenToday = intakes.any(
+          (r) => r.treatmentId == treatment.id && r.day == dayKey(now) && !r.test,
+        );
+        final runOut = stockRunOutDay(treatment, now, stockLeft(treatment, intakes), takenToday: takenToday);
+        if (runOut != null) {
+          final last = DateTime(runOut.year, runOut.month, runOut.day - 1);
+          await show(
+            _stockBase + i,
+            stockAlertDay(treatment, runOut),
+            t.notifStockBody(name, treatment.stockAlertDays, inlineDate(last)),
+          );
+        }
+      }
+      final rxDay = prescriptionAlertDay(treatment);
+      if (rxDay != null) {
+        await show(_rxBase + i, rxDay, t.notifPrescriptionBody(name, inlineDate(parseDay(treatment.prescriptionEnd!))));
+      }
+    }
+  }
+
+  /// Test series: reminder in 1 min, follow-ups 1 and 2 min later.
+  static Future<void> scheduleTest() async {
+    if (!supported) return;
+    for (var slot = 0; slot <= slotSnooze; slot++) {
+      await _plugin.cancel(id: _testId(slot));
+    }
+    final t = await _texts();
+    final mode = await _mode();
+    final start = tz.TZDateTime.now(tz.local).add(const Duration(minutes: 1));
+    final payload = _Payload(dayKey(DateTime.now()), test: true);
+    final times = [start, for (final d in _testFollowUpDelays) start.add(d)];
+    for (var slot = 0; slot < times.length; slot++) {
+      await _schedule(
+        t,
+        id: _testId(slot),
+        at: times[slot],
+        body: '[Test] ${slot == slotReminder ? t.notifTestBody : t.notifFollowUpBody(t.notifTestName)}',
+        payload: payload,
+        followUp: slot != slotReminder,
+        mode: mode,
+      );
+    }
+  }
+
+  static Future<int> _indexOf(String treatmentId) async =>
+      (await _store.treatments()).indexWhere((t) => t.id == treatmentId);
+
+  static Future<void> _cancelDay(_Payload p) async {
+    if (p.test) {
+      for (var slot = 0; slot <= slotSnooze; slot++) {
+        await _plugin.cancel(id: _testId(slot));
+      }
+      return;
+    }
+    final i = await _indexOf(p.treatmentId);
+    if (i < 0 || i >= maxTreatments) return;
+    for (var slot = 0; slot <= slotSnooze; slot++) {
+      await _plugin.cancel(id: doseNotificationId(i, p.day, slot));
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Actions
+
+  /// Handles a tap on the notification or on one of its buttons.
+  /// Runs in the main isolate or in the background isolate.
+  static Future<void> handleResponse(NotificationResponse r) async {
+    final payload = _Payload.decode(r.payload);
+    if (payload == null) return;
+    switch (r.actionId) {
+      case _actionTake:
+        await markTaken(payload.day, IntakeSource.notification, treatmentId: payload.treatmentId, test: payload.test);
+      case _actionSnooze:
+        await _snooze(payload);
+      default:
+        break; // Plain tap: the app opens, nothing else to do.
+    }
+  }
+
+  /// Validates the dose of [day]: records it and cancels every pending
+  /// reminder/follow-up of that treatment and day.
+  static Future<void> markTaken(
+    String day,
+    IntakeSource source, {
+    String treatmentId = mainTreatmentId,
+    bool test = false,
+  }) async {
+    final now = DateTime.now();
+    final added = await _store.addIntake(
+      IntakeRecord(day: day, takenAt: now, source: source, treatmentId: treatmentId, test: test),
+    );
+    if (!supported) return;
+    await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test));
+    if (added && source == IntakeSource.notification) {
+      final t = await _texts();
+      await _plugin.show(
+        id: _confirmId,
+        title: 'Lubio',
+        body: '${test ? '[Test] ' : ''}${t.notifConfirmation(hhmm(now))}',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelConfirm,
+            t.notifChannelConfirmations,
+            importance: Importance.low,
+            priority: Priority.low,
+            playSound: false,
+            enableVibration: false,
+            timeoutAfter: 8000,
+          ),
+        ),
+      );
+    }
+  }
+
+  /// "Annuler" from the app: removes the intake and restores reminders.
+  static Future<void> undoTaken(String day, {String treatmentId = mainTreatmentId}) async {
+    await _store.removeIntakeFor(day, treatmentId: treatmentId);
+    await rescheduleWindow();
+  }
+
+  /// "+15 min" from the app.
+  static Future<void> snooze(String day, {String treatmentId = mainTreatmentId}) async {
+    if (supported) await _snooze(_Payload(day, treatmentId: treatmentId));
+  }
+
+  static Future<void> _snooze(_Payload p) async {
+    final t = await _texts();
+    final i = p.test ? 0 : await _indexOf(p.treatmentId);
+    if (i < 0 || i >= maxTreatments) return;
+    int id(int slot) => p.test ? _testId(slot) : doseNotificationId(i, p.day, slot);
+    // Stop the follow-ups, then remind again in 15 min (1 min for tests).
+    for (var slot = 1; slot <= slotSnooze; slot++) {
+      await _plugin.cancel(id: id(slot));
+    }
+    var name = t.notifTestName;
+    if (!p.test) {
+      final treatment = (await _store.treatments())[i];
+      name = await _store.stealth() ? treatment.alias : treatment.name;
+    }
+    final delay = p.test ? const Duration(minutes: 1) : const Duration(minutes: 15);
+    await _schedule(
+      t,
+      id: id(slotSnooze),
+      at: tz.TZDateTime.now(tz.local).add(delay),
+      body: '${p.test ? '[Test] ' : ''}${t.notifSnoozeBody(name)}',
+      payload: p,
+      followUp: true,
+      mode: await _mode(),
+    );
+  }
+}

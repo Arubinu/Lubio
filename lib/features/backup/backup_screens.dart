@@ -1,0 +1,417 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Export and import of the encrypted backup (see core/backup/backup.dart).
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/app_state.dart';
+import '../../app/theme.dart';
+import '../../core/backup/backup.dart';
+import '../../core/format/format.dart';
+import '../../shared/widgets.dart';
+import '../settings/settings_screen.dart';
+import '../../l10n/l10n.dart';
+
+// -----------------------------------------------------------------------------
+// Export
+
+class ExportBackupScreen extends StatefulWidget {
+  const ExportBackupScreen({super.key});
+
+  @override
+  State<ExportBackupScreen> createState() => _ExportBackupScreenState();
+}
+
+class _ExportBackupScreenState extends State<ExportBackupScreen> {
+  String _code = generateBackupCode();
+  bool _own = false;
+  bool _noted = false;
+  bool _busy = false;
+  final _ownCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ownCtrl.dispose();
+    super.dispose();
+  }
+
+  String get _effectiveCode => _own ? _ownCtrl.text : _code;
+
+  Future<void> _export() async {
+    final s = AppScope.of(context);
+    final title = context.l10n.saveBackupDialog;
+    setState(() => _busy = true);
+    try {
+      final bytes = await s.exportBackup(_effectiveCode);
+      final uri = await FilePicker.saveFile(
+        fileName: backupFileName(DateTime.now()),
+        bytes: bytes,
+        dialogTitle: title,
+      );
+      if (!mounted) return;
+      if (uri != null) {
+        Navigator.of(context).pop();
+        showToast(context, context.l10n.backupSaved);
+      }
+    } on Exception {
+      if (mounted) showToast(context, context.l10n.saveFailed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    final body = lubioText(13, color: k.textSecondary, height: 1.45);
+    final valid = isValidBackupCode(_effectiveCode);
+    return SettingsPage(
+      title: context.l10n.exportBackup,
+      children: [
+        Text(
+          context.l10n.backupExportIntro,
+          style: body,
+        ),
+        const SizedBox(height: 14),
+        SettingsSection(
+          title: context.l10n.backupCode,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!_own) ...[
+                Container(
+                  decoration: BoxDecoration(color: k.inner, borderRadius: BorderRadius.circular(14), border: Border.all(color: k.border)),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _code,
+                      maxLines: 1,
+                      style: lubioText(22, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: () => setState(() {
+                          _code = generateBackupCode();
+                          _noted = false;
+                        }),
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        label: Text(context.l10n.anotherCode),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(text: _code));
+                          if (context.mounted) showToast(context, context.l10n.codeCopied);
+                        },
+                        icon: const Icon(Icons.copy_rounded, size: 18),
+                        label: Text(context.l10n.copy),
+                      ),
+                    ),
+                  ],
+                ),
+              ] else
+                TextField(
+                  controller: _ownCtrl,
+                  autofocus: true,
+                  onChanged: (_) => setState(() {}),
+                  style: lubioText(16, color: k.text),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.codeMinLength(minBackupCodeLength),
+                    helperText: context.l10n.codeIgnored,
+                    filled: true,
+                    fillColor: k.inner,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => setState(() {
+                    _own = !_own;
+                    _noted = false;
+                  }),
+                  child: Text(_own ? context.l10n.useGeneratedCode : context.l10n.chooseOwnCode),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: k.mandarin.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: k.mandarin.withValues(alpha: 0.3)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.key_rounded, size: 18, color: k.mandarin),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        context.l10n.codeWarning,
+                        style: lubioText(12, color: k.text, height: 1.4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _noted,
+                onChanged: (v) => setState(() => _noted = v ?? false),
+                title: Text(context.l10n.codeNoted, style: lubioText(13, color: k.text)),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        SizedBox(
+          width: double.infinity,
+          child: _busy
+              ? const Center(child: Padding(padding: EdgeInsets.all(12), child: CircularProgressIndicator()))
+              : LimeButton(
+                  label: context.l10n.createBackup,
+                  expand: true,
+                  onTap: valid && _noted ? _export : null,
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Import
+
+class ImportBackupScreen extends StatefulWidget {
+  const ImportBackupScreen({super.key});
+
+  @override
+  State<ImportBackupScreen> createState() => _ImportBackupScreenState();
+}
+
+class _ImportBackupScreenState extends State<ImportBackupScreen> {
+  PlatformFile? _file;
+  Uint8List? _bytes;
+  BackupContent? _content;
+  String _error = '';
+  bool _busy = false;
+  final _code = TextEditingController();
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick() async {
+    final f = await FilePicker.pickFile(dialogTitle: context.l10n.pickBackupDialog);
+    if (f == null) return;
+    final bytes = await f.readAsBytes();
+    setState(() {
+      _file = f;
+      _bytes = bytes;
+      _content = null;
+      _error = '';
+    });
+  }
+
+  Future<void> _decrypt() async {
+    setState(() {
+      _busy = true;
+      _error = '';
+    });
+    try {
+      final c = await decryptBackup(_bytes!, _code.text);
+      setState(() => _content = c);
+    } on BackupException catch (e) {
+      setState(() {
+        _error = switch (e.error) {
+          BackupError.wrongCode => context.l10n.errWrongCode,
+          BackupError.notABackup => context.l10n.errNotBackup,
+          BackupError.unsupportedVersion => context.l10n.errNewerVersion,
+        };
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _import() async {
+    final s = AppScope.of(context);
+    setState(() => _busy = true);
+    await s.importBackup(_content!);
+    if (!mounted) return;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    showToast(context, context.l10n.backupImported);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final body = lubioText(13, color: k.textSecondary, height: 1.45);
+    final c = _content;
+
+    return SettingsPage(
+      title: context.l10n.importBackup,
+      children: [
+        Text(context.l10n.importIntro, style: body),
+        const SizedBox(height: 14),
+        SettingsSection(
+          title: context.l10n.stepFile,
+          child: Row(
+            children: [
+              Icon(_file == null ? Icons.upload_file_rounded : Icons.description_outlined, color: k.textSecondary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  _file?.name ?? context.l10n.noFileChosen,
+                  overflow: TextOverflow.ellipsis,
+                  style: lubioText(13, color: _file == null ? k.textMuted : k.text),
+                ),
+              ),
+              ChipButton(label: _file == null ? context.l10n.choose : context.l10n.change, onTap: _busy ? null : _pick),
+            ],
+          ),
+        ),
+        if (_bytes != null && c == null)
+          SettingsSection(
+            title: context.l10n.stepCode,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: _code,
+                  autofocus: true,
+                  onChanged: (_) => setState(() => _error = ''),
+                  onSubmitted: (_) => _decrypt(),
+                  style: lubioText(16, color: k.text, tabular: true),
+                  decoration: InputDecoration(
+                    hintText: 'XXXX-XXXX-XXXX-XXXX',
+                    errorText: _error.isEmpty ? null : _error,
+                    filled: true,
+                    fillColor: k.inner,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _busy
+                    ? const Center(child: CircularProgressIndicator())
+                    : LimeButton(label: context.l10n.openBackup, expand: true, onTap: isValidBackupCode(_code.text) ? _decrypt : null),
+              ],
+            ),
+          ),
+        if (c != null)
+          SettingsSection(
+            title: context.l10n.stepContent,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Line(label: context.l10n.createdOn, value: context.l10n.dateAtTime(longDate(c.exportedAt), hhmm(c.exportedAt))),
+                _Line(label: context.l10n.treatmentsCount, value: '${c.treatments.length}'),
+                _Line(label: context.l10n.intakesCount, value: '${c.intakes.length}'),
+                _Line(label: context.l10n.journalCount, value: '${c.journal.length}'),
+                const SizedBox(height: 12),
+                if (s.treatments.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      context.l10n.importReplaces,
+                      style: lubioText(12, color: k.mandarin, height: 1.4),
+                    ),
+                  ),
+                _busy
+                    ? const Center(child: CircularProgressIndicator())
+                    : LimeButton(
+                        label: s.treatments.isEmpty ? context.l10n.import : context.l10n.replaceAndImport,
+                        expand: true,
+                        onTap: _import,
+                      ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Line extends StatelessWidget {
+  const _Line({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: lubioText(13, color: k.textSecondary))),
+          Text(value, style: lubioText(13, weight: FontWeight.w600, color: k.text, tabular: true)),
+        ],
+      ),
+    );
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Unreadable data
+
+/// Shown instead of the app when the encrypted data cannot be read (the
+/// device key was lost, e.g. after restoring the phone from a system backup).
+class DataErrorScreen extends StatelessWidget {
+  const DataErrorScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              Icon(Icons.lock_outline_rounded, size: 48, color: k.mandarin),
+              const SizedBox(height: 16),
+              Text(
+                context.l10n.dataErrorTitle,
+                textAlign: TextAlign.center,
+                style: lubioText(22, weight: FontWeight.w700, display: true, color: k.text),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                context.l10n.dataErrorText,
+                textAlign: TextAlign.center,
+                style: lubioText(13, color: k.textSecondary, height: 1.5),
+              ),
+              const Spacer(),
+              LimeButton(
+                label: context.l10n.importBackup,
+                expand: true,
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ImportBackupScreen())),
+              ),
+              const SizedBox(height: 8),
+              TextButton(onPressed: s.startOver, child: Text(context.l10n.eraseAndRestart)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

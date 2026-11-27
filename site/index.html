@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lubio — rappels de pilule et de traitements</title>
+  <meta name="description" content="Lubio : rappels de pilule et de traitements, libres, gratuits et sans serveur. Validez la prise depuis la notification.">
+  <style>
+    :root {
+      --bg: #0D0E11; --card: #16181D; --text: #F4F5F7; --muted: #A1A1AA;
+      --accent: #C8F169; --cobalt: #4F8BFF; --border: rgba(255,255,255,.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #F6F7F9; --card: #fff; --text: #0D0E11; --muted: #5B6170; --border: rgba(13,14,17,.08); --cobalt: #2F6BE0; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+    .pill { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E3FF9E, #A8D63E); box-shadow: 0 8px 24px rgba(168,214,62,.35); }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 20px 0 4px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); font-size: 1.15rem; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 16px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--card); }
+    .btn.primary { background: var(--accent); color: #0D0E11; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; }
+    .card h2 { font-size: 1rem; margin: 0 0 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .note { margin-top: 36px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
+    .lang { float: right; }
+    .lang a { color: var(--muted); margin-left: 10px; }
+    [lang="en"] { display: none; }
+    body.en [lang="fr"] { display: none; }
+    body.en [lang="en"] { display: revert; }
+    footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+    a { color: var(--cobalt); }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Langue / Language">
+    <a href="#" onclick="document.body.classList.remove('en');document.documentElement.lang='fr';return false">Français</a>
+    <a href="#" onclick="document.body.classList.add('en');document.documentElement.lang='en';return false">English</a>
+  </nav>
+  <div class="pill" aria-hidden="true"></div>
+  <h1>Lubio</h1>
+
+  <p class="lead" lang="fr">Les rappels de pilule et de traitements qui se valident depuis la notification. Libres, gratuits, sans compte ni serveur.</p>
+  <p class="lead" lang="en">Pill and treatment reminders you confirm right from the notification. Free software, free of charge, no account, no server.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="app/" lang="fr">Ouvrir la version web</a>
+    <a class="btn primary" href="app/" lang="en">Open the web app</a>
+    <a class="btn" href="../" id="source" lang="fr">Code source et Android</a>
+    <a class="btn" href="../" id="source-en" lang="en">Source code and Android</a>
+  </div>
+
+  <div class="grid">
+    <div class="card" lang="fr"><h2>« Pris ✓ » dans la notification</h2><p>Validez votre prise sans ouvrir l'app, les relances s'arrêtent aussitôt.</p></div>
+    <div class="card" lang="en"><h2>"Taken ✓" in the notification</h2><p>Confirm your dose without opening the app; follow-ups stop at once.</p></div>
+    <div class="card" lang="fr"><h2>Votre plaquette à l'écran</h2><p>Cycles 21/7, 24/4, continu, un jour sur deux, prises ponctuelles.</p></div>
+    <div class="card" lang="en"><h2>Your pack on screen</h2><p>21/7, 24/4, continuous, every other day, as-needed doses.</p></div>
+    <div class="card" lang="fr"><h2>Stock et ordonnance</h2><p>Prévenu avant d'être à court et avant la fin de l'ordonnance.</p></div>
+    <div class="card" lang="en"><h2>Stock and prescription</h2><p>Warned before running out and before the prescription ends.</p></div>
+    <div class="card" lang="fr"><h2>Privé par conception</h2><p>Données chiffrées sur le téléphone, verrouillage, mode discret, sauvegarde chiffrée par un code.</p></div>
+    <div class="card" lang="en"><h2>Private by design</h2><p>Data encrypted on the phone, app lock, discreet mode, backup encrypted with a code.</p></div>
+  </div>
+
+  <p class="note" lang="fr">La version web fonctionne hors ligne, mais ses rappels ne sonnent que lorsque la page est ouverte. Pour des rappels fiables, installez l'application Android. Lubio ne fournit aucun avis médical.</p>
+  <p class="note" lang="en">The web app works offline, but its reminders only ring while the page is open. For reliable reminders, install the Android app. Lubio gives no medical advice.</p>
+
+  <footer>
+    <span lang="fr">Logiciel libre sous licence GPL-3.0.</span>
+    <span lang="en">Free software under the GPL-3.0 licence.</span>
+  </footer>
+</main>
+<script>
+  // English for visitors whose browser is not in French.
+  if (!(navigator.language || 'fr').toLowerCase().startsWith('fr')) {
+    document.body.classList.add('en');
+    document.documentElement.lang = 'en';
+  }
+  // Link to the repository: https://<user>.github.io/<repo>/ -> https://github.com/<user>/<repo>
+  var host = location.hostname.split('.');
+  if (host.length > 2 && host[1] === 'github') {
+    var repo = location.pathname.split('/')[1];
+    var url = 'https://github.com/' + host[0] + '/' + repo;
+    document.getElementById('source').href = url;
+    document.getElementById('source-en').href = url;
+  }
+</script>
+</body>
+</html>

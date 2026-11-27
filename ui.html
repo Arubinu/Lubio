@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Prototype UX/UI Pilulier Intelligent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #07080A;
+      --bg-app: #0D0E11;
+      --bg-card: #16181D;
+      --bg-card-hover: #1C1F26;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-lime: #C8F169;
+      --accent-cobalt: #4F8BFF;
+      --accent-mandarin: #FF8A4C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #171A23 0%, #07080A 75%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F4F5F7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Realistic iPhone 15 Pro Frame */
+    .device-frame {
+      width: 100%;
+      max-width: 390px;
+      height: 844px;
+      max-height: 92vh;
+      background: var(--bg-app);
+      border-radius: 52px;
+      box-shadow:
+        0 0 0 2px #2A2D37,
+        0 0 0 6px #111318,
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        inset 0 0 24px rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      width: 120px;
+      height: 32px;
+      background: #000;
+      border-radius: 20px;
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .camera-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2c3e66, #090d16);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Custom Scrollbar inside phone */
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 58px 18px 110px 18px;
+      scrollbar-width: none;
+    }
+    .app-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Bento Card Styling */
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .bento-inner {
+      border-radius: 14px;
+    }
+
+    /* Active Hero Glow */
+    .hero-glow-active {
+      background: linear-gradient(165deg, rgba(200, 241, 105, 0.11) 0%, rgba(22, 24, 29, 0.98) 55%);
+      border-color: rgba(200, 241, 105, 0.28);
+      box-shadow: 0 12px 32px -10px rgba(200, 241, 105, 0.14);
+    }
+
+    .hero-glow-done {
+      background: linear-gradient(165deg, rgba(79, 139, 255, 0.10) 0%, rgba(22, 24, 29, 0.98) 60%);
+      border-color: rgba(79, 139, 255, 0.25);
+    }
+
+    /* Slide to Take Control */
+    .slider-track {
+      position: relative;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(200, 241, 105, 0.22);
+      width: 0px;
+      pointer-events: none;
+      border-radius: 16px;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 46px;
+      height: 46px;
+      background: var(--accent-lime);
+      color: #0D0E11;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 4px 14px rgba(200, 241, 105, 0.35);
+      z-index: 10;
+      transition: transform 0.1s ease;
+    }
+
+    .slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    /* 2.5D Blister Capsule */
+    .blister-well {
+      background: linear-gradient(145deg, #101216, #1B1E25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .blister-well:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .pill-3d-lime {
+      background: radial-gradient(circle at 30% 30%, #E3FF9E, #A8D63E);
+      box-shadow: 0 3px 8px rgba(200, 241, 105, 0.35), inset 0 -2px 3px rgba(0,0,0,0.25);
+    }
+
+    .pill-3d-cobalt {
+      background: radial-gradient(circle at 30% 30%, #8CB5FF, #3B73E0);
+      box-shadow: 0 3px 8px rgba(79, 139, 255, 0.35), inset 0 -2px 3px rgba(0,0,0,0.25);
+    }
+
+    .pill-3d-mandarin {
+      background: radial-gradient(circle at 30% 30%, #FFB78E, #E56B27);
+      box-shadow: 0 3px 8px rgba(255, 138, 76, 0.35), inset 0 -2px 3px rgba(0,0,0,0.25);
+    }
+
+    .pill-3d-white {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #B8BDC9);
+      box-shadow: 0 3px 8px rgba(255, 255, 255, 0.2), inset 0 -2px 3px rgba(0,0,0,0.25);
+    }
+
+    /* Floating Glass Bottom Bar */
+    .glass-nav {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      height: 66px;
+      background: rgba(22, 24, 29, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 6px;
+      z-index: 40;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #8A909E;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active svg {
+      color: var(--accent-lime);
+    }
+
+    /* Sheet & Modal Animations */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 8, 10, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      background: #16181D;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px 32px 48px 48px;
+      padding: 20px 20px 32px 20px;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+    .dot-pulse {
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Studio Caption (Desktop helper) -->
+  <div class="hidden sm:flex items-center gap-3 mb-4 text-xs text-zinc-400 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">
+    <span class="w-2 h-2 rounded-full bg-[#C8F169]"></span>
+    <span>Prototype interactif • Glisse le bouton vert, teste le <strong>Mode Discret</strong> ou clique sur la <strong>Plaquette 2.5D</strong></span>
+  </div>
+
+  <!-- Mobile Device Frame -->
+  <div class="device-frame" id="app-frame">
+    
+    <!-- iOS Status Bar & Dynamic Island -->
+    <div class="dynamic-island">
+      <div class="camera-dot"></div>
+    </div>
+    <div class="absolute top-3.5 left-7 text-[12px] font-semibold tracking-tight text-white/90 tabular-nums z-40">
+      17:45
+    </div>
+    <div class="absolute top-3.5 right-7 flex items-center gap-1.5 text-white/90 z-40">
+      <!-- Signal & Battery SVG -->
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.8"/><rect x="4" y="5" width="2.5" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.5" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.5" height="11" rx="0.8"/></svg>
+      <div class="w-5 h-2.5 border border-white/40 rounded-[3px] p-[1px] flex items-center">
+        <div class="w-3.5 h-full bg-[#C8F169] rounded-[1.5px]"></div>
+      </div>
+    </div>
+
+    <!-- MAIN SCROLLABLE VIEWPORT -->
+    <main class="app-scroll" id="main-viewport">
+
+      <!-- ==================== TAB 1: FOCUS (TODAY) ==================== -->
+      <section id="view-focus" class="space-y-3.5">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between pt-1 pb-1">
+          <div>
+            <p class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Mercredi 25 Nov</p>
+            <h1 class="font-display text-[22px] font-bold tracking-tight text-white">Bonsoir, Camille</h1>
+          </div>
+
+          <!-- Stealth Mode Toggle -->
+          <button onclick="toggleStealth()" id="stealth-btn" title="Activer le mode discret"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#16181D] border border-white/10 text-xs font-medium text-zinc-300 hover:border-white/25 transition active:scale-95">
+            <svg id="eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="stealth-label">Discret</span>
+          </button>
+        </header>
+
+        <!-- DYNAMIC PILL HERO CARD -->
+        <div id="hero-card" class="bento-card hero-glow-active p-5 relative overflow-hidden">
+          <!-- Top Badge Row -->
+          <div class="flex items-center justify-between mb-4">
+            <span id="hero-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C8F169]/15 text-[#C8F169] border border-[#C8F169]/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C8F169] dot-pulse"></span>
+              Fenêtre active • 18:00
+            </span>
+            <span class="text-[11px] font-medium text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full tabular-nums">
+              Cycle J14 / 28
+            </span>
+          </div>
+
+          <!-- Medication Visual + Info -->
+          <div class="flex items-center gap-4 mb-5">
+            <!-- 3D Pill Capsule Preview -->
+            <div class="w-14 h-14 rounded-2xl bg-[#0D0E11]/80 border border-white/10 flex items-center justify-center shrink-0 shadow-inner">
+              <div id="hero-pill-shape" class="w-7 h-7 rounded-full pill-3d-lime flex items-center justify-center">
+                <div class="w-4 h-[1.5px] bg-black/20 rounded-full rotate-45"></div>
+              </div>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <h2 id="hero-med-name" class="font-display text-xl font-bold text-white truncate transition-all">
+                Optimisette 20
+              </h2>
+              <p id="hero-med-sub" class="text-xs text-zinc-400 mt-0.5 truncate">
+                1 comprimé • Quotidien (18h ± 2h)
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Action Zone (Slide-to-Take OR Taken State) -->
+          <div id="hero-action-pending">
+            <div class="slider-track" id="slider-track">
+              <div class="slider-fill" id="slider-fill"></div>
+              <div class="slider-thumb" id="slider-thumb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </div>
+              <span class="text-xs font-semibold tracking-wide text-zinc-300 pointer-events-none pl-6">
+                Glisser pour valider
+              </span>
+            </div>
+            <div class="flex justify-between items-center mt-2.5 px-1">
+              <button onclick="completeTake()" class="text-[11px] text-zinc-400 hover:text-white underline decoration-zinc-600">
+                Validation rapide (1 tap)
+              </button>
+              <button onclick="snoozeTake()" id="snooze-btn" class="text-[11px] text-[#FF8A4C] font-medium hover:opacity-80">
+                +15 min
+              </button>
+            </div>
+          </div>
+
+          <!-- Completed State (Hidden initially) -->
+          <div id="hero-action-done" class="hidden">
+            <div class="flex items-center justify-between bg-[#0D0E11]/70 border border-[#4F8BFF]/30 rounded-2xl p-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#4F8BFF]/20 text-[#4F8BFF] flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-white">Pris à <span id="taken-time" class="tabular-nums text-[#C8F169]">17:45</span></p>
+                  <p class="text-[11px] text-zinc-400">Dans la fenêtre optimale</p>
+                </div>
+              </div>
+              <button onclick="undoTake()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition">
+                Annuler
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO GRID: 2 COLUMNS -->
+        <div class="grid grid-cols-2 gap-3">
+          
+          <!-- Bento Card 1: Intermittent Rhythm (1j / 2) -->
+          <div class="bento-card p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2 py-0.5 rounded-md bg-[#4F8BFF]/15 text-[#4F8BFF] text-[10px] font-bold tracking-wide uppercase">
+                1 jour / 2
+              </span>
+              <span class="w-2.5 h-2.5 rounded-full pill-3d-cobalt"></span>
+            </div>
+            <div>
+              <h3 id="card-alt-name" class="font-display text-sm font-bold text-white">Vitamine D3</h3>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Prochaine : <span class="text-zinc-200 font-medium">Demain 09:00</span></p>
+            </div>
+            <!-- Mini 7-day visual dots -->
+            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-white/5 text-[9px] font-semibold text-zinc-500">
+              <span class="w-4 h-4 rounded-full bg-[#4F8BFF] text-black flex items-center justify-center">L</span>
+              <span>M</span>
+              <span class="w-4 h-4 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center">M</span>
+              <span class="w-4 h-4 rounded-full border border-[#4F8BFF] text-[#4F8BFF] flex items-center justify-center">J</span>
+              <span>V</span>
+              <span class="w-4 h-4 rounded-full border border-[#4F8BFF]/50 text-zinc-400 flex items-center justify-center">S</span>
+              <span>D</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 2: Smart Stock & Pharmacy Alert -->
+          <div class="bento-card p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-medium text-zinc-400">Stock boîte</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#FF8A4C]/15 text-[#FF8A4C] text-[10px] font-bold tabular-nums">
+                J-4 alerte
+              </span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span id="stock-count" class="font-display text-2xl font-bold text-white tabular-nums">14</span>
+                <span class="text-xs text-zinc-500 tabular-nums">/ 28 comp.</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Ordonnance valide</p>
+            </div>
+            <!-- Progress bar -->
+            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-3">
+              <div id="stock-bar" class="h-full bg-gradient-to-r from-[#FF8A4C] to-[#C8F169] rounded-full transition-all duration-500" style="width: 50%"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BENTO CARD 3: PRN / PONCTUEL AVEC COMPTEUR DE SÉCURITÉ -->
+        <div class="bento-card p-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                <div class="w-6 h-3 rounded-full pill-3d-white"></div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 id="prn-name" class="text-sm font-semibold text-white">Paracétamol 500mg</h3>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-zinc-300 font-medium">Ponctuel</span>
+                </div>
+                <p id="prn-status" class="text-[11px] text-[#C8F169] mt-0.5 tabular-nums">
+                  Disponible • Délai min. 4h00 respecté
+                </p>
+              </div>
+            </div>
+            <button onclick="logPrn()" id="prn-btn"
+              class="px-3 py-2 rounded-xl bg-white/10 hover:bg-[#C8F169] hover:text-black text-xs font-semibold text-white transition active:scale-95">
+              + Prise
+            </button>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 4: REGULARITY STREAK -->
+        <div class="bento-card p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-zinc-400">Régularité sur 30 jours</p>
+            <p class="font-display text-lg font-bold text-white tabular-nums mt-0.5">96.4% <span class="text-xs font-normal text-[#C8F169]">• 13j sans oubli</span></p>
+          </div>
+          <div class="flex items-end gap-1 h-8">
+            <div class="w-1.5 h-4 bg-white/15 rounded-full"></div>
+            <div class="w-1.5 h-6 bg-[#C8F169]/60 rounded-full"></div>
+            <div class="w-1.5 h-8 bg-[#C8F169] rounded-full"></div>
+            <div class="w-1.5 h-7 bg-[#C8F169] rounded-full"></div>
+            <div class="w-1.5 h-5 bg-[#FF8A4C] rounded-full" title="Prise décalée de 45m"></div>
+            <div class="w-1.5 h-8 bg-[#C8F169] rounded-full"></div>
+            <div class="w-1.5 h-8 bg-[#C8F169] rounded-full"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 2: PLAQUETTE 2.5D ==================== -->
+      <section id="view-blister" class="hidden space-y-4">
+        <header class="pt-1">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Jumeau Numérique</p>
+          <h1 class="font-display text-[22px] font-bold tracking-tight text-white">Plaquette & Rythmes</h1>
+        </header>
+
+        <!-- Rhythm Switcher Segmented Control -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#16181D] border border-white/10 text-xs font-medium">
+          <button onclick="switchBlisterMode('cyclic')" id="mode-cyclic" class="py-2 rounded-xl bg-[#C8F169] text-black font-semibold transition">
+            Cycle 21/7
+          </button>
+          <button onclick="switchBlisterMode('daily')" id="mode-daily" class="py-2 rounded-xl text-zinc-400 hover:text-white transition">
+            Quotidien
+          </button>
+          <button onclick="switchBlisterMode('alternate')" id="mode-alternate" class="py-2 rounded-xl text-zinc-400 hover:text-white transition">
+            1 jour / 2
+          </button>
+        </div>
+
+        <!-- Interactive 2.5D Blister Card -->
+        <div class="bento-card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 id="blister-title" class="font-display text-base font-bold text-white">Plaquette Nov. (28 alvéoles)</h2>
+              <p id="blister-subtitle" class="text-[11px] text-zinc-400">21 actifs (Lime) + 7 pause (Cobalt)</p>
+            </div>
+            <span class="text-[11px] text-zinc-400 bg-white/5 px-2.5 py-1 rounded-lg">Touchez un jour</span>
+          </div>
+
+          <!-- Weekdays Header -->
+          <div class="grid grid-cols-7 gap-2 text-center text-[10px] font-bold text-zinc-500 mb-2">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+
+          <!-- 28 Blister Wells Grid -->
+          <div id="blister-grid" class="grid grid-cols-7 gap-2">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-between mt-5 pt-3.5 border-t border-white/10 text-[11px] text-zinc-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full pill-3d-lime"></span> Pris</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full pill-3d-mandarin"></span> Retard</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full pill-3d-cobalt"></span> Pause/Alt</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-dashed border-zinc-500"></span> À venir</span>
+          </div>
+        </div>
+
+        <!-- UX Tip Card -->
+        <div class="bento-card p-4 bg-[#4F8BFF]/10 border-[#4F8BFF]/25">
+          <p class="text-xs text-zinc-200 leading-relaxed">
+            <strong class="text-[#4F8BFF]">Astuce UX :</strong> Appuie sur n'importe quelle alvéole passée ou du jour pour corriger un horaire ou signaler un décalage.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PROTOCOLES ==================== -->
+      <section id="view-protocols" class="hidden space-y-4">
+        <header class="flex items-center justify-between pt-1">
+          <div>
+            <p class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Moteur de Rythmes</p>
+            <h1 class="font-display text-[22px] font-bold tracking-tight text-white">Mes Protocoles</h1>
+          </div>
+          <button onclick="openAddSheet()"
+            class="px-3.5 py-2 rounded-2xl bg-[#C8F169] text-black text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-[#C8F169]/20 active:scale-95 transition">
+            <span>+ Nouveau</span>
+          </button>
+        </header>
+
+        <!-- Protocols List -->
+        <div id="protocols-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Export Medical Summary -->
+        <div class="bento-card p-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-xs font-semibold text-white">Synthèse praticien (PDF)</h3>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Historique d'observance sur 90 jours</p>
+          </div>
+          <button onclick="showToast('Synthèse PDF générée (anonymisable)')"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition">
+            Exporter
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FLOATING TRANSLUCENT BOTTOM BAR -->
+    <nav class="glass-nav">
+      <button onclick="switchTab('focus')" id="nav-focus" class="nav-btn active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Focus</span>
+      </button>
+
+      <button onclick="switchTab('blister')" id="nav-blister" class="nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="8.5" r="1.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/>
+        </svg>
+        <span>Plaquette</span>
+      </button>
+
+      <button onclick="switchTab('protocols')" id="nav-protocols" class="nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
+        </svg>
+        <span>Protocoles</span>
+      </button>
+    </nav>
+
+    <!-- BOTTOM SHEET: EDIT BLISTER CELL -->
+    <div id="cell-sheet" class="sheet-backdrop" onclick="closeSheet('cell-sheet', event)">
+      <div class="sheet-panel" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 id="sheet-cell-title" class="font-display text-lg font-bold text-white">Jour 14 • Mercredi</h3>
+            <p id="sheet-cell-sub" class="text-xs text-zinc-400">Statut actuel : À prendre</p>
+          </div>
+          <button onclick="closeSheet('cell-sheet')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">✕</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <button onclick="updateCellStatus('taken')" class="w-full p-3.5 rounded-2xl bg-[#C8F169] text-black font-semibold text-sm flex items-center justify-between">
+            <span>Marquer pris à l'heure (18:00)</span>
+            <span>✓</span>
+          </button>
+          <button onclick="updateCellStatus('late')" class="w-full p-3.5 rounded-2xl bg-[#FF8A4C]/15 border border-[#FF8A4C]/30 text-[#FF8A4C] font-semibold text-sm flex items-center justify-between">
+            <span>Pris en décalé (+2h)</span>
+            <span>⏱</span>
+          </button>
+          <button onclick="updateCellStatus('missed')" class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 text-zinc-300 font-medium text-sm flex items-center justify-between">
+            <span>Oublié / Sauter cette prise</span>
+            <span>—</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: ADD PROTOCOL -->
+    <div id="add-sheet" class="sheet-backdrop" onclick="closeSheet('add-sheet', event)">
+      <div class="sheet-panel" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-white/20 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-lg font-bold text-white">Nouveau protocole</h3>
+          <button onclick="closeSheet('add-sheet')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">✕</button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Nom du traitement</label>
+            <input id="new-med-name" type="text" placeholder="Ex: Magnésium Bisglycinate"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0E11] border border-white/15 text-sm text-white focus:outline-none focus:border-[#C8F169]" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">Type de rythme</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button type="button" onclick="selectNewRhythm('Quotidien • 20:00')" class="rhythm-choice p-2.5 rounded-xl border border-[#C8F169] bg-[#C8F169]/15 text-white font-medium text-left">
+                Quotidien
+              </button>
+              <button type="button" onclick="selectNewRhythm('1 jour sur 2 • 09:00')" class="rhythm-choice p-2.5 rounded-xl border border-white/10 bg-[#0D0E11] text-zinc-300 font-medium text-left">
+                1 jour sur 2
+              </button>
+              <button type="button" onclick="selectNewRhythm('Cyclique 21/7 • 18:00')" class="rhythm-choice p-2.5 rounded-xl border border-white/10 bg-[#0D0E11] text-zinc-300 font-medium text-left">
+                Cyclique (21/7)
+              </button>
+              <button type="button" onclick="selectNewRhythm('Ponctuel • Délai 4h')" class="rhythm-choice p-2.5 rounded-xl border border-white/10 bg-[#0D0E11] text-zinc-300 font-medium text-left">
+                À la demande
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">Couleur du comprimé</label>
+            <div class="flex gap-3">
+              <button type="button" onclick="selectNewColor('lime')" class="color-choice w-8 h-8 rounded-full pill-3d-lime ring-2 ring-white"></button>
+              <button type="button" onclick="selectNewColor('cobalt')" class="color-choice w-8 h-8 rounded-full pill-3d-cobalt"></button>
+              <button type="button" onclick="selectNewColor('mandarin')" class="color-choice w-8 h-8 rounded-full pill-3d-mandarin"></button>
+              <button type="button" onclick="selectNewColor('white')" class="color-choice w-8 h-8 rounded-full pill-3d-white"></button>
+            </div>
+          </div>
+
+          <button onclick="saveNewProtocol()" class="w-full py-3.5 mt-2 rounded-2xl bg-[#C8F169] text-black font-bold text-sm shadow-lg shadow-[#C8F169]/20 active:scale-98 transition">
+            Ajouter au planning
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toast" class="absolute top-14 left-5 right-5 bg-[#1C1F26]/95 backdrop-blur-md border border-white/15 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-2xl z-50 flex items-center justify-between opacity-0 pointer-events-none transition-all duration-300 -translate-y-2">
+      <span id="toast-msg">Action enregistrée</span>
+      <span class="text-[#C8F169] font-bold">OK</span>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== STATE ====================
+    let stealthMode = false;
+    let isTaken = false;
+    let stockRemaining = 14;
+    let currentBlisterMode = 'cyclic';
+    let selectedCellIndex = null;
+    let newSelectedRhythm = 'Quotidien • 20:00';
+    let newSelectedColor = 'lime';
+
+    // 28-day blister data
+    let blisterDays = Array.from({ length: 28 }, (_, i) => {
+      const dayNum = i + 1;
+      let status = 'upcoming';
+      if (dayNum < 14) {
+        status = dayNum === 9 ? 'late' : 'taken';
+      } else if (dayNum === 14) {
+        status = 'today';
+      } else if (dayNum > 21) {
+        status = 'pause';
+      }
+      return { day: dayNum, status };
+    });
+
+    // Protocols data
+    let protocols = [
+      { id: 1, name: 'Optimisette 20', stealth: 'Routine Soir A', rhythm: 'Cyclique 21/7 • 18:00', badgeColor: 'lime', pillColor: 'lime', active: true },
+      { id: 2, name: 'Vitamine D3 2000 UI', stealth: 'Supplément Matin', rhythm: '1 jour sur 2 • 09:00', badgeColor: 'cobalt', pillColor: 'cobalt', active: true },
+      { id: 3, name: 'Paracétamol 500mg', stealth: 'Optionnel', rhythm: 'Ponctuel • Délai min. 4h', badgeColor: 'white', pillColor: 'white', active: false }
+    ];
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      ['focus', 'blister', 'protocols'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        document.getElementById(`nav-${t}`).classList.remove('active');
+      });
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      document.getElementById(`nav-${tab}`).classList.add('active');
+      document.getElementById('main-viewport').scrollTop = 0;
+    }
+
+    // ==================== STEALTH MODE ====================
+    function toggleStealth() {
+      stealthMode = !stealthMode;
+      const btn = document.getElementById('stealth-btn');
+      const heroName = document.getElementById('hero-med-name');
+      const altName = document.getElementById('card-alt-name');
+      const prnName = document.getElementById('prn-name');
+
+      if (stealthMode) {
+        btn.classList.add('bg-[#C8F169]', 'text-black', 'border-[#C8F169]');
+        btn.classList.remove('text-zinc-300', 'bg-[#16181D]');
+        heroName.textContent = 'Routine Soir • #01';
+        altName.textContent = 'Routine Matin • #02';
+        prnName.textContent = 'Complément • #03';
+        showToast('Mode Discret activé : noms masqués');
+      } else {
+        btn.classList.remove('bg-[#C8F169]', 'text-black', 'border-[#C8F169]');
+        btn.classList.add('text-zinc-300', 'bg-[#16181D]');
+        heroName.textContent = 'Optimisette 20';
+        altName.textContent = 'Vitamine D3';
+        prnName.textContent = 'Paracétamol 500mg';
+        showToast('Mode Discret désactivé');
+      }
+      renderProtocols();
+    }
+
+    // ==================== SLIDE-TO-TAKE INTERACTION ====================
+    const thumb = document.getElementById('slider-thumb');
+    const track = document.getElementById('slider-track');
+    const fill = document.getElementById('slider-fill');
+    let isDragging = false;
+    let startX = 0;
+
+    function handleDragStart(e) {
+      isDragging = true;
+      startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+      thumb.style.transition = 'none';
+      fill.style.transition = 'none';
+    }
+
+    function handleDragMove(e) {
+      if (!isDragging) return;
+      const currentX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+      const maxSlide = track.offsetWidth - thumb.offsetWidth - 8;
+      let delta = Math.max(0, Math.min(currentX - startX, maxSlide));
+
+      thumb.style.transform = `translateX(${delta}px)`;
+      fill.style.width = `${delta + 46}px`;
+
+      if (delta >= maxSlide * 0.88) {
+        isDragging = false;
+        completeTake();
+      }
+    }
+
+    function handleDragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      thumb.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      fill.style.transition = 'width 0.25s ease';
+      thumb.style.transform = 'translateX(0px)';
+      fill.style.width = '0px';
+    }
+
+    thumb.addEventListener('mousedown', handleDragStart);
+    window.addEventListener('mousemove', handleDragMove);
+    window.addEventListener('mouseup', handleDragEnd);
+
+    thumb.addEventListener('touchstart', handleDragStart, { passive: true });
+    window.addEventListener('touchmove', handleDragMove, { passive: true });
+    window.addEventListener('touchend', handleDragEnd);
+
+    function completeTake() {
+      isTaken = true;
+      const card = document.getElementById('hero-card');
+      card.classList.remove('hero-glow-active');
+      card.classList.add('hero-glow-done');
+
+      document.getElementById('hero-action-pending').classList.add('hidden');
+      document.getElementById('hero-action-done').classList.remove('hidden');
+
+      const badge = document.getElementById('hero-status-badge');
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#4F8BFF]/20 text-[#4F8BFF] border border-[#4F8BFF]/30';
+      badge.innerHTML = '✓ Validé pour aujourd’hui';
+
+      // Update stock & blister day 14
+      stockRemaining = 13;
+      document.getElementById('stock-count').textContent = stockRemaining;
+      document.getElementById('stock-bar').style.width = `${(stockRemaining / 28) * 100}%`;
+      blisterDays[13].status = 'taken';
+      renderBlister();
+    }
+
+    function undoTake() {
+      isTaken = false;
+      const card = document.getElementById('hero-card');
+      card.classList.add('hero-glow-active');
+      card.classList.remove('hero-glow-done');
+
+      document.getElementById('hero-action-pending').classList.remove('hidden');
+      document.getElementById('hero-action-done').classList.add('hidden');
+
+      thumb.style.transform = 'translateX(0px)';
+      fill.style.width = '0px';
+
+      const badge = document.getElementById('hero-status-badge');
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#C8F169]/15 text-[#C8F169] border border-[#C8F169]/25';
+      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#C8F169] dot-pulse"></span> Fenêtre active • 18:00';
+
+      stockRemaining = 14;
+      document.getElementById('stock-count').textContent = stockRemaining;
+      document.getElementById('stock-bar').style.width = '50%';
+      blisterDays[13].status = 'today';
+      renderBlister();
+    }
+
+    function snoozeTake() {
+      showToast('Rappel décalé de 15 minutes (18:15)');
+    }
+
+    function logPrn() {
+      const status = document.getElementById('prn-status');
+      const btn = document.getElementById('prn-btn');
+      status.textContent = 'Pris à 17:45 • Prochaine autorisée dans 4h00';
+      status.classList.remove('text-[#C8F169]');
+      status.classList.add('text-[#FF8A4C]');
+      btn.textContent = 'Enregistré';
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+      showToast('Prise ponctuelle enregistrée • Sécurité 4h activée');
+    }
+
+    // ==================== BLISTER 2.5D LOGIC ====================
+    function switchBlisterMode(mode) {
+      currentBlisterMode = mode;
+      ['cyclic', 'daily', 'alternate'].forEach(m => {
+        const el = document.getElementById(`mode-${m}`);
+        if (m === mode) {
+          el.className = 'py-2 rounded-xl bg-[#C8F169] text-black font-semibold transition';
+        } else {
+          el.className = 'py-2 rounded-xl text-zinc-400 hover:text-white transition';
+        }
+      });
+
+      const title = document.getElementById('blister-title');
+      const sub = document.getElementById('blister-subtitle');
+
+      if (mode === 'cyclic') {
+        title.textContent = 'Plaquette Nov. (28 alvéoles)';
+        sub.textContent = '21 actifs (Lime) + 7 pause (Cobalt)';
+      } else if (mode === 'daily') {
+        title.textContent = 'Suivi Quotidien (28 jours)';
+        sub.textContent = 'Prise continue sans interruption';
+      } else {
+        title.textContent = 'Rythme Alterné (1 jour / 2)';
+        sub.textContent = '14 prises espacées de 48h';
+      }
+      renderBlister();
+    }
+
+    function renderBlister() {
+      const grid = document.getElementById('blister-grid');
+      grid.innerHTML = '';
+
+      blisterDays.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.onclick = () => openCellSheet(idx);
+        btn.className = 'blister-well aspect-square rounded-2xl flex flex-col items-center justify-center relative';
+
+        let pillVisual = '';
+        let effectiveStatus = item.status;
+
+        if (currentBlisterMode === 'alternate' && item.day % 2 === 0 && item.day !== 14) {
+          effectiveStatus = 'skip-alt';
+        } else if (currentBlisterMode === 'daily' && item.day > 21) {
+          effectiveStatus = 'upcoming';
+        }
+
+        if (effectiveStatus === 'taken') {
+          pillVisual = `<div class="w-4 h-4 rounded-full pill-3d-lime"></div>`;
+        } else if (effectiveStatus === 'late') {
+          pillVisual = `<div class="w-4 h-4 rounded-full pill-3d-mandarin"></div>`;
+        } else if (effectiveStatus === 'pause') {
+          pillVisual = `<div class="w-4 h-4 rounded-full pill-3d-cobalt opacity-80"></div>`;
+        } else if (effectiveStatus === 'today') {
+          btn.classList.add('ring-2', 'ring-[#C8F169]');
+          pillVisual = `<div class="w-4 h-4 rounded-full border-2 border-[#C8F169] animate-pulse"></div>`;
+        } else if (effectiveStatus === 'skip-alt') {
+          pillVisual = `<span class="text-[10px] text-zinc-600">—</span>`;
+        } else {
+          pillVisual = `<div class="w-3.5 h-3.5 rounded-full border border-dashed border-zinc-600"></div>`;
+        }
+
+        btn.innerHTML = `
+          <span class="text-[9px] font-semibold text-zinc-400 tabular-nums mb-0.5">${item.day}</span>
+          ${pillVisual}
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function openCellSheet(index) {
+      selectedCellIndex = index;
+      const item = blisterDays[index];
+      document.getElementById('sheet-cell-title').textContent = `Jour ${item.day} • Novembre`;
+      const labels = {
+        taken: 'Pris à l’heure',
+        late: 'Pris en décalé',
+        missed: 'Oublié',
+        today: 'Aujourd’hui (En attente)',
+        pause: 'Période de pause',
+        upcoming: 'À venir'
+      };
+      document.getElementById('sheet-cell-sub').textContent = `Statut : ${labels[item.status] || 'Planifié'}`;
+      document.getElementById('cell-sheet').classList.add('open');
+    }
+
+    function updateCellStatus(newStatus) {
+      if (selectedCellIndex !== null) {
+        blisterDays[selectedCellIndex].status = newStatus;
+        renderBlister();
+        showToast(`Jour ${blisterDays[selectedCellIndex].day} mis à jour`);
+      }
+      closeSheet('cell-sheet');
+    }
+
+    // ==================== PROTOCOLS & ADD SHEET ====================
+    function renderProtocols() {
+      const container = document.getElementById('protocols-list');
+      container.innerHTML = '';
+
+      protocols.forEach(p => {
+        const displayName = stealthMode ? p.stealth : p.name;
+        const card = document.createElement('div');
+        card.className = 'bento-card p-4 flex items-center justify-between';
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#0D0E11] border border-white/10 flex items-center justify-center">
+              <div class="w-5 h-5 rounded-full pill-3d-${p.pillColor}"></div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-bold text-white">${displayName}</h3>
+              <p class="text-[11px] text-zinc-400 mt-0.5">${p.rhythm}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white/5 text-zinc-300 border border-white/10">
+            Actif
+          </span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openAddSheet() {
+      document.getElementById('add-sheet').classList.add('open');
+    }
+
+    function selectNewRhythm(rhythm) {
+      newSelectedRhythm = rhythm;
+      document.querySelectorAll('.rhythm-choice').forEach(btn => {
+        if (btn.textContent.trim().includes(rhythm.split(' ')[0])) {
+          btn.className = 'rhythm-choice p-2.5 rounded-xl border border-[#C8F169] bg-[#C8F169]/15 text-white font-medium text-left';
+        } else {
+          btn.className = 'rhythm-choice p-2.5 rounded-xl border border-white/10 bg-[#0D0E11] text-zinc-300 font-medium text-left';
+        }
+      });
+    }
+
+    function selectNewColor(color) {
+      newSelectedColor = color;
+      document.querySelectorAll('.color-choice').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-white');
+        if (btn.classList.contains(`pill-3d-${color}`)) {
+          btn.classList.add('ring-2', 'ring-white');
+        }
+      });
+    }
+
+    function saveNewProtocol() {
+      const input = document.getElementById('new-med-name');
+      const name = input.value.trim() || 'Magnésium Marin';
+      protocols.unshift({
+        id: Date.now(),
+        name: name,
+        stealth: `Protocole #0${protocols.length + 1}`,
+        rhythm: newSelectedRhythm,
+        pillColor: newSelectedColor,
+        active: true
+      });
+      input.value = '';
+      renderProtocols();
+      closeSheet('add-sheet');
+      showToast(`"${name}" ajouté au moteur de rythmes`);
+    }
+
+    function closeSheet(id, e) {
+      if (!e || e.target.id === id) {
+        document.getElementById(id).classList.remove('open');
+      }
+    }
+
+    // ==================== TOAST ====================
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    // Init
+    renderBlister();
+    renderProtocols();
+  </script>
+</body>
+</html>

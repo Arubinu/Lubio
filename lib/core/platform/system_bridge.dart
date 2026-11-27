@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Dart side of the "app.lubio/system" channel (see MainActivity.kt).
+// Every call degrades gracefully on the web, in tests and on old Android.
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+class SystemBridge {
+  SystemBridge._();
+
+  static const _channel = MethodChannel('app.lubio/system');
+
+  static bool get _android =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  /// System accent as (fill, text on light background), Android 12+ only.
+  static Future<(int, int)?> accentColors() async {
+    if (!_android) return null;
+    try {
+      final list = await _channel.invokeListMethod<int>('accentColors');
+      if (list == null || list.length < 2) return null;
+      return (list[0], list[1]);
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  static Future<bool> isIgnoringBatteryOptimizations() async {
+    if (!_android) return true;
+    try {
+      return await _channel.invokeMethod<bool>('isIgnoringBatteryOptimizations') ?? false;
+    } on Exception {
+      return false;
+    }
+  }
+
+  static Future<void> requestIgnoreBatteryOptimizations() async {
+    if (!_android) return;
+    try {
+      await _channel.invokeMethod<bool>('requestIgnoreBatteryOptimizations');
+    } on Exception {
+      // Nothing else to try.
+    }
+  }
+
+  /// Hides the app content in the recent apps screen (FLAG_SECURE).
+  static Future<void> setSecure(bool on) async {
+    if (!_android) return;
+    try {
+      await _channel.invokeMethod<bool>('setSecure', on);
+    } on Exception {
+      // Not critical.
+    }
+  }
+
+  /// Used when the notification permission was refused for good: Android no
+  /// longer shows the prompt, the user has to switch it on in the settings.
+  static Future<void> openNotificationSettings() async {
+    if (!_android) return;
+    try {
+      await _channel.invokeMethod<bool>('openNotificationSettings');
+    } on Exception {
+      // Nothing else to try.
+    }
+  }
+}

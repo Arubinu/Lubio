@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Renders the main screens with the real fonts to PNG files, to review the
+// UI without a device:
+//   LUBIO_SCREENSHOTS=1 ./tool/flutter.sh test test/screenshots_test.dart --update-goldens
+// Output: test/goldens/*.png (not committed, see .gitignore).
+
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lubio/app/app_state.dart';
+import 'package:lubio/app/home_shell.dart';
+import 'package:lubio/app/theme.dart';
+import 'package:lubio/core/intake/intake_store.dart';
+import 'package:lubio/core/model/treatment.dart';
+import 'package:lubio/core/lock/app_lock.dart';
+import 'package:lubio/core/storage/vault.dart';
+import 'package:lubio/features/lock/lock_screen.dart';
+import 'package:lubio/features/onboarding/onboarding_screen.dart';
+import 'package:lubio/features/regularity/regularity_screen.dart';
+import 'package:lubio/features/settings/settings_screen.dart';
+import 'package:lubio/features/backup/backup_screens.dart';
+import 'package:lubio/features/journal/journal_view.dart';
+import 'package:lubio/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+Future<void> _loadFont(String family, String path) async {
+  final bytes = File(path).readAsBytesSync();
+  final loader = FontLoader(family)..addFont(Future.value(ByteData.view(bytes.buffer)));
+  await loader.load();
+}
+
+final _skip = !Platform.environment.containsKey('LUBIO_SCREENSHOTS');
+
+/// Pumps [home] with the demo data, then runs [then] (taps…) and saves
+/// the golden. [height] in logical pixels (taller for long screens).
+void shot(
+  String name, {
+  required Widget Function() home,
+  bool dark = true,
+  bool demo = true,
+  AccentChoice accent = AccentChoice.lime,
+  double height = 844,
+  Future<void> Function(WidgetTester)? then,
+  Future<void> Function(IntakeStore)? prepare,
+  String language = 'fr',
+}) {
+  testWidgets(name, skip: _skip, (tester) async {
+    // Not Android: keeps the notification plugin out of the test.
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    Vault.platform = Vault(MemoryKeyProvider());
+    tester.view.physicalSize = Size(390 * 3, height * 3);
+    tester.view.devicePixelRatio = 3;
+
+    late AppState state;
+    await tester.runAsync(() async {
+      final store = IntakeStore();
+      if (demo) await store.seedDemoIfEmpty();
+      await store.setAccent(accent.name);
+      await store.setLanguage(language);
+      if (prepare != null) await prepare(store);
+      state = AppState();
+      await state.refresh();
+    });
+
+    await tester.pumpWidget(
+      AppScope(
+        state: state,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: lubioTheme(dark: dark, accent: state.accent),
+          locale: state.locale,
+          supportedLocales: supportedLocales,
+          localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
+          home: home(),
+        ),
+      ),
+    );
+    await tester.pump();
+    if (then != null) await then(tester);
+    await tester.pump(const Duration(milliseconds: 400));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
+    debugDefaultTargetPlatformOverride = null;
+    addTearDown(tester.view.reset);
+  });
+}
+
+Future<void> Function(WidgetTester) _tab(String label) => (tester) async {
+  await tester.tap(find.text(label));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+};
+
+void main() {
+  setUpAll(() async {
+    await _loadFont('Inter', 'assets/fonts/Inter.ttf');
+    await _loadFont('SpaceGrotesk', 'assets/fonts/SpaceGrotesk.ttf');
+    final root = Platform.environment['FLUTTER_ROOT'] ?? '.tooling/flutter';
+    await _loadFont('MaterialIcons', '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  });
+
+  for (final dark in [true, false]) {
+    final m = dark ? 'dark' : 'light';
+    shot('${m}_focus', dark: dark, home: () => const HomeShell());
+    shot('${m}_plaquette', dark: dark, home: () => const HomeShell(), then: _tab('Plaquette'));
+    shot('${m}_protocoles', dark: dark, home: () => const HomeShell(), then: _tab('Protocoles'));
+    shot('${m}_settings', dark: dark, height: 1500, home: () => const SettingsScreen());
+    shot('${m}_regularity', dark: dark, height: 1250, home: () => RegularityScreen(treatmentId: mainTreatmentId));
+  }
+
+  shot('light_focus_lavender', dark: false, accent: AccentChoice.lavender, home: () => const HomeShell());
+  shot('dark_focus_mint', accent: AccentChoice.mint, home: () => const HomeShell());
+
+  shot('dark_supply_sheet', home: () => const HomeShell(), then: (tester) async {
+    await tester.tap(find.text('Stock boîte'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  shot('dark_blister_sheet', home: () => const HomeShell(), then: (tester) async {
+    await _tab('Plaquette')(tester);
+    await tester.tap(find.text('14').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  for (var page = 0; page < 5; page++) {
+    shot('onboarding_$page', demo: false, home: () => const OnboardingScreen(), then: (tester) async {
+      for (var i = 0; i < page; i++) {
+        await tester.tap(find.text(i == 0 ? 'Configurer mon traitement' : 'Continuer'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+    });
+  }
+  shot('light_onboarding_1', dark: false, demo: false, home: () => const OnboardingScreen(), then: (tester) async {
+    await tester.tap(find.text('Configurer mon traitement'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  shot('dark_privacy', home: () => const PrivacySettingsPage(), prepare: (store) async {
+    await store.setLockMode('pin');
+    await store.setLockDelay(60);
+  });
+  shot('light_privacy', dark: false, home: () => const PrivacySettingsPage());
+  shot('dark_pin_setup', home: () => const PinSetupScreen());
+  shot('dark_lock_pin', home: () => const LockScreen(), prepare: (store) async {
+    const salt = 'test-salt';
+    await store.setPin(AppLock.hashPin('1234', salt), salt, 4);
+    await store.setLockMode('pin');
+  }, then: (tester) async {
+    await tester.tap(find.text('1'));
+    await tester.tap(find.text('2'));
+    await tester.pump();
+  });
+  shot('light_lock_pin', dark: false, home: () => const LockScreen(), prepare: (store) async {
+    const salt = 'test-salt';
+    await store.setPin(AppLock.hashPin('1234', salt), salt, 4);
+    await store.setLockMode('pin');
+  });
+
+  shot('dark_journal', home: () => const HomeShell(), then: _tab('Journal'));
+  shot('light_journal_editor', dark: false, home: () => const Scaffold(body: SizedBox()), then: (tester) async {
+    final ctx = tester.element(find.byType(SizedBox).last);
+    showJournalEditor(ctx);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+  shot('dark_export_backup', height: 1100, home: () => const ExportBackupScreen());
+  shot('dark_import_backup', home: () => const ImportBackupScreen());
+  shot('en_dark_focus', language: 'en', home: () => const HomeShell());
+  shot('en_light_settings', language: 'en', dark: false, height: 1100, home: () => const SettingsScreen());
+  shot('en_dark_regularity', language: 'en', height: 1250, home: () => RegularityScreen(treatmentId: mainTreatmentId));
+  shot('en_onboarding_1', language: 'en', demo: false, home: () => const OnboardingScreen(), then: (tester) async {
+    await tester.tap(find.text('Set up my treatment'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+  shot('en_dark_blister', language: 'en', home: () => const HomeShell(), then: _tab('Pack'));
+}
