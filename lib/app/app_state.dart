@@ -80,6 +80,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// The lock screen covers the app.
   bool locked = false;
   bool deviceLockAvailable = false;
+
+  /// Icon of the app on the home screen (see LauncherIconPicker).
+  String launcherIcon = 'lubio';
   DateTime? _backgroundAt;
   bool _authenticating = false;
   DateTime now = DateTime.now();
@@ -125,6 +128,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final colors = await SystemBridge.accentColors();
     systemAccent = colors == null ? null : Accent(Color(colors.$1), Color(colors.$2));
     deviceLockAvailable = await AppLock.deviceLockAvailable();
+    launcherIcon = await SystemBridge.launcherIcon() ?? await _store.launcherIcon();
     await checkPermissions();
   }
 
@@ -401,6 +405,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> removeTreatment(Treatment t) async {
     await _store.saveTreatments(treatments.where((x) => x.id != t.id).toList());
+    await refresh(reschedule: true);
+  }
+
+  Future<void> setLauncherIcon(String name) async {
+    if (!await SystemBridge.setLauncherIcon(name)) return;
+    launcherIcon = name;
+    await _store.setLauncherIcon(name);
+    // Notification icon follows (neutral when disguised).
     await refresh(reschedule: true);
   }
 

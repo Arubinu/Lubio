@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used by name from Dart (notification icons) or by the launcher aliases:
+     must survive resource shrinking of release builds. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_*,@mipmap/ic_launcher_*" />

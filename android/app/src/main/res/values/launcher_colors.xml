@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_lubio_bg">#0D0E11</color>
+    <color name="ic_launcher_agenda_bg">#F1F3F4</color>
+    <color name="ic_launcher_notes_bg">#FFC94D</color>
+    <color name="ic_launcher_weather_bg">#3D8BFD</color>
+    <color name="ic_launcher_calc_bg">#2B2F36</color>
+</resources>

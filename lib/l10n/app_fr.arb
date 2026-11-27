@@ -1263,5 +1263,20 @@
   },
   "reportColDose": "Dose",
   "reportColPlanned": "Prévue",
-  "severalTimesHint": "Plusieurs heures = plusieurs prises par jour, chacune avec son rappel."
+  "severalTimesHint": "Plusieurs heures = plusieurs prises par jour, chacune avec son rappel.",
+  "appIcon": "Icône de l'application",
+  "appIconHint": "Pour plus de discrétion, Lubio peut apparaître sous une autre icône et un autre nom sur l'écran d'accueil. Le changement peut prendre quelques secondes, et certains écrans d'accueil retirent le raccourci : ajoutez-le de nouveau depuis la liste des applications. Les notifications prennent alors une icône neutre ; le nom « Lubio » reste visible dans les réglages d'Android.",
+  "appIconAndroidOnly": "Disponible dans l'application Android.",
+  "appIconChanged": "Icône : {name}",
+  "@appIconChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "launcherAgenda": "Agenda",
+  "launcherNotes": "Notes",
+  "launcherWeather": "Météo",
+  "launcherCalc": "Calculatrice"
 }

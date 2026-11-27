@@ -69,6 +69,10 @@ flutter:
   uses-material-design: true
   generate: true
 
+  # Previews of the launcher icons (drawn by tool/make_icons.py).
+  assets:
+    - assets/launcher/
+
   # Embedded fonts (SIL Open Font License, see assets/fonts/OFL-*.txt).
   # Not loaded from the network: no request leaves the device.
   fonts:

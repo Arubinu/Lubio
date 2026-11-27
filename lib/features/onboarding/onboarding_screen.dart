@@ -20,6 +20,8 @@ import '../settings/settings_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../core/schedule/schedule.dart';
 import '../../shared/pill_color_picker.dart';
+import '../settings/launcher_icon_picker.dart';
+import '../../core/platform/system_bridge.dart';
 
 enum _Rhythm { c21, c24, continuous, other }
 
@@ -480,6 +482,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           onChanged: (_) => s.toggleStealth(),
         ),
       ),
+      if (SystemBridge.canChangeLauncherIcon)
+        SettingsSection(title: context.l10n.appIcon, child: const LauncherIconPicker()),
       SettingsSection(
         title: context.l10n.lock,
         child: ListTile(

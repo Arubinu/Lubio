@@ -359,6 +359,12 @@ class IntakeStore {
 
   Future<void> setAccent(String value) => _prefs.setString(_kAccent, value);
 
+  /// Launcher icon chosen in the app (kept here for the notification icon,
+  /// read in the background isolate too). Not part of backups.
+  Future<String> launcherIcon() async => await _prefs.getString('ui.launcherIcon') ?? 'lubio';
+
+  Future<void> setLauncherIcon(String value) => _prefs.setString('ui.launcherIcon', value);
+
   /// First-run tour done (or example data / backup loaded).
   Future<bool> onboarded() async => await _prefs.getBool(_kOnboarded) ?? false;
 

@@ -2,7 +2,9 @@
 package app.lubio
 
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -36,6 +38,8 @@ class MainActivity : FlutterFragmentActivity() {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                         result.success(start(intent))
                     }
+                    "launcherIcon" -> result.success(currentLauncherIcon())
+                    "setLauncherIcon" -> result.success(setLauncherIcon(call.arguments as String))
                     // Open a file saved by the user (PDF summary) in another app.
                     "openDocument" -> {
                         val uri = Uri.parse(call.argument<String>("uri"))
@@ -60,6 +64,36 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private val launcherIcons = listOf("lubio", "agenda", "notes", "weather", "calc")
+
+    /** Activity-alias of a launcher icon (see AndroidManifest.xml). */
+    private fun alias(name: String) = ComponentName(
+        packageName,
+        "${MainActivity::class.java.`package`!!.name}.Launcher${name.replaceFirstChar { it.uppercase() }}",
+    )
+
+    private fun currentLauncherIcon(): String {
+        for (name in launcherIcons) {
+            val state = packageManager.getComponentEnabledSetting(alias(name))
+            if (state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return name
+        }
+        return "lubio"
+    }
+
+    /** Enables the chosen launcher entry first, then disables the others. */
+    private fun setLauncherIcon(name: String): Boolean {
+        if (name !in launcherIcons) return false
+        val pm = packageManager
+        val flags = PackageManager.DONT_KILL_APP
+        pm.setComponentEnabledSetting(alias(name), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, flags)
+        for (other in launcherIcons) {
+            if (other != name) {
+                pm.setComponentEnabledSetting(alias(other), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, flags)
+            }
+        }
+        return true
     }
 
     /** [fill, darker variant for text on light backgrounds], or null before Android 12. */

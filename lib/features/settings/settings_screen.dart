@@ -18,6 +18,7 @@ import '../supply/supply_sheet.dart';
 import 'permission_checklist.dart';
 import '../../l10n/l10n.dart';
 import '../../core/model/treatment.dart';
+import 'launcher_icon_picker.dart';
 
 String _themeLabel(L10n l, ThemeMode m) => switch (m) {
   ThemeMode.light => l.themeLight,
@@ -564,6 +565,10 @@ class PrivacySettingsPage extends StatelessWidget {
               ],
             ],
           ),
+        ),
+        SettingsSection(
+          title: context.l10n.appIcon,
+          child: const LauncherIconPicker(),
         ),
         SettingsSection(
           title: context.l10n.stealthMode,

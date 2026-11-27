@@ -84,6 +84,13 @@ void shot(
     await tester.pump();
     if (then != null) await then(tester);
     await tester.pump(const Duration(milliseconds: 400));
+    // Asset images are decoded outside the fake clock.
+    await tester.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await tester.pump();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
     debugDefaultTargetPlatformOverride = null;
     addTearDown(tester.view.reset);
@@ -194,7 +201,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   });
 
-  shot('dark_privacy', home: () => const PrivacySettingsPage(), prepare: (store) async {
+  shot('dark_privacy', height: 1500, home: () => const PrivacySettingsPage(), prepare: (store) async {
     await store.setLockMode('pin');
     await store.setLockDelay(60);
   });

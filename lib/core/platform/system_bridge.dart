@@ -46,6 +46,28 @@ class SystemBridge {
     }
   }
 
+  /// Icon of the app on the home screen can be changed (Android only).
+  static bool get canChangeLauncherIcon => _android;
+
+  /// 'lubio' | 'agenda' | 'notes' | 'weather' | 'calc'
+  static Future<String?> launcherIcon() async {
+    if (!_android) return null;
+    try {
+      return await _channel.invokeMethod<String>('launcherIcon');
+    } on Exception {
+      return null;
+    }
+  }
+
+  static Future<bool> setLauncherIcon(String name) async {
+    if (!_android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('setLauncherIcon', name) ?? false;
+    } on Exception {
+      return false;
+    }
+  }
+
   /// Whether a saved file can be opened in another app (Android only).
   static bool get canOpenDocuments => _android;
 

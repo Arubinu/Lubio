@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Names under the launcher icons (see the activity-alias in the manifest). -->
+<resources>
+    <string name="launcher_lubio" translatable="false">Lubio</string>
+    <string name="launcher_agenda">Calendar</string>
+    <string name="launcher_notes">Notes</string>
+    <string name="launcher_weather">Weather</string>
+    <string name="launcher_calc">Calculator</string>
+</resources>

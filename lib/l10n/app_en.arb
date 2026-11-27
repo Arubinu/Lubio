@@ -500,5 +500,13 @@
   "doseSince": "From {date}: {dose}",
   "reportColDose": "Dose",
   "reportColPlanned": "Planned",
-  "severalTimesHint": "Several times = several doses a day, each with its own reminder."
+  "severalTimesHint": "Several times = several doses a day, each with its own reminder.",
+  "appIcon": "App icon",
+  "appIconHint": "For more discretion, Lubio can show another icon and name on the home screen. The change may take a few seconds, and some home screens remove the shortcut: add it again from the app list. Notifications then use a neutral icon; the name \"Lubio\" stays visible in the Android settings.",
+  "appIconAndroidOnly": "Available in the Android app.",
+  "appIconChanged": "Icon: {name}",
+  "launcherAgenda": "Calendar",
+  "launcherNotes": "Notes",
+  "launcherWeather": "Weather",
+  "launcherCalc": "Calculator"
 }

@@ -132,7 +132,7 @@ class ReminderNotifications {
     if (!supported) return;
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('ic_stat_lubio'),
       ),
       onDidReceiveNotificationResponse: (r) async {
         await handleResponse(r);
@@ -195,10 +195,16 @@ class ReminderNotifications {
       ? AndroidScheduleMode.exactAllowWhileIdle
       : AndroidScheduleMode.inexactAllowWhileIdle;
 
-  static NotificationDetails _details(L10n t, {required bool followUp, required String group}) => NotificationDetails(
+  /// Small icon: the pill, or a neutral bell when the app is disguised
+  /// (other launcher icon) or in discreet mode.
+  static Future<String> _icon() async =>
+      await _store.launcherIcon() != 'lubio' || await _store.stealth() ? 'ic_stat_neutral' : 'ic_stat_lubio';
+
+  static NotificationDetails _details(L10n t, {required bool followUp, required String group, required String icon}) => NotificationDetails(
     android: AndroidNotificationDetails(
       followUp ? _channelFollowUps : _channelReminders,
       followUp ? t.notifChannelFollowUps : t.notifChannelReminders,
+      icon: icon,
       importance: followUp ? Importance.max : Importance.high,
       priority: Priority.high,
       category: AndroidNotificationCategory.reminder,
@@ -222,13 +228,13 @@ class ReminderNotifications {
     required _Payload payload,
     required bool followUp,
     required AndroidScheduleMode mode,
-  }) => _plugin.zonedSchedule(
+  }) async => _plugin.zonedSchedule(
     id: id,
     scheduledDate: at,
     title: 'Lubio',
     body: body,
     payload: payload.encode(),
-    notificationDetails: _details(t, followUp: followUp, group: 'dose-${payload.treatmentId}'),
+    notificationDetails: _details(t, followUp: followUp, group: 'dose-${payload.treatmentId}', icon: await _icon()),
     androidScheduleMode: mode,
   );
 
@@ -295,6 +301,7 @@ class ReminderNotifications {
     if (!await _store.supplyAlerts()) return;
     final mode = await _mode();
     final now = tz.TZDateTime.now(tz.local);
+    final icon = await _icon();
 
     Future<void> show(int id, DateTime day, String body) async {
       final when = tz.TZDateTime(tz.local, day.year, day.month, day.day, _supplyHour);
@@ -308,6 +315,7 @@ class ReminderNotifications {
           android: AndroidNotificationDetails(
             _channelSupply,
             t.notifChannelSupply,
+            icon: icon,
             category: AndroidNotificationCategory.reminder,
             visibility: NotificationVisibility.private,
           ),
@@ -442,6 +450,7 @@ class ReminderNotifications {
           android: AndroidNotificationDetails(
             _channelConfirm,
             t.notifChannelConfirmations,
+            icon: await _icon(),
             importance: Importance.low,
             priority: Priority.low,
             playSound: false,

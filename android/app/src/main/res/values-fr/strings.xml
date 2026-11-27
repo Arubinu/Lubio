@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launcher_agenda">Agenda</string>
+    <string name="launcher_notes">Notes</string>
+    <string name="launcher_weather">Météo</string>
+    <string name="launcher_calc">Calculatrice</string>
+</resources>
