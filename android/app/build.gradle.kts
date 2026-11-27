@@ -1,8 +1,22 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Release signing: android/key.properties (local, ignored by git) or the
+// LUBIO_KEYSTORE* environment variables (CI). Without them, release builds
+// fall back to the debug key so that `flutter run --release` still works.
+val keyProperties = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) FileInputStream(f).use { load(it) }
+}
+fun signing(property: String, env: String): String? =
+    keyProperties.getProperty(property) ?: System.getenv(env)?.takeIf { it.isNotEmpty() }
+val releaseStoreFile = signing("storeFile", "LUBIO_KEYSTORE")
 
 android {
     namespace = "app.lubio"
@@ -30,12 +44,28 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = signing("storePassword", "LUBIO_KEYSTORE_PASSWORD")
+                keyAlias = signing("keyAlias", "LUBIO_KEY_ALIAS")
+                keyPassword = signing("keyPassword", "LUBIO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
+    }
+
+    // No Google-signed dependency metadata in the APK: alternative stores
+    // (F-Droid, IzzyOnDroid) reject or flag it, and it is useless outside Play.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 }
 
