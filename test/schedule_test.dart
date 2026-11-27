@@ -85,7 +85,7 @@ void main() {
   test('adherence counts late as taken and breaks the streak on a miss', () {
     final t = pill();
     final now = DateTime(2026, 11, 14, 12);
-    IntakeRecord? recordFor(String day) {
+    IntakeRecord? recordFor(String day, int dose) {
       final d = DateTime.parse(day);
       if (d.day == 5) return null; // missed
       if (d.day >= 14) return null; // today: still open
@@ -104,10 +104,10 @@ void main() {
     final now = DateTime(2026, 11, 14, 12);
     // 8 pills: days 14..21 are covered, the pause needs none, run-out is
     // the first day of the next pack.
-    expect(stockRunOutDay(t, now, 8, takenToday: false), DateTime(2026, 11, 29));
+    expect(stockRunOutDay(t, now, 8), DateTime(2026, 11, 29));
     // Taken today: 8 pills cover 15..21 + 29, run-out on the 30th.
-    expect(stockRunOutDay(t, now, 8, takenToday: true), DateTime(2026, 11, 30));
-    expect(stockRunOutDay(t, now, 0, takenToday: false), DateTime(2026, 11, 14));
+    expect(stockRunOutDay(t, now, 8, recordedToday: 1), DateTime(2026, 11, 30));
+    expect(stockRunOutDay(t, now, 0), DateTime(2026, 11, 14));
     expect(stockAlertDay(t, DateTime(2026, 11, 29)), DateTime(2026, 11, 22));
   });
 
@@ -140,7 +140,7 @@ void main() {
   test('history stats: window, outside, not taken, streak, median', () {
     final t = pill();
     final now = DateTime(2026, 11, 14, 12);
-    IntakeRecord? recordFor(String day) {
+    IntakeRecord? recordFor(String day, int dose) {
       final d = DateTime.parse(day);
       if (d.day == 5 || d.day >= 14) return null;
       final late = d.day == 9;

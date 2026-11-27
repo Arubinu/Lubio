@@ -25,11 +25,12 @@ const maxPackDays = 42;
 /// days. Otherwise one pack ([Treatment.packSize], else the box), spread
 /// over the rhythm, kept between 1 and 6 weeks so the grid stays readable.
 int periodLength(Treatment t) {
-  final pills = t.packSize ?? t.stockPerBox;
+  // Days covered by one pack: several doses a day use it faster.
+  final days = ((t.packSize ?? t.stockPerBox) / t.dosesPerDay).ceil();
   return switch (t.kind) {
     RhythmKind.cyclic => t.activeDays + t.pauseDays,
-    RhythmKind.everyNDays => (pills * t.intervalDays).clamp(7, maxPackDays),
-    _ => pills.clamp(7, maxPackDays),
+    RhythmKind.everyNDays => (days * t.intervalDays).clamp(7, maxPackDays),
+    _ => days.clamp(7, maxPackDays),
   };
 }
 
@@ -54,8 +55,11 @@ int periodIndex(Treatment t, DateTime date) {
 DateTime periodStart(Treatment t, DateTime date) =>
     dateOnly(date).subtract(Duration(days: periodIndex(t, date)));
 
-DateTime plannedAt(Treatment t, DateTime date) =>
-    DateTime(date.year, date.month, date.day, t.minutes ~/ 60, t.minutes % 60);
+/// Planned time of [dose] (0 = first of the day) on [date].
+DateTime plannedAt(Treatment t, DateTime date, [int dose = 0]) {
+  final m = t.times[dose.clamp(0, t.dosesPerDay - 1)];
+  return DateTime(date.year, date.month, date.day, m ~/ 60, m % 60);
+}
 
 /// Next dose day on or after [from] (null for on-demand treatments).
 DateTime? nextDoseDay(Treatment t, DateTime from) {
@@ -70,24 +74,45 @@ DateTime? nextDoseDay(Treatment t, DateTime from) {
 
 enum CellStatus { taken, late, missed, today, pause, skip, upcoming }
 
+/// Status of one dose ([dose], 0 = first of the day).
 CellStatus cellStatus(
   Treatment t,
   DateTime date,
   DateTime now,
-  IntakeRecord? record,
-) {
+  IntakeRecord? record, {
+  int dose = 0,
+}) {
   if (!isDoseDay(t, date)) {
     return t.kind == RhythmKind.cyclic ? CellStatus.pause : CellStatus.skip;
   }
   if (record != null) {
     if (record.status == IntakeStatus.missed) return CellStatus.missed;
-    final late = record.takenAt.difference(plannedAt(t, date)).inMinutes >
+    final late = record.takenAt.difference(plannedAt(t, date, dose)).inMinutes >
         t.toleranceMinutes;
     return late ? CellStatus.late : CellStatus.taken;
   }
   final c = daysBetween(now, date);
   if (c == 0) return CellStatus.today;
   return c < 0 ? CellStatus.missed : CellStatus.upcoming;
+}
+
+/// Status of a whole day: taken only when every dose of the day is.
+CellStatus dayStatus(
+  Treatment t,
+  DateTime date,
+  DateTime now,
+  IntakeRecord? Function(int dose) recordOf,
+) {
+  if (t.dosesPerDay == 1) return cellStatus(t, date, now, recordOf(0));
+  final all = [for (var i = 0; i < t.dosesPerDay; i++) cellStatus(t, date, now, recordOf(i), dose: i)];
+  final first = all.first;
+  if (first == CellStatus.pause || first == CellStatus.skip) return first;
+  if (all.every((s) => s == CellStatus.taken || s == CellStatus.late)) {
+    return all.contains(CellStatus.late) ? CellStatus.late : CellStatus.taken;
+  }
+  if (all.contains(CellStatus.today)) return CellStatus.today;
+  if (all.every((s) => s == CellStatus.upcoming)) return CellStatus.upcoming;
+  return CellStatus.missed;
 }
 
 class Adherence {
@@ -106,7 +131,7 @@ class Adherence {
 Adherence adherence(
   Treatment t,
   DateTime now,
-  IntakeRecord? Function(String day) recordFor, {
+  IntakeRecord? Function(String day, int dose) recordFor, {
   int days = 30,
 }) {
   final today = dateOnly(now);
@@ -115,11 +140,13 @@ Adherence adherence(
   for (var i = days - 1; i >= 0; i--) {
     final day = DateTime(today.year, today.month, today.day - i);
     if (!isDoseDay(t, day)) continue;
-    final s = cellStatus(t, day, now, recordFor(dayKey(day)));
-    if (s == CellStatus.today) continue; // still open
-    planned++;
-    if (s == CellStatus.taken || s == CellStatus.late) taken++;
-    statuses.add(s);
+    for (var dose = 0; dose < t.dosesPerDay; dose++) {
+      final s = cellStatus(t, day, now, recordFor(dayKey(day), dose), dose: dose);
+      if (s == CellStatus.today) continue; // still open
+      planned++;
+      if (s == CellStatus.taken || s == CellStatus.late) taken++;
+      statuses.add(s);
+    }
   }
   var streak = 0;
   for (final s in statuses.reversed) {
@@ -137,9 +164,12 @@ Adherence adherence(
 
 /// One planned dose of the history.
 class DosePoint {
-  const DosePoint(this.date, this.status, this.offsetMinutes, this.record);
+  const DosePoint(this.date, this.status, this.offsetMinutes, this.record, [this.dose = 0]);
 
   final DateTime date;
+
+  /// Index of the dose in the day.
+  final int dose;
 
   /// taken, late, missed or today.
   final CellStatus status;
@@ -180,7 +210,7 @@ class HistoryStats {
 List<DosePoint> doseHistory(
   Treatment t,
   DateTime now,
-  IntakeRecord? Function(String day) recordFor, {
+  IntakeRecord? Function(String day, int dose) recordFor, {
   int days = 30,
 }) {
   final today = dateOnly(now);
@@ -188,12 +218,14 @@ List<DosePoint> doseHistory(
   for (var i = days - 1; i >= 0; i--) {
     final day = DateTime(today.year, today.month, today.day - i);
     if (!isDoseDay(t, day)) continue;
-    final r = recordFor(dayKey(day));
-    final s = cellStatus(t, day, now, r);
-    final taken = s == CellStatus.taken || s == CellStatus.late;
-    out.add(
-      DosePoint(day, s, taken ? r!.takenAt.difference(plannedAt(t, day)).inMinutes : null, r),
-    );
+    for (var dose = 0; dose < t.dosesPerDay; dose++) {
+      final r = recordFor(dayKey(day), dose);
+      final s = cellStatus(t, day, now, r, dose: dose);
+      final taken = s == CellStatus.taken || s == CellStatus.late;
+      out.add(
+        DosePoint(day, s, taken ? r!.takenAt.difference(plannedAt(t, day, dose)).inMinutes : null, r, dose),
+      );
+    }
   }
   return out;
 }
@@ -231,36 +263,44 @@ HistoryStats historyStats(List<DosePoint> points) {
 // -----------------------------------------------------------------------------
 // Stock
 
-/// Units left: stock counted at [Treatment.stockDate] minus the doses taken
-/// since then.
-int stockLeft(Treatment t, Iterable<IntakeRecord> intakes) {
+/// Units left: stock counted at [Treatment.stockDate] minus the quantity
+/// taken since then (each record keeps its own quantity).
+double stockLeft(Treatment t, Iterable<IntakeRecord> intakes) {
   final since = t.stockDate == null ? null : parseDay(t.stockDate!);
-  final used = intakes.where(
-    (r) =>
-        r.treatmentId == t.id &&
+  var used = 0.0;
+  for (final r in intakes) {
+    if (r.treatmentId == t.id &&
         !r.test &&
         r.status == IntakeStatus.taken &&
-        (since == null || !parseDay(r.day).isBefore(since)),
-  );
-  return (t.stockCount - used.length).clamp(0, 99999);
+        (since == null || !parseDay(r.day).isBefore(since))) {
+      used += r.quantity ?? t.doseOn(r.day).quantity;
+    }
+  }
+  return (t.stockCount - used).clamp(0, 99999).toDouble();
 }
 
 /// First planned day the stock no longer covers (null for on-demand
 /// treatments or when it is more than two years away).
+///
+/// [recordedToday] doses of today are already counted (taken or marked as
+/// not taken) and use nothing more.
 DateTime? stockRunOutDay(
   Treatment t,
   DateTime now,
-  int stock, {
-  required bool takenToday,
+  double stock, {
+  int recordedToday = 0,
 }) {
   if (t.kind == RhythmKind.prn) return null;
   var left = stock;
   var d = dateOnly(now);
-  if (takenToday) d = DateTime(d.year, d.month, d.day + 1);
   for (var i = 0; i < 800; i++) {
     if (isDoseDay(t, d)) {
-      if (left <= 0) return d;
-      left--;
+      final q = t.doseOn(dayKey(d)).quantity;
+      final from = i == 0 ? recordedToday : 0;
+      for (var dose = from; dose < t.dosesPerDay; dose++) {
+        if (left + 1e-9 < q) return d;
+        left -= q;
+      }
     }
     d = DateTime(d.year, d.month, d.day + 1);
   }

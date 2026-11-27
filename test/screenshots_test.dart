@@ -133,6 +133,38 @@ void main() {
     await store.saveTreatments([for (final t in await store.treatments()) if (t.isMain) t]);
   });
 
+  // Vitamin twice a day, half a tablet since a few days: details sheet.
+  Future<void> twiceADay(IntakeStore store) async {
+    final now = DateTime.now();
+    final list = await store.treatments();
+    await store.saveTreatments([
+      for (final t in list)
+        t.id == 'vitd'
+            ? t
+                .withTimes([9 * 60, 21 * 60])
+                .withDoseStep(DoseStep(from: dayKey(DateTime(now.year, now.month, now.day - 20)), strength: '1000 UI'))
+                .withDoseStep(DoseStep(from: dayKey(DateTime(now.year, now.month, now.day - 3)), quantity: 0.5, strength: '1000 UI'))
+                .copyWith(color: const PillColor(0xFFB06BFF))
+            : t,
+    ]);
+  }
+
+  shot('dark_protocol_details', height: 1300, home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
+    await _tab('Protocoles')(tester);
+    await tester.tap(find.text('Vitamine D3 2000 UI'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  shot('dark_plaquette_twice', home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
+    await _tab('Plaquette')(tester);
+    await tester.tap(find.textContaining('Vitamine'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  shot('dark_data_settings', height: 1400, home: () => const DataSettingsPage());
+
   shot('dark_plaquette_vitd', home: () => const HomeShell(), then: (tester) async {
     await _tab('Plaquette')(tester);
     await tester.tap(find.textContaining('Vitamine'));

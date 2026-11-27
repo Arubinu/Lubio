@@ -4,6 +4,8 @@
 // set by applyLocale() in lib/l10n/l10n.dart). Times are always 24 h.
 
 import 'package:intl/intl.dart';
+import '../model/treatment.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 String get _lang => Intl.getCurrentLocale().split(RegExp('[_-]')).first;
 
@@ -33,6 +35,26 @@ String hhmm(DateTime t) =>
 
 String minutesLabel(int minutes) =>
     '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';
+
+/// Every planned time of [t], "08:00, 20:00".
+String timesLabel(Treatment t) => t.times.map(minutesLabel).join(', ');
+
+/// "1 comprimé", "½ comprimé", "2 comprimés · 20 µg".
+String doseLabel(L10n l, DoseStep step) {
+  final q = step.quantity;
+  final whole = q == q.roundToDouble();
+  final qty = switch (q) {
+    0.25 => '¼',
+    0.5 => '½',
+    0.75 => '¾',
+    _ => whole ? q.round().toString() : decimal(q, digits: 2).replaceAll(RegExp(r'[,.]?0+$'), ''),
+  };
+  // French uses the singular below 2 ("1,5 comprimé"), English only for 1.
+  final n = l.localeName.startsWith('fr') ? (q < 2 ? 1 : 2) : (q == 1 ? 1 : 2);
+  final dose = l.doseQuantity(qty, n);
+  final strength = step.strength?.trim() ?? '';
+  return strength.isEmpty ? dose : l.doseWithStrength(dose, strength);
+}
 
 /// "3 h 40" / "45 min"
 String durationLabel(Duration d) {

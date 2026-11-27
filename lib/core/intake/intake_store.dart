@@ -27,6 +27,9 @@ class IntakeRecord {
     this.treatmentId = mainTreatmentId,
     this.status = IntakeStatus.taken,
     this.test = false,
+    this.dose = 0,
+    this.quantity,
+    this.strength,
   });
 
   /// Local calendar day of the planned dose, `yyyy-MM-dd`.
@@ -39,6 +42,14 @@ class IntakeRecord {
   /// Validations of the "test notification" do not count as the day's dose.
   final bool test;
 
+  /// Index of the dose in the day (several doses a day), 0 for the first.
+  final int dose;
+
+  /// Quantity and strength at the time of the record: later changes of the
+  /// treatment do not rewrite the history. Null for old records.
+  final double? quantity;
+  final String? strength;
+
   Map<String, Object?> toJson() => {
     'day': day,
     'takenAt': takenAt.toIso8601String(),
@@ -46,6 +57,9 @@ class IntakeRecord {
     'treatmentId': treatmentId,
     'status': status.name,
     'test': test,
+    if (dose != 0) 'dose': dose,
+    if (quantity != null) 'quantity': quantity,
+    if (strength != null) 'strength': strength,
   };
 
   factory IntakeRecord.fromJson(Map<String, Object?> json) => IntakeRecord(
@@ -55,6 +69,9 @@ class IntakeRecord {
     treatmentId: json['treatmentId'] as String? ?? mainTreatmentId,
     status: IntakeStatus.values.byName(json['status'] as String? ?? 'taken'),
     test: json['test'] as bool? ?? false,
+    dose: json['dose'] as int? ?? 0,
+    quantity: (json['quantity'] as num?)?.toDouble(),
+    strength: json['strength'] as String?,
   );
 }
 
@@ -116,13 +133,14 @@ class IntakeStore {
 
   Future<void> _save(List<IntakeRecord> all) => saveIntakes(all);
 
-  /// The real (non-test) record of [treatmentId] for [day], if any.
+  /// The real (non-test) record of [treatmentId] for [day] and [dose].
   Future<IntakeRecord?> intakeFor(
     String day, {
     String treatmentId = mainTreatmentId,
+    int dose = 0,
   }) async {
     for (final r in await intakes()) {
-      if (r.day == day && r.treatmentId == treatmentId && !r.test) return r;
+      if (r.day == day && r.treatmentId == treatmentId && r.dose == dose && !r.test) return r;
     }
     return null;
   }
@@ -134,7 +152,7 @@ class IntakeStore {
     final all = await intakes();
     if (!record.test &&
         !allowMultiple &&
-        all.any((r) => r.day == record.day && r.treatmentId == record.treatmentId && !r.test)) {
+        all.any((r) => r.day == record.day && r.treatmentId == record.treatmentId && r.dose == record.dose && !r.test)) {
       return false;
     }
     all.add(record);
@@ -145,15 +163,15 @@ class IntakeStore {
   /// Replaces the record of the record's day (edit from the blister).
   Future<void> setIntake(IntakeRecord record) async {
     final all = await intakes()
-      ..removeWhere((r) => r.day == record.day && r.treatmentId == record.treatmentId && !r.test);
+      ..removeWhere((r) => r.day == record.day && r.treatmentId == record.treatmentId && r.dose == record.dose && !r.test);
     all.add(record);
     await _save(all);
   }
 
-  /// Removes the real record of [day] (the "Annuler" button).
-  Future<void> removeIntakeFor(String day, {String treatmentId = mainTreatmentId}) async {
+  /// Removes the real record of [day] and [dose] (the "Annuler" button).
+  Future<void> removeIntakeFor(String day, {String treatmentId = mainTreatmentId, int dose = 0}) async {
     final all = await intakes()
-      ..removeWhere((r) => r.day == day && r.treatmentId == treatmentId && !r.test);
+      ..removeWhere((r) => r.day == day && r.treatmentId == treatmentId && r.dose == dose && !r.test);
     await _save(all);
   }
 

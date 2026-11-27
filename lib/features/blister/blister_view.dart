@@ -42,7 +42,7 @@ class _BlisterViewState extends State<BlisterView> {
         context.l10n.blisterCyclicTitle(monthName(start), len),
         context.l10n.blisterCyclicSubtitle(t.activeDays, t.pauseDays),
       ),
-      RhythmKind.everyNDays => (context.l10n.blisterEveryNTitle(t.intervalDays), context.l10n.blisterEveryNSubtitle((len / t.intervalDays).ceil(), len)),
+      RhythmKind.everyNDays => (context.l10n.blisterEveryNTitle(t.intervalDays), context.l10n.blisterEveryNSubtitle((len / t.intervalDays).ceil() * t.dosesPerDay, len)),
       _ => (context.l10n.blisterDailyTitle(len), context.l10n.blisterDailySubtitle),
     };
 
@@ -231,8 +231,19 @@ class _Well extends StatelessWidget {
     final status = s.statusOn(t, date);
     final isToday = daysBetween(s.now, date) == 0;
     final editable = isDoseDay(t, date) && daysBetween(s.now, date) <= 0;
+    // Several doses a day, some of them taken: "1/2".
+    var takenCount = 0;
+    if (t.dosesPerDay > 1 && isDoseDay(t, date)) {
+      for (var i = 0; i < t.dosesPerDay; i++) {
+        final st = s.doseStatusOn(t, date, i);
+        if (st == CellStatus.taken || st == CellStatus.late) takenCount++;
+      }
+    }
+    final partial = takenCount > 0 && (status == CellStatus.missed || status == CellStatus.today);
 
-    final Widget visual = switch (status) {
+    final Widget visual = partial
+        ? Text('$takenCount/${t.dosesPerDay}', style: lubioText(10, weight: FontWeight.w700, color: k.accentText, tabular: true))
+        : switch (status) {
       CellStatus.taken => PillDot(color: t.color),
       CellStatus.late => LateDot(color: t.color),
       CellStatus.pause => const PauseDot(),
@@ -286,14 +297,39 @@ class _Well extends StatelessWidget {
   }
 
   void _openSheet(BuildContext context, AppState s) {
-    final planned = plannedAt(t, date);
-    final status = s.statusOn(t, date);
-    final record = s.recordFor(t, dayKey(date));
-    final isToday = daysBetween(s.now, date) == 0;
+    if (t.dosesPerDay == 1) return _openDoseSheet(context, s, 0);
+    // Several doses a day: choose the dose first.
     showLubioSheet<void>(
       context,
       title: context.l10n.cellSheetTitle(number, '${weekdayName(date)} ${date.day}'),
-      subtitle: context.l10n.cellSheetStatus(_label(context, status)),
+      subtitle: context.l10n.cellSheetStatus(_label(context, s.statusOn(t, date))),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < t.dosesPerDay; i++)
+            SheetButton(
+              label: '${minutesLabel(t.times[i])} · ${_label(context, s.doseStatusOn(t, date, i))}',
+              trailing: '›',
+              onTap: () {
+                Navigator.of(context).pop();
+                _openDoseSheet(context, s, i);
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _openDoseSheet(BuildContext context, AppState s, int dose) {
+    final planned = plannedAt(t, date, dose);
+    final status = s.doseStatusOn(t, date, dose);
+    final record = s.recordFor(t, dayKey(date), dose);
+    final isToday = daysBetween(s.now, date) == 0;
+    final statusText = _label(context, status);
+    showLubioSheet<void>(
+      context,
+      title: context.l10n.cellSheetTitle(number, '${weekdayName(date)} ${date.day}'),
+      subtitle: context.l10n.cellSheetStatus(t.dosesPerDay > 1 ? '${hhmm(planned)} · $statusText' : statusText),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -303,7 +339,7 @@ class _Well extends StatelessWidget {
             style: SheetButtonStyle.primary,
             onTap: () async {
               Navigator.of(context).pop();
-              await s.setCell(t, date, takenAt: planned);
+              await s.setCell(t, date, dose: dose, takenAt: planned);
               if (context.mounted) showToast(context, context.l10n.dayUpdated(number));
             },
           ),
@@ -318,7 +354,7 @@ class _Well extends StatelessWidget {
               );
               if (picked == null || !context.mounted) return;
               Navigator.of(context).pop();
-              await s.setCell(t, date, takenAt: DateTime(date.year, date.month, date.day, picked.hour, picked.minute));
+              await s.setCell(t, date, dose: dose, takenAt: DateTime(date.year, date.month, date.day, picked.hour, picked.minute));
               if (context.mounted) showToast(context, context.l10n.dayUpdated(number));
             },
           ),
@@ -331,7 +367,7 @@ class _Well extends StatelessWidget {
               trailing: '×',
               onTap: () async {
                 Navigator.of(context).pop();
-                await s.setCell(t, date, clear: true);
+                await s.setCell(t, date, dose: dose, clear: true);
                 if (context.mounted) showToast(context, context.l10n.undoneToast);
               },
             )
@@ -341,7 +377,7 @@ class _Well extends StatelessWidget {
               trailing: '×',
               onTap: () async {
                 Navigator.of(context).pop();
-                await s.setCell(t, date, clear: true);
+                await s.setCell(t, date, dose: dose, clear: true);
                 if (context.mounted) showToast(context, context.l10n.remindersRestored);
               },
             )
@@ -351,7 +387,7 @@ class _Well extends StatelessWidget {
               trailing: '—',
               onTap: () async {
                 Navigator.of(context).pop();
-                await s.setCell(t, date, notTaken: true);
+                await s.setCell(t, date, dose: dose, notTaken: true);
                 if (context.mounted) showToast(context, context.l10n.notTakenTodayToast);
               },
             )
@@ -361,7 +397,7 @@ class _Well extends StatelessWidget {
               trailing: '—',
               onTap: () async {
                 Navigator.of(context).pop();
-                await s.setCell(t, date, notTaken: true);
+                await s.setCell(t, date, dose: dose, notTaken: true);
                 if (context.mounted) showToast(context, context.l10n.dayUpdated(number));
               },
             ),

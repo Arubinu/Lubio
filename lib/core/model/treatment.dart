@@ -58,6 +58,39 @@ class PillColor {
 /// Id of the treatment linked to the reminders of the prototype.
 const mainTreatmentId = 'main';
 
+/// Most doses in one day (notification ids keep room for 10).
+const maxDosesPerDay = 6;
+
+/// Quantity and strength of each dose, from [from] on. Kept as a history so
+/// that a change never rewrites the past.
+class DoseStep {
+  const DoseStep({required this.from, this.quantity = 1, this.strength});
+
+  /// First day, `yyyy-MM-dd`.
+  final String from;
+
+  /// Units per dose (0.5 = half a tablet).
+  final double quantity;
+
+  /// As written on the box or the prescription ("20 µg"), optional.
+  final String? strength;
+
+  Map<String, Object?> toJson() => {'from': from, 'quantity': quantity, 'strength': strength};
+
+  factory DoseStep.fromJson(Map<String, Object?> j) => DoseStep(
+    from: j['from']! as String,
+    quantity: (j['quantity'] as num?)?.toDouble() ?? 1,
+    strength: j['strength'] as String?,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is DoseStep && other.from == from && other.quantity == quantity && other.strength == strength;
+
+  @override
+  int get hashCode => Object.hash(from, quantity, strength);
+}
+
 class Treatment {
   const Treatment({
     required this.id,
@@ -69,6 +102,8 @@ class Treatment {
     this.pauseDays = 7,
     this.intervalDays = 2,
     this.minutes = 18 * 60,
+    this.moreTimes = const [],
+    this.doseSteps = const [],
     this.minIntervalHours = 4,
     this.color = PillColor.lime,
     this.stockCount = 28,
@@ -95,13 +130,19 @@ class Treatment {
   final int pauseDays;
   final int intervalDays;
 
-  /// Planned time, minutes after local midnight.
+  /// Planned time of the first dose of the day, minutes after midnight.
   final int minutes;
+
+  /// Times of the other doses of the day (several doses a day), sorted.
+  final List<int> moreTimes;
+
+  /// Quantity / strength history, oldest first (empty: 1 unit).
+  final List<DoseStep> doseSteps;
   final int minIntervalHours;
   final PillColor color;
 
   /// Units in stock at [stockDate]; current stock = this minus intakes since.
-  final int stockCount;
+  final double stockCount;
   final int stockPerBox;
 
   /// Pills per pack (blister) for non-cyclic treatments, when a box holds
@@ -127,11 +168,40 @@ class Treatment {
 
   bool get isMain => id == mainTreatmentId;
 
+  /// Every planned time of the day, sorted.
+  List<int> get times => [minutes, ...moreTimes];
+
+  int get dosesPerDay => 1 + moreTimes.length;
+
+  /// Quantity and strength of a dose taken on [day] (`yyyy-MM-dd`).
+  DoseStep doseOn(String day) {
+    var current = doseSteps.isEmpty ? const DoseStep(from: '') : doseSteps.first;
+    for (final s in doseSteps) {
+      if (s.from.compareTo(day) <= 0) current = s;
+    }
+    return current;
+  }
+
+  /// Same treatment with [times] (deduplicated, sorted, at least one).
+  Treatment withTimes(List<int> times) {
+    final sorted = {...times}.toList()..sort();
+    return copyWith(minutes: sorted.first, moreTimes: sorted.skip(1).take(maxDosesPerDay - 1).toList());
+  }
+
+  /// Same treatment with a new quantity / strength from [step.from] on.
+  Treatment withDoseStep(DoseStep step) {
+    final steps = [for (final s in doseSteps) if (s.from != step.from) s, step]
+      ..sort((a, b) => a.from.compareTo(b.from));
+    return copyWith(doseSteps: steps);
+  }
+
   Treatment copyWith({
     String? startDate,
     int? minutes,
+    List<int>? moreTimes,
+    List<DoseStep>? doseSteps,
     int? intervalDays,
-    int? stockCount,
+    double? stockCount,
     int? stockPerBox,
     String? stockDate,
     int? stockAlertDays,
@@ -151,6 +221,8 @@ class Treatment {
     pauseDays: pauseDays,
     intervalDays: intervalDays ?? this.intervalDays,
     minutes: minutes ?? this.minutes,
+    moreTimes: moreTimes ?? this.moreTimes,
+    doseSteps: doseSteps ?? this.doseSteps,
     minIntervalHours: minIntervalHours,
     color: color ?? this.color,
     stockCount: stockCount ?? this.stockCount,
@@ -174,6 +246,8 @@ class Treatment {
     'pauseDays': pauseDays,
     'intervalDays': intervalDays,
     'minutes': minutes,
+    'moreTimes': moreTimes,
+    'doseSteps': [for (final s in doseSteps) s.toJson()],
     'minIntervalHours': minIntervalHours,
     'color': color.toJson(),
     'stockCount': stockCount,
@@ -197,9 +271,11 @@ class Treatment {
     pauseDays: j['pauseDays'] as int? ?? 7,
     intervalDays: j['intervalDays'] as int? ?? 2,
     minutes: j['minutes'] as int? ?? 18 * 60,
+    moreTimes: [for (final m in j['moreTimes'] as List? ?? const []) m as int],
+    doseSteps: [for (final s in j['doseSteps'] as List? ?? const []) DoseStep.fromJson(s as Map<String, Object?>)],
     minIntervalHours: j['minIntervalHours'] as int? ?? 4,
     color: PillColor.fromJson(j['color'] as String?),
-    stockCount: j['stockCount'] as int? ?? 28,
+    stockCount: (j['stockCount'] as num?)?.toDouble() ?? 28,
     stockPerBox: j['stockPerBox'] as int? ?? 28,
     packSize: j['packSize'] as int?,
     stockDate: j['stockDate'] as String?,

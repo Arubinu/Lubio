@@ -423,8 +423,9 @@ class RemindersSettingsPage extends StatelessWidget {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(s.displayName(t)),
-                    subtitle: Text(context.l10n.remindersAt(minutesLabel(t.minutes)), style: lubioText(12, color: k.textSecondary, tabular: true)),
-                    onTap: () async {
+                    subtitle: Text(context.l10n.remindersAt(timesLabel(t)), style: lubioText(12, color: k.textSecondary, tabular: true)),
+                    // Several times: they are edited in the protocol.
+                    onTap: t.dosesPerDay > 1 ? null : () async {
                       final picked = await showTimePicker(
                         context: context,
                         initialTime: TimeOfDay(hour: t.minutes ~/ 60, minute: t.minutes % 60),

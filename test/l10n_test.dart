@@ -16,7 +16,7 @@ Map<String, Object?> _arb(String locale) =>
     jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync()) as Map<String, Object?>;
 
 Set<String> _placeholders(String text) =>
-    {for (final m in RegExp(r'\{(\w+)[,}]').allMatches(text)) m.group(1)!};
+    {for (final m in RegExp(r'(?<![=\w])\{(\w+)[,}]').allMatches(text)) m.group(1)!};
 
 void main() {
   group('ARB files', () {

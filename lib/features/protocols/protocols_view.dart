@@ -19,11 +19,13 @@ import '../regularity/regularity_screen.dart';
 import '../supply/supply_sheet.dart';
 import '../../core/platform/system_bridge.dart';
 import '../../shared/pill_color_picker.dart';
+import '../../core/schedule/schedule.dart';
+import '../../shared/dose_widgets.dart';
 
 String rhythmLabel(L10n l, Treatment t) => switch (t.kind) {
-  RhythmKind.cyclic => l.rhythmLabelCyclic(t.activeDays, t.pauseDays, minutesLabel(t.minutes)),
-  RhythmKind.daily => l.rhythmLabelDaily(minutesLabel(t.minutes)),
-  RhythmKind.everyNDays => l.rhythmLabelEveryN(t.intervalDays, minutesLabel(t.minutes)),
+  RhythmKind.cyclic => l.rhythmLabelCyclic(t.activeDays, t.pauseDays, timesLabel(t)),
+  RhythmKind.daily => l.rhythmLabelDaily(timesLabel(t)),
+  RhythmKind.everyNDays => l.rhythmLabelEveryN(t.intervalDays, timesLabel(t)),
   RhythmKind.prn => l.rhythmLabelPrn(t.minIntervalHours),
 };
 
@@ -173,20 +175,12 @@ class _Details extends StatelessWidget {
             value: t.reminders,
             onChanged: (v) => s.setTreatmentReminders(t, v),
           ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.doseTime),
-            trailing: Text(minutesLabel(t.minutes), style: lubioText(18, weight: FontWeight.w600, color: k.text, tabular: true)),
-            onTap: () async {
-              final picked = await showTimePicker(
-                context: context,
-                initialTime: TimeOfDay(hour: t.minutes ~/ 60, minute: t.minutes % 60),
-              );
-              if (picked != null) await s.updateTreatment(t.copyWith(minutes: picked.hour * 60 + picked.minute));
-            },
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
+          _TimesEditor(t: t),
+          const SizedBox(height: 12),
         ],
+        _DoseEditor(t: t),
+        const SizedBox(height: 14),
         Text(l.pillColorChange, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
         const SizedBox(height: 8),
         PillColorPicker(value: t.color, onChanged: (c) => s.updateTreatment(t.copyWith(color: c))),
@@ -218,6 +212,95 @@ class _Details extends StatelessWidget {
               await s.removeTreatment(t);
               if (outer.mounted) showToast(outer, l.protocolDeleted);
             },
+          ),
+      ],
+    );
+  }
+}
+
+/// Times of the doses of the day: tap to change, × to remove, + to add.
+class _TimesEditor extends StatelessWidget {
+  const _TimesEditor({required this.t});
+
+  final Treatment t;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    Future<int?> pick(int minutes) async {
+      final picked = await showTimePicker(context: context, initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60));
+      return picked == null ? null : picked.hour * 60 + picked.minute;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.doseTimes, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final (i, m) in t.times.indexed)
+              InputChip(
+                label: Text(minutesLabel(m), style: lubioText(15, weight: FontWeight.w600, color: k.text, tabular: true)),
+                onPressed: () async {
+                  final v = await pick(m);
+                  if (v != null) await s.updateTreatment(t.withTimes([...t.times]..[i] = v));
+                },
+                onDeleted: t.dosesPerDay > 1 ? () => s.updateTreatment(t.withTimes([...t.times]..removeAt(i))) : null,
+              ),
+            if (t.dosesPerDay < maxDosesPerDay)
+              ChipButton(
+                label: l.addTime,
+                onTap: () async {
+                  final v = await pick((t.times.last + 12 * 60) % (24 * 60));
+                  if (v != null) await s.updateTreatment(t.withTimes([...t.times, v]));
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(l.severalTimesHint, style: lubioText(11, color: k.textMuted)),
+      ],
+    );
+  }
+}
+
+/// Current quantity / strength, its history, and the dialog to change it.
+class _DoseEditor extends StatelessWidget {
+  const _DoseEditor({required this.t});
+
+  final Treatment t;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    final past = [for (final x in t.doseSteps.reversed) if (x.from.compareTo(s.today) <= 0) x];
+    final future = [for (final x in t.doseSteps) if (x.from.compareTo(s.today) > 0) x];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetButton(
+          label: l.doseValue(doseLabel(l, t.doseOn(s.today))),
+          trailing: '›',
+          onTap: () async {
+            final step = await showDoseDialog(context, t);
+            if (step != null) await s.updateTreatment(t.withDoseStep(step));
+          },
+        ),
+        for (final x in [...future, ...past.skip(1)])
+          Padding(
+            padding: const EdgeInsets.only(left: 4, top: 2),
+            child: Text(
+              l.doseSince(inlineDate(parseDay(x.from)), doseLabel(l, x)),
+              style: lubioText(11, color: k.textMuted),
+            ),
           ),
       ],
     );
@@ -261,10 +344,13 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
   PillColor _color = PillColor.lime;
   TimeOfDay _time = const TimeOfDay(hour: 20, minute: 0);
   int _perBox = 30;
+  double _quantity = 1;
+  final _strength = TextEditingController();
 
   @override
   void dispose() {
     _name.dispose();
+    _strength.dispose();
     super.dispose();
   }
 
@@ -282,8 +368,16 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
         startDate: today,
         minutes: _time.hour * 60 + _time.minute,
         color: _color,
-        stockCount: _perBox,
+        stockCount: _perBox.toDouble(),
         stockPerBox: _perBox,
+        doseSteps: [
+          if (_quantity != 1 || _strength.text.trim().isNotEmpty)
+            DoseStep(
+              from: today,
+              quantity: _quantity,
+              strength: _strength.text.trim().isEmpty ? null : _strength.text.trim(),
+            ),
+        ],
         stockDate: today,
       ),
     );
@@ -395,6 +489,10 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
         ),
         const SizedBox(height: 4),
         Text(l.tabletsPerBoxHint, style: lubioText(11, color: k.textMuted)),
+        const SizedBox(height: 14),
+        QuantityRow(value: _quantity, onChanged: (v) => setState(() => _quantity = v)),
+        const SizedBox(height: 8),
+        StrengthField(controller: _strength),
         const SizedBox(height: 14),
         Text(l.pillColor, style: label),
         const SizedBox(height: 8),

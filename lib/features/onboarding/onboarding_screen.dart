@@ -108,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         pauseDays: pause,
         minutes: _time.hour * 60 + _time.minute,
         color: _color,
-        stockCount: _stock ?? _defaultStock,
+        stockCount: (_stock ?? _defaultStock).toDouble(),
         stockPerBox: _perBox ?? active,
         packSize: pause == 0 ? active : null,
         stockDate: dayKey(now),

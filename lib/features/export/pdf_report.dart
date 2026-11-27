@@ -67,12 +67,18 @@ Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.F
   final today = dateOnly(input.now);
   final from = DateTime(today.year, today.month, today.day - input.days + 1);
 
-  IntakeRecord? recordFor(Treatment t, String day) {
+  IntakeRecord? recordFor(Treatment t, String day, int dose) {
     for (final r in input.intakes) {
-      if (r.treatmentId == t.id && r.day == day && !r.test) return r;
+      if (r.treatmentId == t.id && r.day == day && r.dose == dose && !r.test) return r;
     }
     return null;
   }
+
+  // The dose kept with the record, else the one planned that day.
+  String doseOf(Treatment t, String day, IntakeRecord? r) => doseLabel(
+    l,
+    r?.quantity != null ? DoseStep(from: day, quantity: r!.quantity!, strength: r.strength) : t.doseOn(day),
+  );
 
   pw.Widget h1(String text) => pw.Text(text, style: pw.TextStyle(font: head, fontSize: 20));
   pw.Widget h2(String text) => pw.Padding(
@@ -100,11 +106,12 @@ Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.F
   ];
 
   for (final t in input.treatments.where((t) => t.kind != RhythmKind.prn)) {
-    final points = doseHistory(t, input.now, (day) => recordFor(t, day), days: input.days);
+    final points = doseHistory(t, input.now, (day, dose) => recordFor(t, day, dose), days: input.days);
     final st = historyStats(points);
+    final multi = t.dosesPerDay > 1;
     content
       ..add(h2('${t.name} • ${rhythmText(l, t)}'))
-      ..add(small(l.reportPlannedAt(minutesLabel(t.minutes), durationLabel(Duration(minutes: t.toleranceMinutes)))))
+      ..add(small(l.reportPlannedAt(timesLabel(t), durationLabel(Duration(minutes: t.toleranceMinutes)))))
       ..add(small(
         l.reportStats(
           st.inWindow + st.outsideWindow,
@@ -116,14 +123,28 @@ Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.F
         ),
         color: PdfColors.black,
       ))
+      ..addAll([
+        for (final s in t.doseSteps.reversed)
+          if (!parseDay(s.from).isAfter(today))
+            small(l.doseSince(longDate(parseDay(s.from)), doseLabel(l, s)), color: PdfColors.black),
+      ])
       ..add(pw.SizedBox(height: 4))
       ..add(table(
-        [l.reportColDate, l.reportColStatus, l.reportColTime, l.reportColOffset],
+        [
+          l.reportColDate,
+          if (multi) l.reportColPlanned,
+          l.reportColStatus,
+          l.reportColDose,
+          l.reportColTime,
+          l.reportColOffset,
+        ],
         [
           for (final p in points.reversed)
             [
               longDate(p.date),
+              if (multi) minutesLabel(t.times[p.dose.clamp(0, t.dosesPerDay - 1)]),
               _statusLabel(l, p.status),
+              doseOf(t, dayKey(p.date), p.record),
               p.record != null && p.offsetMinutes != null ? hhmm(p.record!.takenAt) : '',
               p.offsetMinutes == null ? '' : _offset(l, p.offsetMinutes!),
             ],
@@ -137,11 +158,16 @@ Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.F
     final rows = [
       for (final r in input.intakes)
         if (!r.test && prn.any((t) => t.id == r.treatmentId) && !parseDay(r.day).isBefore(from))
-          [longDate(r.takenAt), prn.firstWhere((t) => t.id == r.treatmentId).name, hhmm(r.takenAt)],
+          [
+            longDate(r.takenAt),
+            prn.firstWhere((t) => t.id == r.treatmentId).name,
+            doseOf(prn.firstWhere((t) => t.id == r.treatmentId), r.day, r),
+            hhmm(r.takenAt),
+          ],
     ];
     content.add(rows.isEmpty
         ? small(l.reportNoOnDemand)
-        : table([l.reportColDate, '', l.reportColTime], rows));
+        : table([l.reportColDate, '', l.reportColDose, l.reportColTime], rows));
   }
 
   content.add(h2(l.reportJournal));

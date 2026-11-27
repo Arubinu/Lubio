@@ -192,9 +192,12 @@
       }
     }
   },
-  "heroDose": "1 comprimé • {rhythm} ({time} ± {window})",
+  "heroDose": "{dose} • {rhythm} ({time} ± {window})",
   "@heroDose": {
     "placeholders": {
+      "dose": {
+        "type": "String"
+      },
       "rhythm": {
         "type": "String"
       },
@@ -1190,5 +1193,75 @@
   "colorHue": "Teinte",
   "colorSaturation": "Intensité",
   "colorLightness": "Luminosité",
-  "pillColorChange": "Couleur du comprimé"
+  "pillColorChange": "Couleur du comprimé",
+  "doseQuantity": "{qty} {n, plural, =1{comprimé} other{comprimés}}",
+  "@doseQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doseWithStrength": "{dose} · {strength}",
+  "@doseWithStrength": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      },
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "heroDoseOf": "Prise {n}/{total}",
+  "@heroDoseOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "doseTimes": "Heures de prise",
+  "addTime": "+ Heure",
+  "doseValue": "Dose : {dose}",
+  "@doseValue": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "doseDialogTitle": "Dose prescrite",
+  "quantityPerDose": "Quantité par prise",
+  "strengthLabel": "Dosage (facultatif)",
+  "strengthHint": "Ex. : 20 µg, 500 mg",
+  "fromDate": "À partir du {date}",
+  "@fromDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doseKeepsHistory": "Les prises déjà enregistrées gardent la dose qu'elles avaient, y compris dans la synthèse PDF.",
+  "doseSince": "Depuis le {date} : {dose}",
+  "@doseSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "reportColDose": "Dose",
+  "reportColPlanned": "Prévue",
+  "severalTimesHint": "Plusieurs heures = plusieurs prises par jour, chacune avec son rappel."
 }

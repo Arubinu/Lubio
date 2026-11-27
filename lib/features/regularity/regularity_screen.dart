@@ -94,7 +94,7 @@ class _RegularityScreenState extends State<RegularityScreen> {
               children: [
                 Text(context.l10n.offsetTitle, style: lubioText(14, weight: FontWeight.w600, color: k.text)),
                 Text(
-                  context.l10n.offsetSubtitle(minutesLabel(t.minutes), durationLabel(Duration(minutes: t.toleranceMinutes))),
+                  context.l10n.offsetSubtitle(timesLabel(t), durationLabel(Duration(minutes: t.toleranceMinutes))),
                   style: lubioText(11, color: k.textSecondary),
                 ),
                 const SizedBox(height: 12),

@@ -6,7 +6,8 @@
 //
 // Every scheduled treatment with reminders on gets its own series.
 // Notification ids (see [doseNotificationId]):
-//   <treatment index> * 10 000 000 + <day number % 1 000 000> * 10 + slot
+//   <treatment index> * 10 000 000 + <day number % 100 000> * 100
+//     + <dose of the day> * 10 + slot
 //   slot 0 = reminder, 1..3 = follow-ups, 4 = snooze.
 // Test series, confirmation and supply alerts use ids from 1 900 000 000.
 
@@ -63,12 +64,13 @@ const scheduleWindowDays = 7;
 int _dayNumber(DateTime d) =>
     DateTime.utc(d.year, d.month, d.day).difference(DateTime.utc(1970)).inDays;
 
-/// Id of a dose notification: unique per (treatment, day, slot) for more
-/// than 2 700 years, and always below the reserved ids.
-int doseNotificationId(int treatmentIndex, String day, int slot) {
+/// Id of a dose notification: unique per (treatment, day, dose, slot) for
+/// more than 270 years, and always below the reserved ids.
+int doseNotificationId(int treatmentIndex, String day, int slot, {int dose = 0}) {
   assert(treatmentIndex >= 0 && treatmentIndex < maxTreatments);
   assert(slot >= 0 && slot <= slotSnooze);
-  return treatmentIndex * 10000000 + (_dayNumber(DateTime.parse(day)) % 1000000) * 10 + slot;
+  assert(dose >= 0 && dose < 10);
+  return treatmentIndex * 10000000 + (_dayNumber(DateTime.parse(day)) % 100000) * 100 + dose * 10 + slot;
 }
 
 bool isDoseNotificationId(int id) => id < _testBase;
@@ -85,13 +87,14 @@ Future<void> onBackgroundNotificationResponse(NotificationResponse r) async {
 }
 
 class _Payload {
-  const _Payload(this.day, {this.treatmentId = mainTreatmentId, this.test = false});
+  const _Payload(this.day, {this.treatmentId = mainTreatmentId, this.test = false, this.dose = 0});
 
   final String day;
   final String treatmentId;
   final bool test;
+  final int dose;
 
-  String encode() => jsonEncode({'day': day, 't': treatmentId, 'test': test});
+  String encode() => jsonEncode({'day': day, 't': treatmentId, 'test': test, 'n': dose});
 
   static _Payload? decode(String? raw) {
     if (raw == null || raw.isEmpty) return null;
@@ -100,6 +103,7 @@ class _Payload {
       m['day']! as String,
       treatmentId: m['t'] as String? ?? mainTreatmentId,
       test: m['test'] as bool? ?? false,
+      dose: m['n'] as int? ?? 0,
     );
   }
 }
@@ -257,31 +261,34 @@ class ReminderNotifications {
         final day = dayKey(date);
         // Pause days of the pack (or off days) get no reminder.
         if (!isDoseDay(treatment, date)) continue;
-        if (intakes.any((r) => r.treatmentId == treatment.id && r.day == day && !r.test)) continue;
-
-        final planned = tz.TZDateTime(
-          tz.local,
-          date.year,
-          date.month,
-          date.day,
-          treatment.minutes ~/ 60,
-          treatment.minutes % 60,
-        );
-        final times = [planned, for (final delay in followUpDelays) planned.add(delay)];
-        for (var slot = 0; slot < times.length; slot++) {
-          if (!times[slot].isAfter(now)) continue;
-          await _schedule(
-            t,
-            id: doseNotificationId(i, day, slot),
-            at: times[slot],
-            body: slot == slotReminder ? t.notifReminderBody(name) : t.notifFollowUpBody(name),
-            payload: _Payload(day, treatmentId: treatment.id),
-            followUp: slot != slotReminder,
-            mode: mode,
-          );
+        final label = _label(t, treatment, day, name);
+        for (var dose = 0; dose < treatment.dosesPerDay; dose++) {
+          if (intakes.any((r) => r.treatmentId == treatment.id && r.day == day && r.dose == dose && !r.test)) continue;
+          final m = treatment.times[dose];
+          final planned = tz.TZDateTime(tz.local, date.year, date.month, date.day, m ~/ 60, m % 60);
+          final times = [planned, for (final delay in followUpDelays) planned.add(delay)];
+          for (var slot = 0; slot < times.length; slot++) {
+            if (!times[slot].isAfter(now)) continue;
+            await _schedule(
+              t,
+              id: doseNotificationId(i, day, slot, dose: dose),
+              at: times[slot],
+              body: slot == slotReminder ? t.notifReminderBody(label) : t.notifFollowUpBody(label),
+              payload: _Payload(day, treatmentId: treatment.id, dose: dose),
+              followUp: slot != slotReminder,
+              mode: mode,
+            );
+          }
         }
       }
     }
+  }
+
+  /// Name, with the quantity / strength when it is not simply one unit.
+  static String _label(L10n t, Treatment treatment, String day, String name) {
+    final step = treatment.doseOn(day);
+    if (step.quantity == 1 && step.strength == null) return name;
+    return '$name (${doseLabel(t, step)})';
   }
 
   static Future<void> _scheduleSupplyAlerts(L10n t, List<Treatment> list, List<IntakeRecord> intakes, bool stealth) async {
@@ -313,10 +320,8 @@ class ReminderNotifications {
       final treatment = list[i];
       final name = stealth ? treatment.alias : treatment.name;
       if (treatment.kind != RhythmKind.prn) {
-        final takenToday = intakes.any(
-          (r) => r.treatmentId == treatment.id && r.day == dayKey(now) && !r.test,
-        );
-        final runOut = stockRunOutDay(treatment, now, stockLeft(treatment, intakes), takenToday: takenToday);
+        final recorded = intakes.where((r) => r.treatmentId == treatment.id && r.day == dayKey(now) && !r.test).length;
+        final runOut = stockRunOutDay(treatment, now, stockLeft(treatment, intakes), recordedToday: recorded);
         if (runOut != null) {
           final last = DateTime(runOut.year, runOut.month, runOut.day - 1);
           await show(
@@ -370,7 +375,7 @@ class ReminderNotifications {
     final i = await _indexOf(p.treatmentId);
     if (i < 0 || i >= maxTreatments) return;
     for (var slot = 0; slot <= slotSnooze; slot++) {
-      await _plugin.cancel(id: doseNotificationId(i, p.day, slot));
+      await _plugin.cancel(id: doseNotificationId(i, p.day, slot, dose: p.dose));
     }
   }
 
@@ -384,7 +389,13 @@ class ReminderNotifications {
     if (payload == null) return;
     switch (r.actionId) {
       case _actionTake:
-        await markTaken(payload.day, IntakeSource.notification, treatmentId: payload.treatmentId, test: payload.test);
+        await markTaken(
+          payload.day,
+          IntakeSource.notification,
+          treatmentId: payload.treatmentId,
+          dose: payload.dose,
+          test: payload.test,
+        );
       case _actionSnooze:
         await _snooze(payload);
       default:
@@ -398,14 +409,29 @@ class ReminderNotifications {
     String day,
     IntakeSource source, {
     String treatmentId = mainTreatmentId,
+    int dose = 0,
     bool test = false,
   }) async {
     final now = DateTime.now();
+    // The quantity and strength of that day are kept with the record.
+    DoseStep? step;
+    for (final t in await _store.treatments()) {
+      if (t.id == treatmentId) step = t.doseOn(day);
+    }
     final added = await _store.addIntake(
-      IntakeRecord(day: day, takenAt: now, source: source, treatmentId: treatmentId, test: test),
+      IntakeRecord(
+        day: day,
+        takenAt: now,
+        source: source,
+        treatmentId: treatmentId,
+        test: test,
+        dose: dose,
+        quantity: test ? null : step?.quantity,
+        strength: test ? null : step?.strength,
+      ),
     );
     if (!supported) return;
-    await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test));
+    await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test, dose: dose));
     if (added && source == IntakeSource.notification) {
       final t = await _texts();
       await _plugin.show(
@@ -428,21 +454,21 @@ class ReminderNotifications {
   }
 
   /// "Annuler" from the app: removes the intake and restores reminders.
-  static Future<void> undoTaken(String day, {String treatmentId = mainTreatmentId}) async {
-    await _store.removeIntakeFor(day, treatmentId: treatmentId);
+  static Future<void> undoTaken(String day, {String treatmentId = mainTreatmentId, int dose = 0}) async {
+    await _store.removeIntakeFor(day, treatmentId: treatmentId, dose: dose);
     await rescheduleWindow();
   }
 
   /// "+15 min" from the app.
-  static Future<void> snooze(String day, {String treatmentId = mainTreatmentId}) async {
-    if (supported) await _snooze(_Payload(day, treatmentId: treatmentId));
+  static Future<void> snooze(String day, {String treatmentId = mainTreatmentId, int dose = 0}) async {
+    if (supported) await _snooze(_Payload(day, treatmentId: treatmentId, dose: dose));
   }
 
   static Future<void> _snooze(_Payload p) async {
     final t = await _texts();
     final i = p.test ? 0 : await _indexOf(p.treatmentId);
     if (i < 0 || i >= maxTreatments) return;
-    int id(int slot) => p.test ? _testId(slot) : doseNotificationId(i, p.day, slot);
+    int id(int slot) => p.test ? _testId(slot) : doseNotificationId(i, p.day, slot, dose: p.dose);
     // Stop the follow-ups, then remind again in 15 min (1 min for tests).
     for (var slot = 1; slot <= slotSnooze; slot++) {
       await _plugin.cancel(id: id(slot));

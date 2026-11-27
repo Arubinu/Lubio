@@ -238,9 +238,12 @@ class _HeroCard extends StatelessWidget {
     final k = context.tokens;
     final now = s.now;
     final doseDay = isDoseDay(t, now);
-    final record = s.recordFor(t, s.today);
-    final taken = record?.status == IntakeStatus.taken;
-    final planned = plannedAt(t, now);
+    // Several doses a day: the card follows the next dose without an entry.
+    final next = s.nextDoseToday(t);
+    final record = s.lastRecordToday(t);
+    final allDone = doseDay && next == null;
+    final taken = allDone && record?.status == IntakeStatus.taken;
+    final planned = plannedAt(t, now, next ?? record?.dose ?? 0);
     final window = Duration(minutes: t.toleranceMinutes);
     final tolLabel = durationLabel(window);
 
@@ -253,8 +256,8 @@ class _HeroCard extends StatelessWidget {
         color: k.cobalt,
       );
       glow = k.cobalt;
-    } else if (taken) {
-      badge = Badge2(label: context.l10n.heroTaken, color: k.cobalt);
+    } else if (allDone) {
+      badge = Badge2(label: taken ? context.l10n.heroTaken : context.l10n.statusMissed, color: k.cobalt);
       glow = k.cobalt;
     } else if (now.isBefore(planned.subtract(window))) {
       badge = Badge2(label: context.l10n.heroPlanned(hhmm(planned)), color: k.accentText);
@@ -277,7 +280,9 @@ class _HeroCard extends StatelessWidget {
             children: [
               Expanded(child: Align(alignment: Alignment.centerLeft, child: badge)),
               const SizedBox(width: 8),
-              if (t.kind == RhythmKind.cyclic)
+              if (doseDay && t.dosesPerDay > 1 && next != null)
+                SoftChip(context.l10n.heroDoseOf(next + 1, t.dosesPerDay))
+              else if (t.kind == RhythmKind.cyclic)
                 SoftChip(context.l10n.heroCycleDay(periodIndex(t, now) + 1, periodLength(t))),
             ],
           ),
@@ -297,7 +302,7 @@ class _HeroCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      context.l10n.heroDose(_rhythm(context, t), minutesLabel(t.minutes), tolLabel),
+                      context.l10n.heroDose(doseLabel(context.l10n, t.doseOn(s.today)), _rhythm(context, t), timesLabel(t), tolLabel),
                       overflow: TextOverflow.ellipsis,
                       style: lubioText(12, color: k.textSecondary),
                     ),
@@ -311,9 +316,9 @@ class _HeroCard extends StatelessWidget {
             duration: const Duration(milliseconds: 250),
             child: !doseDay
                 ? _PauseInfo(key: const ValueKey('pause'), t: t)
-                : taken
-                ? _TakenRow(key: const ValueKey('taken'), t: t, record: record!)
-                : _PendingActions(key: const ValueKey('pending'), t: t),
+                : allDone && record != null
+                ? _TakenRow(key: ValueKey('taken-${record.dose}'), t: t, record: record)
+                : _PendingActions(key: ValueKey('pending-$next'), t: t),
           ),
         ],
       ),
@@ -371,7 +376,8 @@ class _TakenRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final k = context.tokens;
-    final delta = record.takenAt.difference(plannedAt(t, s.now));
+    final missed = record.status == IntakeStatus.missed;
+    final delta = record.takenAt.difference(plannedAt(t, s.now, record.dose));
     final inWindow = delta.inMinutes.abs() <= t.toleranceMinutes;
     return Container(
       padding: const EdgeInsets.all(14),
@@ -393,6 +399,9 @@ class _TakenRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (missed)
+                  Text(context.l10n.statusMissed, style: lubioText(12, weight: FontWeight.w600, color: k.text))
+                else
                 Text.rich(
                   TextSpan(
                     text: context.l10n.takenAtPrefix,
@@ -403,6 +412,7 @@ class _TakenRow extends StatelessWidget {
                   ),
                   style: lubioText(12, weight: FontWeight.w600, color: k.text, tabular: true),
                 ),
+                if (!missed)
                 Text(
                   inWindow
                       ? context.l10n.inWindow(durationLabel(Duration(minutes: t.toleranceMinutes)))
@@ -461,11 +471,12 @@ class _AlternateCard extends StatelessWidget {
     final k = context.tokens;
     final today = dateOnly(s.now);
     final monday = today.subtract(Duration(days: today.weekday - 1));
-    final dueToday = isDoseDay(t, today) && s.recordFor(t, s.today) == null;
+    final nextDose = s.nextDoseToday(t);
+    final dueToday = nextDose != null;
     final next = nextDoseDay(t, dueToday ? today : today.add(const Duration(days: 1)));
     final nextLabel = next == null
         ? '—'
-        : '${daysBetween(today, next) == 0 ? context.l10n.today : daysBetween(today, next) == 1 ? context.l10n.tomorrow : longDate(next)} ${minutesLabel(t.minutes)}';
+        : '${daysBetween(today, next) == 0 ? context.l10n.today : daysBetween(today, next) == 1 ? context.l10n.tomorrow : longDate(next)} ${minutesLabel(dueToday ? t.times[nextDose] : t.minutes)}';
 
     return BentoCard(
       onTap: dueToday
@@ -534,9 +545,11 @@ class _WeekCard extends StatelessWidget {
     var taken = 0;
     for (var d = monday; !d.isAfter(today); d = DateTime(d.year, d.month, d.day + 1)) {
       if (!isDoseDay(t, d)) continue;
-      planned++;
-      final st = s.statusOn(t, d);
-      if (st == CellStatus.taken || st == CellStatus.late) taken++;
+      for (var dose = 0; dose < t.dosesPerDay; dose++) {
+        planned++;
+        final st = s.doseStatusOn(t, d, dose);
+        if (st == CellStatus.taken || st == CellStatus.late) taken++;
+      }
     }
 
     return BentoCard(

@@ -211,30 +211,58 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   String get today => dayKey(now);
 
-  IntakeRecord? recordFor(Treatment t, String day) {
+  IntakeRecord? recordFor(Treatment t, String day, [int dose = 0]) {
     for (final r in intakes) {
-      if (r.treatmentId == t.id && r.day == day && !r.test) return r;
+      if (r.treatmentId == t.id && r.day == day && r.dose == dose && !r.test) return r;
     }
     return null;
   }
 
+  /// Status of the whole day (every dose of it).
   CellStatus statusOn(Treatment t, DateTime date) =>
-      cellStatus(t, date, now, recordFor(t, dayKey(date)));
+      dayStatus(t, date, now, (dose) => recordFor(t, dayKey(date), dose));
+
+  /// Status of one dose of [date].
+  CellStatus doseStatusOn(Treatment t, DateTime date, int dose) =>
+      cellStatus(t, date, now, recordFor(t, dayKey(date), dose), dose: dose);
 
   Adherence adherenceOf(Treatment t) =>
-      adherence(t, now, (day) => recordFor(t, day));
+      adherence(t, now, (day, dose) => recordFor(t, day, dose));
 
   List<DosePoint> historyOf(Treatment t, int days) =>
-      doseHistory(t, now, (day) => recordFor(t, day), days: days);
+      doseHistory(t, now, (day, dose) => recordFor(t, day, dose), days: days);
 
-  /// Current stock: stock at stockDate minus the doses taken since.
-  int stockOf(Treatment t) => stockLeft(t, intakes);
+  /// First dose of today without an entry (null: none left or no dose today).
+  int? nextDoseToday(Treatment t) {
+    if (!isDoseDay(t, now)) return null;
+    for (var i = 0; i < t.dosesPerDay; i++) {
+      if (recordFor(t, today, i) == null) return i;
+    }
+    return null;
+  }
+
+  /// Latest entry of today (highest dose index).
+  IntakeRecord? lastRecordToday(Treatment t) {
+    for (var i = t.dosesPerDay - 1; i >= 0; i--) {
+      final r = recordFor(t, today, i);
+      if (r != null) return r;
+    }
+    return null;
+  }
+
+  int recordedToday(Treatment t) =>
+      [for (var i = 0; i < t.dosesPerDay; i++) recordFor(t, today, i)].whereType<IntakeRecord>().length;
+
+  /// Current stock in units (half tablets count), rounded down for display.
+  int stockOf(Treatment t) => stockUnitsOf(t).floor();
+
+  double stockUnitsOf(Treatment t) => stockLeft(t, intakes);
 
   DateTime? runOutDay(Treatment t) => stockRunOutDay(
     t,
     now,
-    stockOf(t),
-    takenToday: recordFor(t, today)?.status == IntakeStatus.taken,
+    stockUnitsOf(t),
+    recordedToday: recordedToday(t),
   );
 
   /// Calendar days (from today) the current stock still covers.
@@ -270,22 +298,36 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // ---------------------------------------------------------------------------
   // Actions
 
-  /// Validates today's dose and cancels its pending reminders.
+  /// Validates the next dose of today and cancels its pending reminders.
   Future<void> takeToday(Treatment t) async {
-    await ReminderNotifications.markTaken(today, IntakeSource.app, treatmentId: t.id);
+    final dose = nextDoseToday(t);
+    if (dose == null) return;
+    await ReminderNotifications.markTaken(today, IntakeSource.app, treatmentId: t.id, dose: dose);
     await refresh();
   }
 
+  /// Cancels the latest entry of today.
   Future<void> undoToday(Treatment t) async {
-    await ReminderNotifications.undoTaken(today, treatmentId: t.id);
+    final r = lastRecordToday(t);
+    if (r == null) return;
+    await ReminderNotifications.undoTaken(today, treatmentId: t.id, dose: r.dose);
     await refresh();
   }
 
-  Future<void> snoozeToday(Treatment t) => ReminderNotifications.snooze(today, treatmentId: t.id);
+  Future<void> snoozeToday(Treatment t) =>
+      ReminderNotifications.snooze(today, treatmentId: t.id, dose: nextDoseToday(t) ?? 0);
 
   Future<void> logOnDemand(Treatment t) async {
+    final step = t.doseOn(today);
     await _store.addIntake(
-      IntakeRecord(day: today, takenAt: DateTime.now(), source: IntakeSource.app, treatmentId: t.id),
+      IntakeRecord(
+        day: today,
+        takenAt: DateTime.now(),
+        source: IntakeSource.app,
+        treatmentId: t.id,
+        quantity: step.quantity,
+        strength: step.strength,
+      ),
       allowMultiple: true,
     );
     await refresh();
@@ -296,12 +338,20 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// "Not taken" on a past day simply removes the entry (no entry already
   /// means not taken). On today it is stored, so the reminders of the day
   /// stop; removing it brings the day back to "to take".
-  Future<void> setCell(Treatment t, DateTime date, {DateTime? takenAt, bool notTaken = false, bool clear = false}) async {
+  Future<void> setCell(
+    Treatment t,
+    DateTime date, {
+    int dose = 0,
+    DateTime? takenAt,
+    bool notTaken = false,
+    bool clear = false,
+  }) async {
     final day = dayKey(date);
     final isToday = daysBetween(now, date) == 0;
     if (clear || (notTaken && !isToday)) {
-      await _store.removeIntakeFor(day, treatmentId: t.id);
+      await _store.removeIntakeFor(day, treatmentId: t.id, dose: dose);
     } else {
+      final step = t.doseOn(day);
       await _store.setIntake(
         IntakeRecord(
           day: day,
@@ -309,6 +359,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
           source: IntakeSource.app,
           treatmentId: t.id,
           status: notTaken ? IntakeStatus.missed : IntakeStatus.taken,
+          dose: dose,
+          quantity: step.quantity,
+          strength: step.strength,
         ),
       );
     }
@@ -329,11 +382,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Sets the stock to [units] as of now. Doses already taken today are
   /// added back because stockLeft() subtracts every dose since stockDate.
-  Future<void> setStock(Treatment t, int units) async {
-    final takenToday = intakes
-        .where((r) => r.treatmentId == t.id && r.day == today && !r.test && r.status == IntakeStatus.taken)
-        .length;
-    await updateTreatment(t.copyWith(stockCount: units.clamp(0, 99999) + takenToday, stockDate: today));
+  Future<void> setStock(Treatment t, num units) async {
+    var takenToday = 0.0;
+    for (final r in intakes) {
+      if (r.treatmentId == t.id && r.day == today && !r.test && r.status == IntakeStatus.taken) {
+        takenToday += r.quantity ?? t.doseOn(r.day).quantity;
+      }
+    }
+    await updateTreatment(t.copyWith(stockCount: units.clamp(0, 99999).toDouble() + takenToday, stockDate: today));
   }
 
   Treatment? byId(String id) {
