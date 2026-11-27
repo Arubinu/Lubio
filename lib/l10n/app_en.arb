@@ -456,5 +456,6 @@
   "lock": "Lock",
   "lockObSubtitle": "Keeps Lubio from opening without your fingerprint or a code.",
   "minusBox": "− box",
-  "plusBox": "+ box"
+  "plusBox": "+ box",
+  "backupAutofillUsername": "Lubio backup"
 }

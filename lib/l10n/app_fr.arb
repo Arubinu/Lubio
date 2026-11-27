@@ -1152,5 +1152,9 @@
   "lock": "Verrouillage",
   "lockObSubtitle": "Empêche d'ouvrir Lubio sans votre empreinte ou un code.",
   "minusBox": "− boîte",
-  "plusBox": "+ boîte"
+  "plusBox": "+ boîte",
+  "backupAutofillUsername": "Sauvegarde Lubio",
+  "@backupAutofillUsername": {
+    "description": "Hidden username paired with the backup code, for password managers."
+  }
 }

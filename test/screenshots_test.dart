@@ -174,6 +174,7 @@ void main() {
   });
   shot('dark_export_backup', height: 1100, home: () => const ExportBackupScreen());
   shot('dark_import_backup', home: () => const ImportBackupScreen());
+  shot('dark_import_code', home: () => ImportBackupScreen(initialFile: ('lubio-sauvegarde-2026-11-27.lubio', Uint8List(3))));
   shot('en_dark_focus', language: 'en', home: () => const HomeShell());
   shot('en_light_settings', language: 'en', dark: false, height: 1100, home: () => const SettingsScreen());
   shot('en_dark_regularity', language: 'en', height: 1250, home: () => RegularityScreen(treatmentId: mainTreatmentId));

@@ -213,15 +213,18 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
 // Import
 
 class ImportBackupScreen extends StatefulWidget {
-  const ImportBackupScreen({super.key});
+  const ImportBackupScreen({super.key, @visibleForTesting this.initialFile});
+
+  /// (name, bytes) of an already chosen file, for tests.
+  final (String, Uint8List)? initialFile;
 
   @override
   State<ImportBackupScreen> createState() => _ImportBackupScreenState();
 }
 
 class _ImportBackupScreenState extends State<ImportBackupScreen> {
-  PlatformFile? _file;
-  Uint8List? _bytes;
+  late String? _fileName = widget.initialFile?.$1;
+  late Uint8List? _bytes = widget.initialFile?.$2;
   BackupContent? _content;
   String _error = '';
   bool _busy = false;
@@ -238,7 +241,7 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
     if (f == null) return;
     final bytes = await f.readAsBytes();
     setState(() {
-      _file = f;
+      _fileName = f.name;
       _bytes = bytes;
       _content = null;
       _error = '';
@@ -293,16 +296,16 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
           title: context.l10n.stepFile,
           child: Row(
             children: [
-              Icon(_file == null ? Icons.upload_file_rounded : Icons.description_outlined, color: k.textSecondary),
+              Icon(_fileName == null ? Icons.upload_file_rounded : Icons.description_outlined, color: k.textSecondary),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  _file?.name ?? context.l10n.noFileChosen,
+                  _fileName ?? context.l10n.noFileChosen,
                   overflow: TextOverflow.ellipsis,
-                  style: lubioText(13, color: _file == null ? k.textMuted : k.text),
+                  style: lubioText(13, color: _fileName == null ? k.textMuted : k.text),
                 ),
               ),
-              ChipButton(label: _file == null ? context.l10n.choose : context.l10n.change, onTap: _busy ? null : _pick),
+              ChipButton(label: _fileName == null ? context.l10n.choose : context.l10n.change, onTap: _busy ? null : _pick),
             ],
           ),
         ),
@@ -314,28 +317,36 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
               children: [
                 // Marked as a password field so that password managers
                 // (Bitwarden, 1Password, Google…) offer to fill the code.
+                // Some only react to a username + password pair: an
+                // invisible username field, in the app language, goes with it.
                 AutofillGroup(
-                  child: TextField(
-                    controller: _code,
-                    autofocus: true,
-                    onChanged: (_) => setState(() => _error = ''),
-                    onSubmitted: (_) => _decrypt(),
-                    autofillHints: const [AutofillHints.password],
-                    keyboardType: TextInputType.visiblePassword,
-                    textAlign: TextAlign.center,
-                    textCapitalization: TextCapitalization.characters,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
-                    decoration: InputDecoration(
-                      hintText: 'XXXX-XXXX-XXXX-XXXX',
-                      hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
-                      errorText: _error.isEmpty ? null : _error,
-                      filled: true,
-                      fillColor: k.inner,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _HiddenUsername(value: context.l10n.backupAutofillUsername),
+                      TextField(
+                        controller: _code,
+                        autofocus: true,
+                        onChanged: (_) => setState(() => _error = ''),
+                        onSubmitted: (_) => _decrypt(),
+                        autofillHints: const [AutofillHints.password],
+                        keyboardType: TextInputType.visiblePassword,
+                        textAlign: TextAlign.center,
+                        textCapitalization: TextCapitalization.characters,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
+                        decoration: InputDecoration(
+                          hintText: 'XXXX-XXXX-XXXX-XXXX',
+                          hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+                          errorText: _error.isEmpty ? null : _error,
+                          filled: true,
+                          fillColor: k.inner,
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -377,6 +388,57 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
       ],
     );
   }
+}
+
+/// Username of the backup code for password managers. Present in the
+/// autofill tree (1×1, non-empty, editable) but invisible and ignored by
+/// screen readers; any value written into it is put back.
+class _HiddenUsername extends StatefulWidget {
+  const _HiddenUsername({required this.value});
+
+  final String value;
+
+  @override
+  State<_HiddenUsername> createState() => _HiddenUsernameState();
+}
+
+class _HiddenUsernameState extends State<_HiddenUsername> {
+  late final _ctrl = TextEditingController(text: widget.value);
+
+  @override
+  void didUpdateWidget(_HiddenUsername old) {
+    super.didUpdateWidget(old);
+    if (_ctrl.text != widget.value) _ctrl.text = widget.value;
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Opacity(
+      opacity: 0,
+      child: SizedBox(
+        width: 1,
+        height: 1,
+        child: TextField(
+          controller: _ctrl,
+          autofillHints: const [AutofillHints.username],
+          enableInteractiveSelection: false,
+          canRequestFocus: false,
+          showCursor: false,
+          style: const TextStyle(fontSize: 1),
+          decoration: const InputDecoration.collapsed(hintText: null),
+          onChanged: (_) {
+            if (_ctrl.text != widget.value) _ctrl.text = widget.value;
+          },
+        ),
+      ),
+    ),
+  );
 }
 
 class _Line extends StatelessWidget {
