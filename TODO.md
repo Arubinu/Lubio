@@ -1,0 +1,88 @@
+# TODO
+
+Chaque point garde la demande d'origine, suivie de ce qui a été fait.
+Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur un vrai téléphone**.
+
+- [x] **Le champ du code pour l'import force la majuscule.**
+  C'est une bonne idée sauf si c'est un code non généré par l'application.
+  > Fait : plus de majuscules forcées. Le code s'affiche comme il est tapé, et le champ précise que les espaces, tirets et majuscules ne comptent pas. C'était déjà vrai au chiffrement, y compris pour un code choisi soi-même : il donnera toujours le même résultat.
+
+- [x] **Icône d'application en rapport avec elle, et icône/nom modifiables pour rester discret.**
+  Est-ce qu'il faudrait aussi proposer de configurer ça lors du premier lancement ?
+  > Fait : nouvelle icône Lubio, un comprimé sécable avec une pastille « pris ✓ ». Elle existe en version adaptative et monochrome (icônes à thème d'Android 13+), et sert aussi pour la webapp et le favicon.
+  > Réglages → Confidentialité → **Icône de l'application** : Lubio, Agenda, Notes, Météo ou Calculatrice. Le nom affiché change avec l'icône.
+  > Le choix est aussi proposé au premier lancement, à l'étape Apparence.
+  > Une fois l'app déguisée, ou en mode discret, les notifications prennent une icône de cloche neutre.
+  > Limites d'Android : le nom « Lubio » reste visible dans les réglages d'Android et dans l'en-tête des notifications. Certains écrans d'accueil retirent le raccourci au changement : il faut alors le remettre depuis la liste des applications. L'app l'indique.
+
+- [x] **Import au premier lancement : on ne passe pas par le panneau d'autorisations.**
+  > Fait : après un import, si les rappels sont activés mais qu'Android bloque encore quelque chose, la liste des autorisations s'affiche, comme à la fin du premier tour. Si tout est déjà autorisé, rien ne s'affiche.
+
+- [x] **Export : bouton grisé tant que la case n'est pas cochée.**
+  > Fait : le bouton désactivé est maintenant gris, avec un texte atténué. Ça vaut pour tous les boutons principaux de l'app.
+
+- [x] **Expliquer à quoi sert l'export et à quoi sert l'import.**
+  > Fait : chacun est présenté avec un schéma de son sens (téléphone → fichier, ou fichier → téléphone) et une phrase d'usage. Par exemple : « à faire avant de changer de téléphone », ou « remplace les données actuelles ». Le même schéma est rappelé en haut des deux écrans.
+
+- [x] **Charger les données d'exemple : aucune mise en garde.**
+  > Fait : s'il y a des données, une confirmation est demandée, avec trois choix : Annuler, **Sauvegarder d'abord** (ouvre l'export) ou Remplacer.
+
+- [x] **Champ « Nom » vidé puis retour : remettre la valeur par défaut.**
+  > Fait : au premier tour, un nom laissé vide redevient le nom par défaut dès qu'on change d'étape.
+
+- [x] **Les 28 jours : corrigés pour la plaquette, mais pas à la création du traitement. Où entrer le nombre de comprimés par boîte ?**
+  > Fait :
+  > - **Nouveau protocole** : champ « Comprimés par boîte ».
+  > - **Premier tour** : « Comprimés par boîte » (une boîte peut contenir plusieurs plaquettes) et, en prise continue, « Comprimés par plaquette ».
+  > - **Après coup** : Protocole → Stock et ordonnance → **Comprimés par boîte** (il faut l'APK d'aujourd'hui).
+  > - La plaquette affichée suit la taille de la plaquette, ou de la boîte, et le nombre de prises par jour.
+
+- [x] **Traitements prescrits en quantité ou en grammage différents, y compris en cours de traitement, sans changer les prises déjà enregistrées (ni le PDF).**
+  > Fait :
+  > - Chaque traitement a une **dose** : une quantité par prise, par quart de comprimé (¼, ½, 1, 1½…), et un dosage facultatif (« 20 µg »).
+  > - Protocole → **Dose** : on la change **à partir d'une date** choisie, aujourd'hui par défaut. L'historique des changements s'affiche dessous.
+  > - Chaque prise enregistrée **garde la quantité et le dosage du moment**. Le stock, l'historique et la synthèse PDF ne changent donc jamais après coup.
+  > - Le PDF ajoute une colonne Dose et la liste des changements.
+  > - Le stock tient compte des demi-comprimés.
+  > - La notification indique la dose quand ce n'est pas « 1 comprimé ».
+  > - Lubio n'enregistre que ce qui est saisi, sans jamais proposer de dose.
+
+- [x] **Proposer l'ouverture du PDF une fois l'export validé ?**
+  > Fait (Android) : la confirmation « Synthèse enregistrée » a un bouton **Ouvrir**.
+
+- [x] **Couleur de pilule : impossible de la changer, et pas de couleur personnalisée.**
+  > Fait : la couleur se change dans Protocole (fiche du traitement). En plus des quatre couleurs proposées, une **couleur personnalisée** se choisit avec trois curseurs : teinte, intensité, luminosité.
+
+- [x] **Médicaments à prendre plusieurs fois par jour ?**
+  > Fait : jusqu'à **6 heures de prise par jour**. On en ajoute avec « + Heure », on les modifie d'un appui et on les retire avec ×.
+  > - Chaque prise a son rappel, ses relances et son bouton « Pris ✓ ».
+  > - Focus affiche la prochaine prise (« Prise 2/3 »).
+  > - Plaquette : un jour n'est « pris » que si toutes ses prises le sont. Sinon la case affiche « 1/2 », et un appui permet de choisir la prise à corriger.
+  > - Régularité et PDF : une ligne par prise.
+
+- [x] **Légende « Plaquette » avec une pilule bleue : « Pris » et « Sans prise » de la même couleur.**
+  > Fait : la légende n'utilise plus de couleur qu'une pilule peut avoir.
+  > - **Pris** : la pilule, dans sa couleur.
+  > - **Hors fenêtre** : la pilule entourée d'un anneau orange.
+  > - **Pause** : un point gris neutre.
+  > - **Sans prise** : un tiret.
+
+## Aussi fait
+
+- [x] **Publication en APK** pour les stores alternatifs, puisque pas de Play Store pour le moment.
+  > Un tag `vX.Y.Z` crée une release GitHub en brouillon, avec les fichiers suivants :
+  > - un APK par processeur, plus un APK universel, signés avec ta clé et vérifiés avant publication ;
+  > - l'AAB, gardé pour plus tard ;
+  > - les symboles de débogage et les sommes SHA-256.
+  >
+  > Les APK n'embarquent pas les métadonnées signées par Google, que les stores alternatifs refusent ou signalent. Voir le README, section Publication.
+
+## Reste à faire
+
+- [ ] Tester sur un vrai téléphone, notamment :
+  - le changement d'icône ;
+  - plusieurs prises par jour avec les notifications ;
+  - « Ouvrir » sur le PDF ;
+  - « Pris ✓ » app fermée.
+- [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
+- [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

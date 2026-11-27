@@ -14,12 +14,12 @@ Application libre de rappels de prise de pilule et de traitements : locale, disc
 
 - **Focus** : la prise du jour (glisser pour valider, +15 min, annuler), le stock, la régularité, les alertes.
 - **Plaquette** : jumeau numérique de la plaquette ; un appui sur un jour corrige l'heure ou indique « non pris ».
-- **Protocoles** : plusieurs traitements (cyclique, quotidien, 1 jour sur N, à la demande), chacun avec son heure et ses rappels.
+- **Protocoles** : plusieurs traitements (cyclique, quotidien, 1 jour sur N, à la demande), une ou plusieurs prises par jour, chacune avec son rappel ; quantité et dosage modifiables à partir d'une date, sans réécrire l'historique.
 - **Journal** : notes datées et repères (maux de tête, fatigue…), sans aucune interprétation.
 - **Rappels** : rappel puis relances à +15, +30 et +60 min tant que la prise n'est pas validée, pour chaque traitement.
 - **Stock et ordonnance** : alerte avant la rupture (jours de pause compris) et avant la fin de l'ordonnance.
 - **Synthèse praticien** : PDF des 90 derniers jours (prises, écarts, journal).
-- **Confidentialité** : données chiffrées sur le téléphone (AES-256-GCM, clé dans le Keystore Android), verrouillage par empreinte ou code, mode discret, pas de sauvegarde cloud Android.
+- **Confidentialité** : données chiffrées sur le téléphone (AES-256-GCM, clé dans le Keystore Android), verrouillage par empreinte ou code, mode discret, icône discrète au choix (Agenda, Notes, Météo, Calculatrice), pas de sauvegarde cloud Android.
 - **Sauvegarde** : fichier chiffré par un code (PBKDF2 + AES-256-GCM) à importer sur un autre téléphone, y compris dès le premier lancement.
 - **Apparence** : thème clair / sombre / système, couleur d'accent (dont celle du fond d'écran sur Android 12+), langue.
 
@@ -59,7 +59,34 @@ Les textes sont dans [lib/l10n/app_fr.arb](lib/l10n/app_fr.arb) (source) et [lib
 
 - **CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)) : analyse, tests, APK de débogage en artefact, à chaque push.
 - **GitHub Pages** ([.github/workflows/pages.yml](.github/workflows/pages.yml)) : page de présentation ([site/](site/)) à la racine et webapp dans `/app/`, à chaque push sur `main`. À activer une fois : *Settings → Pages → Source : GitHub Actions*.
-- **APK signé** : à mettre en place (clé de signature hors du dépôt, `android/key.properties` est ignoré par git).
+- **Version signée** ([.github/workflows/release.yml](.github/workflows/release.yml)) : à chaque tag `vX.Y.Z` (identique à `version:` de `pubspec.yaml`), la CI construit, vérifie et joint à une *release* GitHub en brouillon :
+  - `lubio-X.Y.Z-arm64-v8a.apk` (la plupart des téléphones), `-armeabi-v7a.apk` (anciens), `-x86_64.apk` (émulateurs) et `-universal.apk` (tous, plus lourd) ;
+  - `lubio-X.Y.Z.aab` pour un futur Play Store, les symboles de débogage et `SHA256SUMS.txt`.
+
+  Les APK servent à l'installation directe et aux stores alternatifs qui lisent les *releases* GitHub (Obtainium, IzzyOnDroid). F-Droid recompile lui-même depuis les sources.
+
+### Clé de signature (une seule fois)
+
+La clé ne doit **jamais** être dans le dépôt, et doit être **sauvegardée** : sans elle, impossible de publier une mise à jour installable par-dessus la version existante.
+
+```sh
+keytool -genkeypair -v -keystore ~/lubio-release.jks -alias lubio -keyalg RSA -keysize 4096 -validity 10000
+```
+
+- **En local** : créer `android/key.properties` (ignoré par git) :
+  ```properties
+  storeFile=C:/chemin/vers/lubio-release.jks
+  storePassword=...
+  keyAlias=lubio
+  keyPassword=...
+  ```
+- **Sur GitHub** (*Settings → Secrets and variables → Actions*) : `LUBIO_KEYSTORE_BASE64` (sortie de `base64 -w0 lubio-release.jks`), `LUBIO_KEYSTORE_PASSWORD`, `LUBIO_KEY_ALIAS`, `LUBIO_KEY_PASSWORD`.
+
+Sans clé, les builds *release* locaux sont signés avec la clé de débogage.
+
+### Icônes
+
+Toutes les icônes (application, icônes discrètes, notifications, webapp) sont dessinées par [tool/make_icons.py](tool/make_icons.py) (`python tool/make_icons.py`, nécessite Pillow).
 
 ## Tester les notifications
 
