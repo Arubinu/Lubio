@@ -252,6 +252,8 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
     });
     try {
       final c = await decryptBackup(_bytes!, _code.text);
+      // Only a code that works is offered to the password manager.
+      TextInput.finishAutofillContext();
       setState(() => _content = c);
     } on BackupException catch (e) {
       setState(() {
@@ -310,24 +312,30 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextField(
-                  controller: _code,
-                  autofocus: true,
-                  onChanged: (_) => setState(() => _error = ''),
-                  onSubmitted: (_) => _decrypt(),
-                  textAlign: TextAlign.center,
-                  textCapitalization: TextCapitalization.characters,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
-                  decoration: InputDecoration(
-                    hintText: 'XXXX-XXXX-XXXX-XXXX',
-                    hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
-                    errorText: _error.isEmpty ? null : _error,
-                    filled: true,
-                    fillColor: k.inner,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                // Marked as a password field so that password managers
+                // (Bitwarden, 1Password, Google…) offer to fill the code.
+                AutofillGroup(
+                  child: TextField(
+                    controller: _code,
+                    autofocus: true,
+                    onChanged: (_) => setState(() => _error = ''),
+                    onSubmitted: (_) => _decrypt(),
+                    autofillHints: const [AutofillHints.password],
+                    keyboardType: TextInputType.visiblePassword,
+                    textAlign: TextAlign.center,
+                    textCapitalization: TextCapitalization.characters,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
+                    decoration: InputDecoration(
+                      hintText: 'XXXX-XXXX-XXXX-XXXX',
+                      hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+                      errorText: _error.isEmpty ? null : _error,
+                      filled: true,
+                      fillColor: k.inner,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
