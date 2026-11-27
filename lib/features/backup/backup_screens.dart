@@ -81,17 +81,36 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (!_own) ...[
-                Container(
-                  decoration: BoxDecoration(color: k.inner, borderRadius: BorderRadius.circular(14), border: Border.all(color: k.border)),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      _code,
-                      maxLines: 1,
-                      style: lubioText(22, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1),
-                    ),
+                // One slot per group of 4: easier to copy by hand.
+                Semantics(
+                  label: _code.split('').join(' '),
+                  excludeSemantics: true,
+                  child: Row(
+                    children: [
+                      for (final (i, group) in _code.split('-').indexed) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        Expanded(
+                          child: Container(
+                            height: 56,
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            decoration: BoxDecoration(
+                              color: k.inner,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: k.border),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                group,
+                                maxLines: 1,
+                                style: lubioText(20, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -296,9 +315,15 @@ class _ImportBackupScreenState extends State<ImportBackupScreen> {
                   autofocus: true,
                   onChanged: (_) => setState(() => _error = ''),
                   onSubmitted: (_) => _decrypt(),
-                  style: lubioText(16, color: k.text, tabular: true),
+                  textAlign: TextAlign.center,
+                  textCapitalization: TextCapitalization.characters,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  style: lubioText(18, weight: FontWeight.w700, color: k.text, tabular: true, letterSpacing: 1.5),
                   decoration: InputDecoration(
                     hintText: 'XXXX-XXXX-XXXX-XXXX',
+                    hintStyle: lubioText(18, color: k.textMuted, tabular: true, letterSpacing: 1.5),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
                     errorText: _error.isEmpty ? null : _error,
                     filled: true,
                     fillColor: k.inner,

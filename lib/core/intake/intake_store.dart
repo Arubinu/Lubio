@@ -77,10 +77,6 @@ class IntakeStore {
   static const _kTreatmentsSealed = 'treatments.enc';
   static const _kJournalSealed = 'journal.enc';
 
-  // Clear-text keys of the first versions, migrated on first read.
-  static const _kIntakes = 'intakes';
-  static const _kTreatments = 'treatments';
-
   static const _kReminderEnabled = 'reminder.enabled';
   static const _kReminderMinutes = 'reminder.minutes';
   static const _kStealth = 'ui.stealth';
@@ -104,19 +100,10 @@ class IntakeStore {
   // Intakes
 
   Future<List<IntakeRecord>> intakes() async {
-    final List<Object?> raw;
     final sealed = await _readSealed(_kIntakesSealed);
-    if (sealed != null) {
-      raw = jsonDecode(sealed) as List;
-    } else {
-      final legacy = await _prefs.getStringList(_kIntakes);
-      if (legacy == null) return [];
-      raw = [for (final e in legacy) jsonDecode(e)];
-      await _writeSealed(_kIntakesSealed, jsonEncode(raw));
-      await _prefs.remove(_kIntakes);
-    }
+    if (sealed == null) return [];
     final list = [
-      for (final e in raw) IntakeRecord.fromJson(e! as Map<String, Object?>),
+      for (final e in jsonDecode(sealed) as List) IntakeRecord.fromJson(e as Map<String, Object?>),
     ];
     list.sort((a, b) => b.takenAt.compareTo(a.takenAt));
     return list;
@@ -174,13 +161,8 @@ class IntakeStore {
   // Treatments
 
   Future<List<Treatment>> treatments() async {
-    var raw = await _readSealed(_kTreatmentsSealed);
-    if (raw == null) {
-      raw = await _prefs.getString(_kTreatments);
-      if (raw == null) return [];
-      await _writeSealed(_kTreatmentsSealed, raw);
-      await _prefs.remove(_kTreatments);
-    }
+    final raw = await _readSealed(_kTreatmentsSealed);
+    if (raw == null) return [];
     return [
       for (final e in jsonDecode(raw) as List) Treatment.fromJson(e as Map<String, Object?>),
     ];
@@ -359,10 +341,8 @@ class IntakeStore {
 
   Future<void> setAccent(String value) => _prefs.setString(_kAccent, value);
 
-  /// First-run tour done. Installs that already have treatments (created
-  /// before the tour existed) count as done.
-  Future<bool> onboarded() async =>
-      await _prefs.getBool(_kOnboarded) ?? (await treatments()).isNotEmpty;
+  /// First-run tour done (or example data / backup loaded).
+  Future<bool> onboarded() async => await _prefs.getBool(_kOnboarded) ?? false;
 
   Future<void> setOnboarded(bool value) => _prefs.setBool(_kOnboarded, value);
 

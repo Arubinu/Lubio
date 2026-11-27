@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Encryption at rest, migration of the first clear-text versions, and the
-// encrypted backup file.
+// Encryption at rest and the encrypted backup file.
 
 import 'dart:convert';
 import 'dart:math';
@@ -82,17 +81,6 @@ void main() {
       }
       expect((await store.treatments()).single.name, 'Pilule secrète');
       expect((await store.journal()).single.note, 'note privée');
-    });
-
-    test('clear-text data of the first versions is migrated', () async {
-      await prefs.setString('treatments', jsonEncode([_pill().toJson()]));
-      await prefs.setStringList('intakes', [jsonEncode(_intake(4).toJson())]);
-      final store = IntakeStore();
-      expect((await store.treatments()).single.name, 'Pilule secrète');
-      expect((await store.intakes()).single.day, '2026-11-04');
-      expect(await prefs.getString('treatments'), isNull);
-      expect(await prefs.getStringList('intakes'), isNull);
-      expect(Vault.isSealed((await prefs.getString('treatments.enc'))!), isTrue);
     });
 
     test('journal: add, replace, remove, newest first', () async {
