@@ -457,5 +457,8 @@
   "lockObSubtitle": "Keeps Lubio from opening without your fingerprint or a code.",
   "minusBox": "− box",
   "plusBox": "+ box",
-  "backupAutofillUsername": "Lubio backup"
+  "backupAutofillUsername": "Lubio backup",
+  "tabletsPerBox": "Tablets per box",
+  "tabletsPerBoxValue": "Tablets per box: {n}",
+  "tabletsPerBoxHint": "Used for the stock and for the length of the pack shown (6 weeks at most)."
 }

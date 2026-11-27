@@ -243,6 +243,7 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
   RhythmKind _kind = RhythmKind.daily;
   PillColor _color = PillColor.lime;
   TimeOfDay _time = const TimeOfDay(hour: 20, minute: 0);
+  int _perBox = 30;
 
   @override
   void dispose() {
@@ -264,6 +265,8 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
         startDate: today,
         minutes: _time.hour * 60 + _time.minute,
         color: _color,
+        stockCount: _perBox,
+        stockPerBox: _perBox,
         stockDate: today,
       ),
     );
@@ -357,6 +360,24 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
             ),
           ),
         ],
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+          decoration: BoxDecoration(color: k.inner, borderRadius: BorderRadius.circular(12), border: Border.all(color: k.border)),
+          child: Row(
+            children: [
+              Expanded(child: Text(l.tabletsPerBox, style: lubioText(13, color: k.textSecondary))),
+              ChipButton(label: '−', onTap: _perBox > 1 ? () => setState(() => _perBox--) : null),
+              SizedBox(
+                width: 48,
+                child: Text('$_perBox', textAlign: TextAlign.center, style: lubioText(15, weight: FontWeight.w600, color: k.text, tabular: true)),
+              ),
+              ChipButton(label: '+', onTap: _perBox < 999 ? () => setState(() => _perBox++) : null),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(l.tabletsPerBoxHint, style: lubioText(11, color: k.textMuted)),
         const SizedBox(height: 14),
         Text(l.pillColor, style: label),
         const SizedBox(height: 8),

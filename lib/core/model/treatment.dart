@@ -87,6 +87,7 @@ class Treatment {
   Treatment copyWith({
     String? startDate,
     int? minutes,
+    int? intervalDays,
     int? stockCount,
     int? stockPerBox,
     String? stockDate,
@@ -103,7 +104,7 @@ class Treatment {
     startDate: startDate ?? this.startDate,
     activeDays: activeDays,
     pauseDays: pauseDays,
-    intervalDays: intervalDays,
+    intervalDays: intervalDays ?? this.intervalDays,
     minutes: minutes ?? this.minutes,
     minIntervalHours: minIntervalHours,
     color: color,

@@ -129,6 +129,20 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   });
 
+  shot('dark_plaquette_vitd', home: () => const HomeShell(), then: (tester) async {
+    await _tab('Plaquette')(tester);
+    await tester.tap(find.textContaining('Vitamine'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  shot('dark_add_protocol', height: 1100, home: () => const HomeShell(), then: (tester) async {
+    await _tab('Protocoles')(tester);
+    await tester.tap(find.text('+ Nouveau'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
   for (var page = 0; page < 5; page++) {
     shot('onboarding_$page', demo: false, home: () => const OnboardingScreen(), then: (tester) async {
       for (var i = 0; i < page; i++) {

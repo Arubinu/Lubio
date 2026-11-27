@@ -18,10 +18,16 @@ DateTime parseDay(String day) => DateTime.parse(day);
 
 int _offset(Treatment t, DateTime date) => daysBetween(parseDay(t.startDate), date);
 
-/// Length of one pack / display period.
+/// Most days shown as one pack for non-cyclic treatments (6 weeks).
+const maxPackDays = 42;
+
+/// Length of one pack / display period, in days. Cyclic: active + pause
+/// days. Otherwise one box: [Treatment.stockPerBox] doses, spread over the
+/// rhythm, kept between 1 and 6 weeks so that the grid stays readable.
 int periodLength(Treatment t) => switch (t.kind) {
   RhythmKind.cyclic => t.activeDays + t.pauseDays,
-  _ => 28,
+  RhythmKind.everyNDays => (t.stockPerBox * t.intervalDays).clamp(7, maxPackDays),
+  _ => t.stockPerBox.clamp(7, maxPackDays),
 };
 
 bool isDoseDay(Treatment t, DateTime date) {
@@ -35,7 +41,7 @@ bool isDoseDay(Treatment t, DateTime date) {
   };
 }
 
-/// 0-based position of [date] in its pack (or 28-day period).
+/// 0-based position of [date] in its pack.
 int periodIndex(Treatment t, DateTime date) {
   final d = _offset(t, date);
   final len = periodLength(t);

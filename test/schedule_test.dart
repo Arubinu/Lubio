@@ -31,6 +31,26 @@ void main() {
     expect(daysBetween(DateTime(2026, 10, 24), DateTime(2026, 10, 26)), 2);
   });
 
+  test('non-cyclic pack length follows the box, within 1 to 6 weeks', () {
+    Treatment box(RhythmKind kind, int perBox, [int interval = 2]) => Treatment(
+      id: 'x',
+      name: 'x',
+      alias: 'x',
+      kind: kind,
+      startDate: '2026-11-01',
+      stockPerBox: perBox,
+      intervalDays: interval,
+    );
+    expect(periodLength(box(RhythmKind.daily, 30)), 30);
+    expect(periodLength(box(RhythmKind.daily, 14)), 14);
+    expect(periodLength(box(RhythmKind.daily, 3)), 7);
+    expect(periodLength(box(RhythmKind.daily, 100)), maxPackDays);
+    expect(periodLength(box(RhythmKind.everyNDays, 15)), 30);
+    expect(periodLength(box(RhythmKind.everyNDays, 30, 3)), maxPackDays);
+    expect(periodLength(pill()), 28);
+    expect(periodIndex(box(RhythmKind.daily, 30), DateTime(2026, 12, 1)), 0);
+  });
+
   test('every other day', () {
     final t = pill(kind: RhythmKind.everyNDays);
     expect(isDoseDay(t, DateTime(2026, 11, 1)), isTrue);

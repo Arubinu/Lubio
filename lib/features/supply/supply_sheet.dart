@@ -97,6 +97,14 @@ class _SupplyPanel extends StatelessWidget {
             if (v != null) await s.setStock(t, v);
           },
         ),
+        SheetButton(
+          label: context.l10n.tabletsPerBoxValue(t.stockPerBox),
+          trailing: '›',
+          onTap: () async {
+            final v = await _askNumber(context, context.l10n.tabletsPerBox, t.stockPerBox);
+            if (v != null && v > 0) await s.updateTreatment(t.copyWith(stockPerBox: v.clamp(1, 999)));
+          },
+        ),
         if (t.kind != RhythmKind.prn)
           _Setting(
             label: context.l10n.warnWhenLeft,

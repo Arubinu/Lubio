@@ -1156,5 +1156,15 @@
   "backupAutofillUsername": "Sauvegarde Lubio",
   "@backupAutofillUsername": {
     "description": "Hidden username paired with the backup code, for password managers."
-  }
+  },
+  "tabletsPerBox": "Comprimés par boîte",
+  "tabletsPerBoxValue": "Comprimés par boîte : {n}",
+  "@tabletsPerBoxValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tabletsPerBoxHint": "Sert au stock et à la longueur de la plaquette affichée (6 semaines au plus)."
 }
