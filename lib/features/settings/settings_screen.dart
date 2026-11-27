@@ -907,27 +907,27 @@ class _BackupCard extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(width: 96, child: BackupDirection(export: export, compact: true)),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
+              Row(
+                children: [
+                  SizedBox(width: 96, child: BackupDirection(export: export, compact: true)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
                       export ? context.l10n.exportBackup : context.l10n.importBackup,
                       style: lubioText(14, weight: FontWeight.w600, color: k.text),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      export ? context.l10n.exportDirection : context.l10n.importDirection,
-                      style: lubioText(12, color: k.textSecondary, height: 1.35),
-                    ),
-                  ],
-                ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: k.textMuted),
+                ],
               ),
-              Icon(Icons.chevron_right_rounded, color: k.textMuted),
+              const SizedBox(height: 8),
+              Text(
+                export ? context.l10n.exportDirection : context.l10n.importDirection,
+                style: lubioText(12, color: k.textSecondary, height: 1.35),
+              ),
             ],
           ),
         ),
