@@ -460,5 +460,8 @@
   "backupAutofillUsername": "Lubio backup",
   "tabletsPerBox": "Tablets per box",
   "tabletsPerBoxValue": "Tablets per box: {n}",
-  "tabletsPerBoxHint": "Used for the stock and for the length of the pack shown (6 weeks at most)."
+  "tabletsPerBoxHint": "Used for the stock and for the length of the pack shown (6 weeks at most).",
+  "thisWeek": "This week",
+  "weekConfirmedCaption": "doses since Monday",
+  "dailyBadge": "Daily"
 }

@@ -191,8 +191,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Treatment? get main => _first((t) => t.isMain);
 
-  /// First "every N days" treatment, shown in the small bento card.
-  Treatment? get alternate => _first((t) => t.kind == RhythmKind.everyNDays);
+  /// Second scheduled treatment (not the main one, not on demand), shown in
+  /// the small bento card.
+  Treatment? get alternate => _first((t) => !t.isMain && t.kind != RhythmKind.prn);
 
   Treatment? get onDemand => _first((t) => t.kind == RhythmKind.prn);
 

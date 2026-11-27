@@ -129,6 +129,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   });
 
+  shot('dark_focus_pill_only', home: () => const HomeShell(), prepare: (store) async {
+    await store.saveTreatments([for (final t in await store.treatments()) if (t.isMain) t]);
+  });
+
   shot('dark_plaquette_vitd', home: () => const HomeShell(), then: (tester) async {
     await _tab('Plaquette')(tester);
     await tester.tap(find.textContaining('Vitamine'));

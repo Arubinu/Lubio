@@ -1166,5 +1166,8 @@
       }
     }
   },
-  "tabletsPerBoxHint": "Sert au stock et à la longueur de la plaquette affichée (6 semaines au plus)."
+  "tabletsPerBoxHint": "Sert au stock et à la longueur de la plaquette affichée (6 semaines au plus).",
+  "thisWeek": "Cette semaine",
+  "weekConfirmedCaption": "prises depuis lundi",
+  "dailyBadge": "Quotidien"
 }

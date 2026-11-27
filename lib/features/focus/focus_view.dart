@@ -62,16 +62,24 @@ class FocusView extends StatelessWidget {
         const _Alerts(),
         if (main != null) _HeroCard(t: main) else const _EmptyHero(),
         const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: alt != null ? _AlternateCard(t: alt) : const SizedBox()),
-              const SizedBox(width: 12),
-              Expanded(child: main != null ? _StockCard(t: main) : const SizedBox()),
-            ],
+        // Left tile: the second treatment, or this week of the main one, so
+        // that the row is never half empty.
+        if (main != null || alt != null)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (alt != null)
+                  Expanded(child: _AlternateCard(t: alt))
+                else
+                  Expanded(child: _WeekCard(t: main!)),
+                if (main != null) ...[
+                  const SizedBox(width: 12),
+                  Expanded(child: _StockCard(t: main)),
+                ],
+              ],
+            ),
           ),
-        ),
         if (prn != null) ...[const SizedBox(height: 12), _OnDemandCard(t: prn)],
         if (main != null) ...[const SizedBox(height: 12), _RegularityCard(t: main)],
       ],
@@ -471,7 +479,15 @@ class _AlternateCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Badge2(label: context.l10n.everyNBadge(t.intervalDays), color: k.cobalt, solid: true),
+              Badge2(
+                label: switch (t.kind) {
+                  RhythmKind.everyNDays => context.l10n.everyNBadge(t.intervalDays),
+                  RhythmKind.cyclic => '${t.activeDays}/${t.pauseDays}',
+                  _ => context.l10n.dailyBadge,
+                },
+                color: k.cobalt,
+                solid: true,
+              ),
               const Spacer(),
               PillDot(color: t.color, size: 10),
             ],
@@ -501,11 +517,77 @@ class _AlternateCard extends StatelessWidget {
   }
 }
 
+/// Small tile shown when there is no second treatment: the current week of
+/// the main treatment (confirmed doses so far, one dot per day).
+class _WeekCard extends StatelessWidget {
+  const _WeekCard({required this.t});
+
+  final Treatment t;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final today = dateOnly(s.now);
+    final monday = today.subtract(Duration(days: today.weekday - 1));
+    var planned = 0;
+    var taken = 0;
+    for (var d = monday; !d.isAfter(today); d = DateTime(d.year, d.month, d.day + 1)) {
+      if (!isDoseDay(t, d)) continue;
+      planned++;
+      final st = s.statusOn(t, d);
+      if (st == CellStatus.taken || st == CellStatus.late) taken++;
+    }
+
+    return BentoCard(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => RegularityScreen(treatmentId: t.id)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(context.l10n.thisWeek, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
+              const Spacer(),
+              PillDot(color: t.color, size: 10),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text('$taken', style: lubioText(26, weight: FontWeight.w700, display: true, color: k.text, tabular: true)),
+              const SizedBox(width: 4),
+              Text('/ $planned', style: lubioText(12, color: k.textMuted, tabular: true)),
+            ],
+          ),
+          Text(context.l10n.weekConfirmedCaption, style: lubioText(11, color: k.textSecondary)),
+          const Spacer(),
+          const SizedBox(height: 10),
+          Divider(height: 1, color: k.border),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (var i = 0; i < 7; i++) _WeekDot(t: t, date: monday.add(Duration(days: i)), color: k.accent),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _WeekDot extends StatelessWidget {
-  const _WeekDot({required this.t, required this.date});
+  const _WeekDot({required this.t, required this.date, this.color});
 
   final Treatment t;
   final DateTime date;
+
+  /// Fill of a confirmed day (cobalt by default).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -516,15 +598,17 @@ class _WeekDot extends StatelessWidget {
     final letter = weekdayInitial(date);
     final style = lubioText(9, weight: FontWeight.w600, color: k.textMuted);
 
+    final fill = this.color ?? k.cobalt;
+    final ring = this.color == null ? k.cobalt : k.accentText;
     BoxDecoration? deco;
     var color = k.textMuted;
     switch (status) {
       case CellStatus.taken || CellStatus.late:
-        deco = BoxDecoration(color: k.cobalt, shape: BoxShape.circle);
+        deco = BoxDecoration(color: fill, shape: BoxShape.circle);
         color = LubioColors.ink;
       case CellStatus.today || CellStatus.upcoming:
-        deco = BoxDecoration(shape: BoxShape.circle, border: Border.all(color: k.cobalt.withValues(alpha: isToday ? 1 : 0.5)));
-        color = isToday ? k.cobalt : k.textSecondary;
+        deco = BoxDecoration(shape: BoxShape.circle, border: Border.all(color: ring.withValues(alpha: isToday ? 1 : 0.5)));
+        color = isToday ? ring : k.textSecondary;
       case CellStatus.missed:
         deco = BoxDecoration(color: k.chip, shape: BoxShape.circle);
         color = k.textSecondary;
