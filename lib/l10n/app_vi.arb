@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Tiện ích màn hình chính",
   "homeWidgetHint": "Hiển thị liều tiếp theo và số thuốc còn lại, kèm nút \"Đã uống ✓\". Ở chế độ kín đáo, tiện ích hiển thị bí danh.",
   "homeWidgetAdd": "Thêm tiện ích",
-  "homeWidgetManual": "Nhấn giữ màn hình chính, rồi chọn Tiện ích, rồi Lubio."
+  "homeWidgetManual": "Nhấn giữ màn hình chính, rồi chọn Tiện ích, rồi Lubio.",
+  "profilesTitle": "Người được theo dõi",
+  "profilesSummaryOne": "Hiện chỉ có một người. Thêm người thân để theo dõi cả việc điều trị của họ.",
+  "profilesExplain": "Mỗi người có các liệu trình, vỉ thuốc và nhật ký riêng. Nhắc nhở của mọi người vẫn bật và bắt đầu bằng tên. Khóa, chế độ kín đáo và các cài đặt khác là chung.",
+  "profileAdd": "Thêm một người",
+  "profileNameLabel": "Tên hoặc biệt danh",
+  "profileMe": "Tôi",
+  "profileRename": "Đổi tên",
+  "profileDeleteConfirm": "Xóa {name}?",
+  "profileDeleteText": "Liệu trình, lịch sử và nhật ký của người này sẽ bị xóa khỏi điện thoại. Nên sao lưu trước.",
+  "profileAdded": "Đã tạo hồ sơ của {name}. Thêm liệu trình trong thẻ {tab}.",
+  "profileDeleted": "Đã xóa hồ sơ của {name}",
+  "profileTreatments": "{n, plural, =0{Chưa có liệu trình} =1{1 liệu trình} other{{n} liệu trình}}"
 }

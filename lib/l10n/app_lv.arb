@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Sākuma ekrāna logrīks",
   "homeWidgetHint": "Rāda nākamo devu un atlikušo krājumu ar pogu “Iedzerts ✓”. Diskrētajā režīmā tas rāda aizstājvārdu.",
   "homeWidgetAdd": "Pievienot logrīku",
-  "homeWidgetManual": "Ilgi nospiediet sākuma ekrānu, tad Logrīki, tad Lubio."
+  "homeWidgetManual": "Ilgi nospiediet sākuma ekrānu, tad Logrīki, tad Lubio.",
+  "profilesTitle": "Uzraugāmās personas",
+  "profilesSummaryOne": "Pagaidām tikai viena. Pievienojiet tuvinieku, lai sekotu arī viņa ārstēšanai.",
+  "profilesExplain": "Katrai personai ir sava ārstēšana, plāksnīte un dienasgrāmata. Visu atgādinājumi paliek ieslēgti un sākas ar vārdu. Bloķēšana, diskrētais režīms un citi iestatījumi ir kopīgi.",
+  "profileAdd": "Pievienot personu",
+  "profileNameLabel": "Vārds vai iesauka",
+  "profileMe": "Es",
+  "profileRename": "Pārdēvēt",
+  "profileDeleteConfirm": "Dzēst {name}?",
+  "profileDeleteText": "Šīs personas ārstēšana, vēsture un dienasgrāmata tiks izdzēsta no šī tālruņa. Vispirms izveidojiet dublējumu.",
+  "profileAdded": "Profils {name} izveidots. Pievienojiet ārstēšanu cilnē {tab}.",
+  "profileDeleted": "Profils {name} izdzēsts",
+  "profileTreatments": "{n, plural, =0{Nav ārstēšanas} =1{1 ārstēšana} other{{n} ārstēšanas}}"
 }

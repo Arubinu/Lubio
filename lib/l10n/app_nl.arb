@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget voor het startscherm",
   "homeWidgetHint": "Toont de volgende inname en de resterende voorraad, met een knop 'Ingenomen ✓'. In discrete modus toont hij de schuilnaam.",
   "homeWidgetAdd": "Widget toevoegen",
-  "homeWidgetManual": "Houd het startscherm ingedrukt, dan Widgets, dan Lubio."
+  "homeWidgetManual": "Houd het startscherm ingedrukt, dan Widgets, dan Lubio.",
+  "profilesTitle": "Gevolgde personen",
+  "profilesSummaryOne": "Voorlopig maar één. Voeg een naaste toe om ook diens behandeling te volgen.",
+  "profilesExplain": "Elke persoon heeft eigen behandelingen, een eigen strip en een eigen dagboek. Ieders herinneringen blijven aan en beginnen met de naam. Vergrendeling, discrete modus en andere instellingen zijn gedeeld.",
+  "profileAdd": "Persoon toevoegen",
+  "profileNameLabel": "Voornaam of bijnaam",
+  "profileMe": "Ik",
+  "profileRename": "Naam wijzigen",
+  "profileDeleteConfirm": "{name} verwijderen?",
+  "profileDeleteText": "De behandelingen, geschiedenis en het dagboek van deze persoon worden van deze telefoon gewist. Maak eerst een back-up.",
+  "profileAdded": "Profiel van {name} aangemaakt. Voeg behandelingen toe op het tabblad {tab}.",
+  "profileDeleted": "Profiel van {name} verwijderd",
+  "profileTreatments": "{n, plural, =0{Geen behandeling} =1{1 behandeling} other{{n} behandelingen}}"
 }

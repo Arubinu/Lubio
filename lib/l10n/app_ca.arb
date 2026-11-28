@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Giny de la pantalla d'inici",
   "homeWidgetHint": "Mostra la propera presa i l'estoc restant, amb un botó «Presa ✓». En mode discret, mostra l'àlies.",
   "homeWidgetAdd": "Afegir el giny",
-  "homeWidgetManual": "Manteniu premuda la pantalla d'inici, després Ginys, després Lubio."
+  "homeWidgetManual": "Manteniu premuda la pantalla d'inici, després Ginys, després Lubio.",
+  "profilesTitle": "Persones seguides",
+  "profilesSummaryOne": "Només una de moment. Afegiu una persona propera per seguir també el seu tractament.",
+  "profilesExplain": "Cada persona té els seus tractaments, el seu blíster i el seu diari. Els recordatoris de tothom continuen actius i comencen pel nom. El bloqueig, el mode discret i la resta de la configuració són comuns.",
+  "profileAdd": "Afegir una persona",
+  "profileNameLabel": "Nom o sobrenom",
+  "profileMe": "Jo",
+  "profileRename": "Canviar el nom",
+  "profileDeleteConfirm": "Voleu suprimir {name}?",
+  "profileDeleteText": "Els seus tractaments, historial i diari s'esborraran d'aquest telèfon. Feu una còpia de seguretat abans.",
+  "profileAdded": "S'ha creat el perfil de {name}. Afegiu els seus tractaments a la pestanya {tab}.",
+  "profileDeleted": "S'ha suprimit el perfil de {name}",
+  "profileTreatments": "{n, plural, =0{Cap tractament} =1{1 tractament} other{{n} tractaments}}"
 }

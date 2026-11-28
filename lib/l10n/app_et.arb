@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Avakuva vidin",
   "homeWidgetHint": "Näitab järgmist annust ja järelejäänud varu ning nuppu „Võetud ✓“. Diskreetses režiimis näitab see varjunime.",
   "homeWidgetAdd": "Lisa vidin",
-  "homeWidgetManual": "Vajuta pikalt avakuval, siis Vidinad, siis Lubio."
+  "homeWidgetManual": "Vajuta pikalt avakuval, siis Vidinad, siis Lubio.",
+  "profilesTitle": "Jälgitavad inimesed",
+  "profilesSummaryOne": "Praegu ainult üks. Lisa lähedane, et jälgida ka tema ravi.",
+  "profilesExplain": "Igal inimesel on oma ravi, blister ja päevik. Kõigi meeldetuletused jäävad sisse ja algavad nimega. Lukk, diskreetne režiim ja muud seaded on ühised.",
+  "profileAdd": "Lisa inimene",
+  "profileNameLabel": "Eesnimi või hüüdnimi",
+  "profileMe": "Mina",
+  "profileRename": "Nimeta ümber",
+  "profileDeleteConfirm": "Kas kustutada {name}?",
+  "profileDeleteText": "Selle inimese ravi, ajalugu ja päevik kustutatakse sellest telefonist. Tee enne parem varukoopia.",
+  "profileAdded": "Profiil {name} loodud. Lisa ravi vahekaardil {tab}.",
+  "profileDeleted": "Profiil {name} kustutatud",
+  "profileTreatments": "{n, plural, =0{Ravi pole} =1{1 ravi} other{{n} ravi}}"
 }

@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget pentru ecranul de pornire",
   "homeWidgetHint": "Arată următoarea doză și stocul rămas, cu un buton „Luat ✓”. În modul discret, arată pseudonimul.",
   "homeWidgetAdd": "Adaugă widgetul",
-  "homeWidgetManual": "Apăsați lung pe ecranul de pornire, apoi Widgeturi, apoi Lubio."
+  "homeWidgetManual": "Apăsați lung pe ecranul de pornire, apoi Widgeturi, apoi Lubio.",
+  "profilesTitle": "Persoane urmărite",
+  "profilesSummaryOne": "Doar una deocamdată. Adăugați o persoană apropiată pentru a-i urmări și ei tratamentul.",
+  "profilesExplain": "Fiecare persoană are propriile tratamente, blister și jurnal. Mementourile tuturor rămân active și încep cu numele. Blocarea, modul discret și celelalte setări sunt comune.",
+  "profileAdd": "Adaugă o persoană",
+  "profileNameLabel": "Prenume sau poreclă",
+  "profileMe": "Eu",
+  "profileRename": "Redenumește",
+  "profileDeleteConfirm": "Ștergeți {name}?",
+  "profileDeleteText": "Tratamentele, istoricul și jurnalul acestei persoane vor fi șterse de pe telefon. Faceți mai întâi o copie de rezervă.",
+  "profileAdded": "Profilul {name} a fost creat. Adăugați tratamentele în fila {tab}.",
+  "profileDeleted": "Profilul {name} a fost șters",
+  "profileTreatments": "{n, plural, =0{Niciun tratament} =1{1 tratament} few{{n} tratamente} other{{n} de tratamente}}"
 }

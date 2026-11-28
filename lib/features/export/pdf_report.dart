@@ -28,6 +28,7 @@ class ReportInput {
     required this.journal,
     required this.tagLabel,
     this.days = 90,
+    this.person,
   });
 
   final DateTime now;
@@ -36,6 +37,9 @@ class ReportInput {
   final List<JournalEntry> journal;
   final String Function(String tag) tagLabel;
   final int days;
+
+  /// Name of the person, when several are followed.
+  final String? person;
 }
 
 Future<pw.Font> _font(String asset) async => pw.Font.ttf(await rootBundle.load(asset));
@@ -112,6 +116,7 @@ Future<Uint8List> _buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.
 
   final content = <pw.Widget>[
     h1('Lubio • ${l.reportTitle}'),
+    if (input.person != null) pw.Text(input.person!, style: pw.TextStyle(font: head, fontSize: 13)),
     pw.SizedBox(height: 2),
     pw.Text(l.reportPeriod(fullDate(from), fullDate(today))),
     small(l.reportDisclaimer),

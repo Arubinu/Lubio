@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget na plochu",
   "homeWidgetHint": "Zobrazuje další dávku a zbývající zásobu s tlačítkem „Užito ✓“. V diskrétním režimu ukazuje přezdívku.",
   "homeWidgetAdd": "Přidat widget",
-  "homeWidgetManual": "Podržte prst na ploše, pak Widgety, pak Lubio."
+  "homeWidgetManual": "Podržte prst na ploše, pak Widgety, pak Lubio.",
+  "profilesTitle": "Sledované osoby",
+  "profilesSummaryOne": "Zatím jen jedna. Přidejte blízkou osobu a sledujte i její léčbu.",
+  "profilesExplain": "Každá osoba má vlastní léčbu, blistr a deník. Připomínky všech zůstávají zapnuté a začínají jménem. Zámek, diskrétní režim a ostatní nastavení jsou společné.",
+  "profileAdd": "Přidat osobu",
+  "profileNameLabel": "Jméno nebo přezdívka",
+  "profileMe": "Já",
+  "profileRename": "Přejmenovat",
+  "profileDeleteConfirm": "Smazat {name}?",
+  "profileDeleteText": "Léčba, historie a deník této osoby budou z telefonu vymazány. Nejdřív raději vytvořte zálohu.",
+  "profileAdded": "Profil {name} byl vytvořen. Léčbu přidejte na kartě {tab}.",
+  "profileDeleted": "Profil {name} byl smazán",
+  "profileTreatments": "{n, plural, =0{Žádná léčba} =1{1 léčba} few{{n} léčby} other{{n} léčeb}}"
 }

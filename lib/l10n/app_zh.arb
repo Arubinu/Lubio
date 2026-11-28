@@ -576,5 +576,17 @@
   "homeWidgetTitle": "主屏幕小部件",
   "homeWidgetHint": "显示下一次服药和剩余库存，并带有“已服 ✓”按钮。在隐私模式下显示别名。",
   "homeWidgetAdd": "添加小部件",
-  "homeWidgetManual": "长按主屏幕，然后选择“小部件”，再选择 Lubio。"
+  "homeWidgetManual": "长按主屏幕，然后选择“小部件”，再选择 Lubio。",
+  "profilesTitle": "关注的人",
+  "profilesSummaryOne": "目前只有一位。添加一位亲友，也可以跟进其治疗。",
+  "profilesExplain": "每个人都有自己的治疗、药板和日记。所有人的提醒都保持开启，并以名字开头。锁定、隐私模式和其他设置是共用的。",
+  "profileAdd": "添加一个人",
+  "profileNameLabel": "名字或昵称",
+  "profileMe": "我",
+  "profileRename": "重命名",
+  "profileDeleteConfirm": "删除{name}？",
+  "profileDeleteText": "此人的治疗、记录和日记将从这台手机上清除。建议先备份。",
+  "profileAdded": "已创建{name}的资料。请在“{tab}”标签页添加其治疗。",
+  "profileDeleted": "已删除{name}的资料",
+  "profileTreatments": "{n, plural, =0{没有治疗} =1{1 项治疗} other{{n} 项治疗}}"
 }

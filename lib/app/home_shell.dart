@@ -10,6 +10,7 @@ import '../features/protocols/protocols_view.dart';
 import '../shared/widgets.dart';
 import 'app_state.dart';
 import '../features/journal/journal_view.dart';
+import '../features/profiles/profiles.dart';
 import '../l10n/l10n.dart';
 
 class HomeShell extends StatefulWidget {
@@ -41,7 +42,8 @@ class _HomeShellState extends State<HomeShell> {
     Widget tab(int i, Widget child) => ListView(
       controller: _controllers[i],
       padding: EdgeInsets.fromLTRB(18, pad.top + 16, 18, pad.bottom + 110),
-      children: [child],
+      // Names of the people followed, from two people on.
+      children: [const ProfileBar(), child],
     );
 
     return Scaffold(

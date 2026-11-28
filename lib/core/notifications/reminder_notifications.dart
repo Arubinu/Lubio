@@ -21,6 +21,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../l10n/l10n.dart';
 import '../format/format.dart';
 import '../intake/intake_store.dart';
+import '../model/profile.dart';
 import '../model/treatment.dart';
 import '../platform/home_widget.dart';
 import '../schedule/schedule.dart';
@@ -264,6 +265,7 @@ class ReminderNotifications {
     final list = await _store.treatments();
     final intakes = await _store.intakes();
     final stealth = await _store.stealth();
+    final people = await _store.profiles();
     await _scheduleSupplyAlerts(t, list, intakes, stealth);
     if (!await _store.reminderEnabled()) return;
 
@@ -275,7 +277,7 @@ class ReminderNotifications {
     for (var i = 0; i < list.length && i < maxTreatments; i++) {
       final treatment = list[i];
       if (treatment.kind == RhythmKind.prn || !treatment.reminders) continue;
-      final name = stealth ? treatment.alias : treatment.name;
+      final name = withPerson(people, treatment.profile, stealth ? treatment.alias : treatment.name);
       for (var d = 0; d < scheduleWindowDays; d++) {
         final date = DateTime(now.year, now.month, now.day + d);
         final day = dayKey(date);
@@ -321,6 +323,7 @@ class ReminderNotifications {
     final list = await _store.treatments();
     final intakes = await _store.intakes();
     final stealth = await _store.stealth();
+    final people = await _store.profiles();
     final mode = await _mode();
     final icon = await _icon();
     for (var d = -1; d <= 0; d++) {
@@ -337,7 +340,8 @@ class ReminderNotifications {
         (byTreatment[treatment] ??= []).add(minutesLabel(treatment.times[dose]));
       }
       final what = [
-        for (final e in byTreatment.entries) '${stealth ? e.key.alias : e.key.name} (${e.value.join(', ')})',
+        for (final e in byTreatment.entries)
+          '${withPerson(people, e.key.profile, stealth ? e.key.alias : e.key.name)} (${e.value.join(', ')})',
       ].join(', ');
       // One dose: answered from the notification. Several: in the app.
       final single = missing.length == 1;
@@ -401,6 +405,7 @@ class ReminderNotifications {
 
   static Future<void> _scheduleSupplyAlerts(L10n t, List<Treatment> list, List<IntakeRecord> intakes, bool stealth) async {
     if (!await _store.supplyAlerts()) return;
+    final people = await _store.profiles();
     final mode = await _mode();
     final now = tz.TZDateTime.now(tz.local);
     final icon = await _icon();
@@ -428,7 +433,7 @@ class ReminderNotifications {
 
     for (var i = 0; i < list.length && i < 1000; i++) {
       final treatment = list[i];
-      final name = stealth ? treatment.alias : treatment.name;
+      final name = withPerson(people, treatment.profile, stealth ? treatment.alias : treatment.name);
       if (treatment.kind != RhythmKind.prn) {
         final recorded = intakes.where((r) => r.treatmentId == treatment.id && r.day == dayKey(now) && !r.test).length;
         final runOut = stockRunOutDay(treatment, now, stockLeft(treatment, intakes), recordedToday: recorded);
@@ -579,7 +584,7 @@ class ReminderNotifications {
     final (treatment, dose) = pending;
     await markTaken(dayKey(now), IntakeSource.app, treatmentId: treatment.id, dose: dose);
     if (!supported) return;
-    final name = await _store.stealth() ? treatment.alias : treatment.name;
+    final name = withPerson(await _store.profiles(), treatment.profile, await _store.stealth() ? treatment.alias : treatment.name);
     final total = treatment.dosesPerDay;
     await _confirm(
       '${t.doseRecordedFor(name)}${total > 1 ? ' (${dose + 1}/$total)' : ''} • ${hhmm(now)}',
@@ -631,7 +636,7 @@ class ReminderNotifications {
     var name = t.notifTestName;
     if (!p.test) {
       final treatment = (await _store.treatments())[i];
-      name = await _store.stealth() ? treatment.alias : treatment.name;
+      name = withPerson(await _store.profiles(), treatment.profile, await _store.stealth() ? treatment.alias : treatment.name);
     }
     final delay = p.test ? const Duration(minutes: 1) : const Duration(minutes: 15);
     await _schedule(

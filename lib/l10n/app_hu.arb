@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Kezdőképernyő-modul",
   "homeWidgetHint": "Megmutatja a következő adagot és a maradék készletet, „Bevettem ✓” gombbal. Diszkrét módban az álnevet mutatja.",
   "homeWidgetAdd": "Modul hozzáadása",
-  "homeWidgetManual": "Nyomja hosszan a kezdőképernyőt, majd Modulok, majd Lubio."
+  "homeWidgetManual": "Nyomja hosszan a kezdőképernyőt, majd Modulok, majd Lubio.",
+  "profilesTitle": "Követett személyek",
+  "profilesSummaryOne": "Egyelőre csak egy. Adjon hozzá egy hozzátartozót, hogy az ő kezelését is kövesse.",
+  "profilesExplain": "Mindenkinek saját kezelései, levele és naplója van. Mindenki emlékeztetői bekapcsolva maradnak, és a névvel kezdődnek. A zár, a diszkrét mód és a többi beállítás közös.",
+  "profileAdd": "Személy hozzáadása",
+  "profileNameLabel": "Keresztnév vagy becenév",
+  "profileMe": "Én",
+  "profileRename": "Átnevezés",
+  "profileDeleteConfirm": "Törli: {name}?",
+  "profileDeleteText": "A személy kezelései, előzményei és naplója törlődnek erről a telefonról. Előtte érdemes biztonsági mentést készíteni.",
+  "profileAdded": "{name} profilja létrejött. A kezeléseket a(z) {tab} lapon adhatja hozzá.",
+  "profileDeleted": "{name} profilja törölve",
+  "profileTreatments": "{n, plural, =0{Nincs kezelés} =1{1 kezelés} other{{n} kezelés}}"
 }

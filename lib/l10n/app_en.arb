@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Home screen widget",
   "homeWidgetHint": "Shows the next dose and the stock left, with a \"Taken ✓\" button. In discreet mode, it shows the alias.",
   "homeWidgetAdd": "Add the widget",
-  "homeWidgetManual": "Long-press the home screen, then Widgets, then Lubio."
+  "homeWidgetManual": "Long-press the home screen, then Widgets, then Lubio.",
+  "profilesTitle": "People followed",
+  "profilesSummaryOne": "Just one for now. Add someone close to you to follow their treatment too.",
+  "profilesExplain": "Each person has their own treatments, pack and journal. Everyone's reminders stay on and start with the name. The lock, discreet mode and other settings are shared.",
+  "profileAdd": "Add a person",
+  "profileNameLabel": "First name or nickname",
+  "profileMe": "Me",
+  "profileRename": "Rename",
+  "profileDeleteConfirm": "Delete {name}?",
+  "profileDeleteText": "Their treatments, history and journal will be erased from this phone. Consider making a backup first.",
+  "profileAdded": "Profile of {name} created. Add their treatments in the {tab} tab.",
+  "profileDeleted": "Profile of {name} deleted",
+  "profileTreatments": "{n, plural, =0{No treatment} =1{1 treatment} other{{n} treatments}}"
 }

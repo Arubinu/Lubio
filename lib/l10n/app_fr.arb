@@ -1463,5 +1463,48 @@
   "homeWidgetTitle": "Widget d'écran d'accueil",
   "homeWidgetHint": "Affiche la prochaine prise et le stock restant, avec un bouton « Pris ✓ ». En mode discret, il montre l'alias.",
   "homeWidgetAdd": "Ajouter le widget",
-  "homeWidgetManual": "Appui long sur l'écran d'accueil, puis Widgets, puis Lubio."
+  "homeWidgetManual": "Appui long sur l'écran d'accueil, puis Widgets, puis Lubio.",
+  "profilesTitle": "Personnes suivies",
+  "profilesSummaryOne": "Une seule pour l'instant. Ajoutez un proche pour suivre aussi son traitement.",
+  "profilesExplain": "Chaque personne a ses traitements, sa plaquette et son journal. Les rappels de tout le monde restent actifs et commencent par le prénom. Le verrouillage, le mode discret et les autres réglages sont communs.",
+  "profileAdd": "Ajouter une personne",
+  "profileNameLabel": "Prénom ou surnom",
+  "profileMe": "Moi",
+  "profileRename": "Renommer",
+  "profileDeleteConfirm": "Supprimer {name} ?",
+  "@profileDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDeleteText": "Ses traitements, son historique et son journal seront effacés de ce téléphone. Pensez à faire une sauvegarde avant.",
+  "profileAdded": "Profil de {name} créé. Ajoutez ses traitements dans l'onglet {tab}.",
+  "@profileAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDeleted": "Profil de {name} supprimé",
+  "@profileDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTreatments": "{n, plural, =0{Aucun traitement} =1{1 traitement} other{{n} traitements}}",
+  "@profileTreatments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

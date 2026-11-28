@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/backup/backup.dart';
 import '../core/intake/intake_store.dart';
 import '../core/model/journal.dart';
+import '../core/model/profile.dart';
 import '../core/storage/vault.dart';
 import '../l10n/l10n.dart';
 import '../core/lock/app_lock.dart';
@@ -59,9 +60,23 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   bool loaded = false;
   bool onboarded = true;
+
+  /// Treatments, intakes and journal of the person shown (everything when
+  /// only one person is followed).
   List<Treatment> treatments = const [];
   List<IntakeRecord> intakes = const [];
   List<JournalEntry> journal = const [];
+
+  /// Every person's data, for saving, reminders and the widget.
+  List<Treatment> allTreatments = const [];
+  List<IntakeRecord> allIntakes = const [];
+  List<JournalEntry> allJournal = const [];
+
+  /// People followed; empty or one: nothing about profiles is shown.
+  List<Profile> profiles = const [];
+  String profileId = defaultProfileId;
+
+  bool get multiProfile => profiles.length > 1;
 
   /// The encrypted data cannot be read on this device (key lost).
   bool dataError = false;
@@ -156,9 +171,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (reschedule) await ReminderNotifications.rescheduleWindow();
     try {
       onboarded = await _store.onboarded();
-      treatments = await _store.treatments();
-      intakes = await _store.intakes();
-      journal = await _store.journal();
+      allTreatments = await _store.treatments();
+      allIntakes = await _store.intakes();
+      allJournal = await _store.journal();
+      profiles = await _store.profiles();
       dataError = false;
     } on VaultException {
       dataError = true;
@@ -166,6 +182,17 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       notifyListeners();
       return;
     }
+    final current = await _store.currentProfile();
+    profileId = profiles.any((p) => p.id == current)
+        ? current!
+        : profiles.isEmpty
+        ? defaultProfileId
+        : profiles.first.id;
+    bool mine(String id) => !multiProfile || id == profileId;
+    treatments = [for (final t in allTreatments) if (mine(t.profile)) t];
+    final ids = {for (final t in treatments) t.id};
+    intakes = multiProfile ? [for (final r in allIntakes) if (ids.contains(r.treatmentId)) r] : allIntakes;
+    journal = [for (final e in allJournal) if (mine(e.profile)) e];
     stealth = await _store.stealth();
     remindersEnabled = await _store.reminderEnabled();
     supplyAlerts = await _store.supplyAlerts();
@@ -202,7 +229,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     loaded = true;
     notifyListeners();
     await _syncQuickTile();
-    await HomeWidget.push(treatments, intakes, lookupL10n(locale), stealth: stealth);
+    await HomeWidget.push(allTreatments, allIntakes, profiles, lookupL10n(locale), stealth: stealth);
   }
 
   /// Label in the app language, neutral icon when disguised or discreet.
@@ -222,11 +249,23 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       ? (systemAccent ?? AccentChoice.lime.preset!)
       : accentChoice.preset!;
 
-  Treatment? get main => _first((t) => t.isMain);
+  /// Treatment of the hero card: the one of the first-run tour, or for
+  /// another person, their first scheduled one.
+  Treatment? get main => _first((t) => t.isMain) ?? _first((t) => t.kind != RhythmKind.prn);
 
   /// Second scheduled treatment (not the main one, not on demand), shown in
   /// the small bento card.
-  Treatment? get alternate => _first((t) => !t.isMain && t.kind != RhythmKind.prn);
+  Treatment? get alternate {
+    final m = main;
+    return _first((t) => t.id != m?.id && t.kind != RhythmKind.prn);
+  }
+
+  Profile? get profile {
+    for (final p in profiles) {
+      if (p.id == profileId) return p;
+    }
+    return null;
+  }
 
   Treatment? get onDemand => _first((t) => t.kind == RhythmKind.prn);
 
@@ -241,6 +280,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   String displayName(Treatment t) => stealth ? t.alias : t.name;
+
+  /// "Léa · Vitamin D" when several people are followed.
+  String displayNameWithPerson(Treatment t) => withPerson(profiles, t.profile, displayName(t));
+
+  /// Scheduled treatments of every person (reminder settings).
+  List<Treatment> get allScheduled => allTreatments.where((t) => t.kind != RhythmKind.prn).toList();
 
   String get today => dayKey(now);
 
@@ -437,12 +482,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> addTreatment(Treatment t) async {
-    await _store.saveTreatments([...treatments, t]);
+    await _store.saveTreatments([...allTreatments, t.copyWith(profile: profileId)]);
     await refresh(reschedule: true);
   }
 
   Future<void> updateTreatment(Treatment t) async {
-    await _store.saveTreatments([for (final x in treatments) x.id == t.id ? t : x]);
+    await _store.saveTreatments([for (final x in allTreatments) x.id == t.id ? t : x]);
     if (t.isMain) await _store.setReminderMinutes(t.minutes);
     await refresh(reschedule: true);
   }
@@ -467,7 +512,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> removeTreatment(Treatment t) async {
-    await _store.saveTreatments(treatments.where((x) => x.id != t.id).toList());
+    await _store.saveTreatments(allTreatments.where((x) => x.id != t.id).toList());
     await refresh(reschedule: true);
   }
 
@@ -563,6 +608,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// End of the first-run tour with the example data.
   Future<void> resetDemo() async {
     await _store.seedDemoIfEmpty(force: true);
+    await _store.saveProfiles(const []);
     await _store.setOnboarded(true);
     await refresh(reschedule: true);
   }
@@ -570,6 +616,42 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Erases everything and shows the first-run tour again.
   // ---------------------------------------------------------------------------
   // Journal
+
+  // ---------------------------------------------------------------------------
+  // People
+
+  /// Adds a person and shows them. The first time, the person already
+  /// followed gets a profile too, named [meName] (renamed later if wanted).
+  Future<void> addProfile(String name, {required String meName}) async {
+    final id = 'p${DateTime.now().millisecondsSinceEpoch}';
+    await _store.saveProfiles([
+      if (profiles.isEmpty) Profile(id: defaultProfileId, name: meName) else ...profiles,
+      Profile(id: id, name: name),
+    ]);
+    await _store.setCurrentProfile(id);
+    // Notification texts now carry the names.
+    await refresh(reschedule: true);
+  }
+
+  Future<void> renameProfile(Profile p, String name) async {
+    await _store.saveProfiles([for (final x in profiles) x.id == p.id ? x.copyWith(name: name) : x]);
+    await refresh(reschedule: true);
+  }
+
+  /// Removes a person with their treatments, history and journal.
+  Future<void> removeProfile(Profile p) async {
+    final gone = {for (final t in allTreatments) if (t.profile == p.id) t.id};
+    await _store.saveTreatments([for (final t in allTreatments) if (t.profile != p.id) t]);
+    await _store.saveIntakes([for (final r in allIntakes) if (!gone.contains(r.treatmentId)) r]);
+    await _store.saveJournal([for (final e in allJournal) if (e.profile != p.id) e]);
+    await _store.saveProfiles([for (final x in profiles) if (x.id != p.id) x]);
+    await refresh(reschedule: true);
+  }
+
+  Future<void> setProfile(String id) async {
+    await _store.setCurrentProfile(id);
+    await refresh();
+  }
 
   Future<void> putJournalEntry(JournalEntry e) async {
     await _store.putJournalEntry(e);

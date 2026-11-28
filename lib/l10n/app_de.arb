@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Startbildschirm-Widget",
   "homeWidgetHint": "Zeigt die nächste Einnahme und den Restvorrat, mit einer Schaltfläche „Genommen ✓“. Im diskreten Modus zeigt es den Decknamen.",
   "homeWidgetAdd": "Widget hinzufügen",
-  "homeWidgetManual": "Lange auf den Startbildschirm drücken, dann Widgets, dann Lubio."
+  "homeWidgetManual": "Lange auf den Startbildschirm drücken, dann Widgets, dann Lubio.",
+  "profilesTitle": "Begleitete Personen",
+  "profilesSummaryOne": "Vorerst nur eine. Fügen Sie eine nahestehende Person hinzu, um auch deren Behandlung zu verfolgen.",
+  "profilesExplain": "Jede Person hat eigene Behandlungen, einen eigenen Blister und ein eigenes Tagebuch. Die Erinnerungen aller bleiben aktiv und beginnen mit dem Namen. Sperre, diskreter Modus und die übrigen Einstellungen sind gemeinsam.",
+  "profileAdd": "Person hinzufügen",
+  "profileNameLabel": "Vorname oder Spitzname",
+  "profileMe": "Ich",
+  "profileRename": "Umbenennen",
+  "profileDeleteConfirm": "{name} löschen?",
+  "profileDeleteText": "Behandlungen, Verlauf und Tagebuch dieser Person werden von diesem Telefon gelöscht. Erstellen Sie vorher am besten eine Sicherung.",
+  "profileAdded": "Profil von {name} erstellt. Behandlungen im Tab {tab} hinzufügen.",
+  "profileDeleted": "Profil von {name} gelöscht",
+  "profileTreatments": "{n, plural, =0{Keine Behandlung} =1{1 Behandlung} other{{n} Behandlungen}}"
 }

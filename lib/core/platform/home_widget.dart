@@ -12,6 +12,7 @@ import 'package:lubio_widget/lubio_widget.dart';
 import '../../l10n/l10n.dart';
 import '../format/format.dart';
 import '../intake/intake_store.dart';
+import '../model/profile.dart';
 import '../model/treatment.dart';
 import '../schedule/schedule.dart';
 
@@ -27,6 +28,7 @@ Map<String, Object?> homeWidgetSnapshot(
   DateTime now,
   L10n l, {
   required bool stealth,
+  List<Profile> profiles = const [],
 }) {
   final slots = <Map<String, Object?>>[];
   for (var d = 0; d < homeWidgetDays; d++) {
@@ -39,7 +41,7 @@ Map<String, Object?> homeWidgetSnapshot(
             if (d > 0 || !intakes.any((r) => r.day == day && r.treatmentId == t.id && r.dose == dose && !r.test)) (t, dose),
     ]..sort((a, b) => plannedAt(a.$1, date, a.$2).compareTo(plannedAt(b.$1, date, b.$2)));
     for (final (t, dose) in doses.take(12)) {
-      final name = stealth ? t.alias : t.name;
+      final name = withPerson(profiles, t.profile, stealth ? t.alias : t.name);
       slots.add({
         'day': day,
         'time': minutesLabel(t.times[dose]),
@@ -65,9 +67,17 @@ class HomeWidget {
   static String? _last;
 
   /// Sends the snapshot when it changed (cheap to call often).
-  static Future<void> push(List<Treatment> treatments, List<IntakeRecord> intakes, L10n l, {required bool stealth}) async {
+  static Future<void> push(
+    List<Treatment> treatments,
+    List<IntakeRecord> intakes,
+    List<Profile> profiles,
+    L10n l, {
+    required bool stealth,
+  }) async {
     if (!supported) return;
-    final json = jsonEncode(homeWidgetSnapshot(treatments, intakes, DateTime.now(), l, stealth: stealth));
+    final json = jsonEncode(
+      homeWidgetSnapshot(treatments, intakes, DateTime.now(), l, stealth: stealth, profiles: profiles),
+    );
     if (json == _last) return;
     _last = json;
     await updateHomeWidget(json);
@@ -79,6 +89,7 @@ class HomeWidget {
     await push(
       await store.treatments(),
       await store.intakes(),
+      await store.profiles(),
       await l10nFor(await store.language()),
       stealth: await store.stealth(),
     );

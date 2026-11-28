@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget do ecrã principal",
   "homeWidgetHint": "Mostra a próxima toma e o stock restante, com um botão «Tomado ✓». No modo discreto, mostra o alias.",
   "homeWidgetAdd": "Adicionar o widget",
-  "homeWidgetManual": "Mantenha premido o ecrã principal, depois Widgets, depois Lubio."
+  "homeWidgetManual": "Mantenha premido o ecrã principal, depois Widgets, depois Lubio.",
+  "profilesTitle": "Pessoas acompanhadas",
+  "profilesSummaryOne": "Só uma por agora. Adicione alguém próximo para acompanhar também o tratamento dessa pessoa.",
+  "profilesExplain": "Cada pessoa tem os seus tratamentos, o seu blister e o seu diário. Os lembretes de todos continuam ativos e começam pelo nome. O bloqueio, o modo discreto e as outras definições são comuns.",
+  "profileAdd": "Adicionar uma pessoa",
+  "profileNameLabel": "Nome ou alcunha",
+  "profileMe": "Eu",
+  "profileRename": "Mudar o nome",
+  "profileDeleteConfirm": "Eliminar {name}?",
+  "profileDeleteText": "Os tratamentos, o histórico e o diário desta pessoa serão apagados deste telemóvel. Faça primeiro uma cópia de segurança.",
+  "profileAdded": "Perfil de {name} criado. Adicione os tratamentos no separador {tab}.",
+  "profileDeleted": "Perfil de {name} eliminado",
+  "profileTreatments": "{n, plural, =0{Nenhum tratamento} =1{1 tratamento} other{{n} tratamentos}}"
 }

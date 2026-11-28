@@ -576,5 +576,17 @@
   "homeWidgetTitle": "홈 화면 위젯",
   "homeWidgetHint": "다음 복용과 남은 재고를 \"복용함 ✓\" 버튼과 함께 보여 줍니다. 비공개 모드에서는 별칭을 표시합니다.",
   "homeWidgetAdd": "위젯 추가",
-  "homeWidgetManual": "홈 화면을 길게 누른 다음 위젯, Lubio를 차례로 선택하세요."
+  "homeWidgetManual": "홈 화면을 길게 누른 다음 위젯, Lubio를 차례로 선택하세요.",
+  "profilesTitle": "관리하는 사람",
+  "profilesSummaryOne": "지금은 한 명뿐입니다. 가까운 사람을 추가하면 그 사람의 치료도 관리할 수 있습니다.",
+  "profilesExplain": "사람마다 치료, 팩, 일지가 따로 있습니다. 모두의 알림은 계속 켜져 있고 이름으로 시작합니다. 잠금, 비공개 모드 및 기타 설정은 공통입니다.",
+  "profileAdd": "사람 추가",
+  "profileNameLabel": "이름 또는 별명",
+  "profileMe": "나",
+  "profileRename": "이름 변경",
+  "profileDeleteConfirm": "{name}을(를) 삭제할까요?",
+  "profileDeleteText": "이 사람의 치료, 기록, 일지가 이 휴대전화에서 지워집니다. 먼저 백업해 두세요.",
+  "profileAdded": "{name} 프로필을 만들었습니다. {tab} 탭에서 치료를 추가하세요.",
+  "profileDeleted": "{name} 프로필을 삭제했습니다",
+  "profileTreatments": "{n, plural, =0{치료 없음} =1{치료 1개} other{치료 {n}개}}"
 }

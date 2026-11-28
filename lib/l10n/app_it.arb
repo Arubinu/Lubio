@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget della schermata Home",
   "homeWidgetHint": "Mostra la prossima presa e le scorte rimaste, con un pulsante «Presa ✓». In modalità discreta mostra l'alias.",
   "homeWidgetAdd": "Aggiungi il widget",
-  "homeWidgetManual": "Tieni premuto sulla schermata Home, poi Widget, poi Lubio."
+  "homeWidgetManual": "Tieni premuto sulla schermata Home, poi Widget, poi Lubio.",
+  "profilesTitle": "Persone seguite",
+  "profilesSummaryOne": "Solo una per ora. Aggiungi una persona cara per seguire anche la sua terapia.",
+  "profilesExplain": "Ogni persona ha le sue terapie, il suo blister e il suo diario. I promemoria di tutti restano attivi e iniziano con il nome. Il blocco, la modalità discreta e le altre impostazioni sono comuni.",
+  "profileAdd": "Aggiungi una persona",
+  "profileNameLabel": "Nome o soprannome",
+  "profileMe": "Io",
+  "profileRename": "Rinomina",
+  "profileDeleteConfirm": "Eliminare {name}?",
+  "profileDeleteText": "Le sue terapie, la cronologia e il diario verranno cancellati da questo telefono. Meglio fare prima un backup.",
+  "profileAdded": "Profilo di {name} creato. Aggiungi le sue terapie nella scheda {tab}.",
+  "profileDeleted": "Profilo di {name} eliminato",
+  "profileTreatments": "{n, plural, =0{Nessuna terapia} =1{1 terapia} other{{n} terapie}}"
 }

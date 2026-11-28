@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Aloitusnäytön widget",
   "homeWidgetHint": "Näyttää seuraavan annoksen ja jäljellä olevan varaston sekä Otettu ✓ -painikkeen. Hienovaraisessa tilassa se näyttää peitenimen.",
   "homeWidgetAdd": "Lisää widget",
-  "homeWidgetManual": "Paina pitkään aloitusnäyttöä, sitten Widgetit, sitten Lubio."
+  "homeWidgetManual": "Paina pitkään aloitusnäyttöä, sitten Widgetit, sitten Lubio.",
+  "profilesTitle": "Seurattavat henkilöt",
+  "profilesSummaryOne": "Vain yksi toistaiseksi. Lisää läheinen seurataksesi myös hänen hoitoaan.",
+  "profilesExplain": "Jokaisella henkilöllä on omat hoitonsa, levynsä ja päiväkirjansa. Kaikkien muistutukset pysyvät päällä ja alkavat nimellä. Lukitus, hienovarainen tila ja muut asetukset ovat yhteisiä.",
+  "profileAdd": "Lisää henkilö",
+  "profileNameLabel": "Etunimi tai lempinimi",
+  "profileMe": "Minä",
+  "profileRename": "Nimeä uudelleen",
+  "profileDeleteConfirm": "Poistetaanko {name}?",
+  "profileDeleteText": "Henkilön hoidot, historia ja päiväkirja poistetaan tästä puhelimesta. Tee varmuuskopio ensin.",
+  "profileAdded": "Profiili {name} luotu. Lisää hoidot välilehdellä {tab}.",
+  "profileDeleted": "Profiili {name} poistettu",
+  "profileTreatments": "{n, plural, =0{Ei hoitoja} =1{1 hoito} other{{n} hoitoa}}"
 }

@@ -14,6 +14,7 @@ import 'package:lubio/app/app_state.dart';
 import 'package:lubio/app/home_shell.dart';
 import 'package:lubio/app/theme.dart';
 import 'package:lubio/core/intake/intake_store.dart';
+import 'package:lubio/core/model/profile.dart';
 import 'package:lubio/core/model/treatment.dart';
 import 'package:lubio/core/lock/app_lock.dart';
 import 'package:lubio/core/storage/vault.dart';
@@ -23,6 +24,7 @@ import 'package:lubio/features/regularity/regularity_screen.dart';
 import 'package:lubio/features/settings/settings_screen.dart';
 import 'package:lubio/features/backup/backup_screens.dart';
 import 'package:lubio/features/journal/journal_view.dart';
+import 'package:lubio/features/profiles/profiles.dart';
 import 'package:lubio/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -275,4 +277,28 @@ void main() {
   shot('de_dark_protocols', language: 'de', home: () => const HomeShell(), then: _tab('Behandlungen'));
   shot('ar_dark_focus', language: 'ar', home: () => const HomeShell());
   shot('ar_dark_blister', language: 'ar', home: () => const HomeShell(), then: _tab('الشريط'));
+
+  // Two people followed: names above the tabs, "Léa" shown.
+  Future<void> twoPeople(IntakeStore store) async {
+    await store.saveProfiles(const [Profile(id: defaultProfileId, name: 'Moi'), Profile(id: 'lea', name: 'Léa')]);
+    await store.setCurrentProfile('lea');
+    await store.saveTreatments([
+      ...await store.treatments(),
+      Treatment(
+        id: 'lea-vitd',
+        name: 'Vitamine D (gouttes)',
+        alias: 'Routine #04',
+        kind: RhythmKind.daily,
+        startDate: dayKey(DateTime.now().subtract(const Duration(days: 10))),
+        minutes: 8 * 60,
+        color: PillColor.mandarin,
+        stockCount: 20,
+        stockDate: dayKey(DateTime.now()),
+        profile: 'lea',
+      ),
+    ]);
+  }
+
+  shot('fr_dark_profiles_focus', home: () => const HomeShell(), prepare: twoPeople);
+  shot('fr_light_profiles_page', dark: false, home: () => const ProfilesPage(), prepare: twoPeople);
 }

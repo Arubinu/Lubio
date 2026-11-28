@@ -19,6 +19,7 @@ import 'package:flutter/foundation.dart';
 
 import '../intake/intake_store.dart';
 import '../model/journal.dart';
+import '../model/profile.dart';
 import '../model/treatment.dart';
 
 const backupFormat = 'lubio-backup';
@@ -47,12 +48,14 @@ class BackupContent {
     required this.intakes,
     required this.journal,
     required this.settings,
+    this.profiles = const [],
   });
 
   final DateTime exportedAt;
   final List<Treatment> treatments;
   final List<IntakeRecord> intakes;
   final List<JournalEntry> journal;
+  final List<Profile> profiles;
 
   /// reminders, reminderMinutes, stealth, theme, accent, supplyAlerts,
   /// yesterdayCheck.
@@ -63,6 +66,7 @@ class BackupContent {
     'treatments': [for (final t in treatments) t.toJson()],
     'intakes': [for (final r in intakes) r.toJson()],
     'journal': [for (final e in journal) e.toJson()],
+    if (profiles.isNotEmpty) 'profiles': [for (final p in profiles) p.toJson()],
     'settings': settings,
   };
 
@@ -71,6 +75,7 @@ class BackupContent {
     treatments: [for (final e in j['treatments']! as List) Treatment.fromJson(e as Map<String, Object?>)],
     intakes: [for (final e in j['intakes']! as List) IntakeRecord.fromJson(e as Map<String, Object?>)],
     journal: [for (final e in j['journal'] as List? ?? const []) JournalEntry.fromJson(e as Map<String, Object?>)],
+    profiles: [for (final e in j['profiles'] as List? ?? const []) Profile.fromJson(e as Map<String, Object?>)],
     settings: Map<String, Object?>.from(j['settings'] as Map? ?? const {}),
   );
 
@@ -79,6 +84,7 @@ class BackupContent {
     treatments: await store.treatments(),
     intakes: [for (final r in await store.intakes()) if (!r.test) r],
     journal: await store.journal(),
+    profiles: await store.profiles(),
     settings: {
       'reminders': await store.reminderEnabled(),
       'reminderMinutes': await store.reminderMinutes(),
@@ -95,6 +101,7 @@ class BackupContent {
     await store.saveTreatments(treatments);
     await store.saveIntakes(intakes);
     await store.saveJournal(journal);
+    await store.saveProfiles(profiles);
     final s = settings;
     if (s['reminders'] is bool) await store.setReminderEnabled(s['reminders']! as bool);
     if (s['reminderMinutes'] is int) await store.setReminderMinutes(s['reminderMinutes']! as int);

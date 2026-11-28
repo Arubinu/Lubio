@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget på startskjermen",
   "homeWidgetHint": "Viser neste dose og gjenværende lager, med en «Tatt ✓»-knapp. I diskret modus viser den aliaset.",
   "homeWidgetAdd": "Legg til widgeten",
-  "homeWidgetManual": "Trykk lenge på startskjermen, deretter Moduler, deretter Lubio."
+  "homeWidgetManual": "Trykk lenge på startskjermen, deretter Moduler, deretter Lubio.",
+  "profilesTitle": "Personer som følges",
+  "profilesSummaryOne": "Bare én foreløpig. Legg til en av dine nærmeste for også å følge behandlingen deres.",
+  "profilesExplain": "Hver person har egne behandlinger, eget brett og egen dagbok. Alles påminnelser forblir på og starter med navnet. Lås, diskret modus og andre innstillinger er felles.",
+  "profileAdd": "Legg til en person",
+  "profileNameLabel": "Fornavn eller kallenavn",
+  "profileMe": "Meg",
+  "profileRename": "Gi nytt navn",
+  "profileDeleteConfirm": "Slette {name}?",
+  "profileDeleteText": "Behandlingene, historikken og dagboken til personen slettes fra denne telefonen. Ta gjerne en sikkerhetskopi først.",
+  "profileAdded": "Profil for {name} opprettet. Legg til behandlinger i fanen {tab}.",
+  "profileDeleted": "Profil for {name} slettet",
+  "profileTreatments": "{n, plural, =0{Ingen behandling} =1{1 behandling} other{{n} behandlinger}}"
 }

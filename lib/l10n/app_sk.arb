@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Miniaplikácia na plochu",
   "homeWidgetHint": "Zobrazuje ďalšiu dávku a zostávajúcu zásobu s tlačidlom „Užité ✓“. V diskrétnom režime ukazuje prezývku.",
   "homeWidgetAdd": "Pridať miniaplikáciu",
-  "homeWidgetManual": "Podržte prst na ploche, potom Miniaplikácie, potom Lubio."
+  "homeWidgetManual": "Podržte prst na ploche, potom Miniaplikácie, potom Lubio.",
+  "profilesTitle": "Sledované osoby",
+  "profilesSummaryOne": "Zatiaľ len jedna. Pridajte blízku osobu a sledujte aj jej liečbu.",
+  "profilesExplain": "Každá osoba má vlastnú liečbu, blister a denník. Pripomienky všetkých zostávajú zapnuté a začínajú menom. Zámok, diskrétny režim a ostatné nastavenia sú spoločné.",
+  "profileAdd": "Pridať osobu",
+  "profileNameLabel": "Meno alebo prezývka",
+  "profileMe": "Ja",
+  "profileRename": "Premenovať",
+  "profileDeleteConfirm": "Odstrániť {name}?",
+  "profileDeleteText": "Liečba, história a denník tejto osoby budú z telefónu vymazané. Najprv radšej vytvorte zálohu.",
+  "profileAdded": "Profil {name} bol vytvorený. Liečbu pridajte na karte {tab}.",
+  "profileDeleted": "Profil {name} bol odstránený",
+  "profileTreatments": "{n, plural, =0{Žiadna liečba} =1{1 liečba} few{{n} liečby} other{{n} liečob}}"
 }

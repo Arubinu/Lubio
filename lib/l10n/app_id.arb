@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget layar utama",
   "homeWidgetHint": "Menampilkan dosis berikutnya dan sisa stok, dengan tombol \"Diminum ✓\". Dalam mode samar, widget menampilkan alias.",
   "homeWidgetAdd": "Tambahkan widget",
-  "homeWidgetManual": "Tekan lama layar utama, lalu Widget, lalu Lubio."
+  "homeWidgetManual": "Tekan lama layar utama, lalu Widget, lalu Lubio.",
+  "profilesTitle": "Orang yang dipantau",
+  "profilesSummaryOne": "Baru satu untuk saat ini. Tambahkan orang terdekat untuk memantau pengobatannya juga.",
+  "profilesExplain": "Setiap orang punya pengobatan, strip, dan jurnalnya sendiri. Pengingat semua orang tetap aktif dan diawali dengan nama. Kunci, mode samar, dan pengaturan lainnya dipakai bersama.",
+  "profileAdd": "Tambahkan orang",
+  "profileNameLabel": "Nama depan atau panggilan",
+  "profileMe": "Saya",
+  "profileRename": "Ganti nama",
+  "profileDeleteConfirm": "Hapus {name}?",
+  "profileDeleteText": "Pengobatan, riwayat, dan jurnalnya akan dihapus dari ponsel ini. Sebaiknya buat cadangan dulu.",
+  "profileAdded": "Profil {name} dibuat. Tambahkan pengobatannya di tab {tab}.",
+  "profileDeleted": "Profil {name} dihapus",
+  "profileTreatments": "{n, plural, =0{Tidak ada pengobatan} =1{1 pengobatan} other{{n} pengobatan}}"
 }

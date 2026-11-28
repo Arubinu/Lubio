@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Pradžios ekrano valdiklis",
   "homeWidgetHint": "Rodo kitą dozę ir likusias atsargas su mygtuku „Išgerta ✓“. Diskrečiame režime rodo slapyvardį.",
   "homeWidgetAdd": "Pridėti valdiklį",
-  "homeWidgetManual": "Ilgai paspauskite pradžios ekraną, tada Valdikliai, tada Lubio."
+  "homeWidgetManual": "Ilgai paspauskite pradžios ekraną, tada Valdikliai, tada Lubio.",
+  "profilesTitle": "Stebimi žmonės",
+  "profilesSummaryOne": "Kol kas tik vienas. Pridėkite artimą žmogų, kad stebėtumėte ir jo gydymą.",
+  "profilesExplain": "Kiekvienas žmogus turi savo gydymą, lapelį ir dienoraštį. Visų priminimai lieka įjungti ir prasideda vardu. Užraktas, diskretus režimas ir kiti nustatymai bendri.",
+  "profileAdd": "Pridėti žmogų",
+  "profileNameLabel": "Vardas arba slapyvardis",
+  "profileMe": "Aš",
+  "profileRename": "Pervardyti",
+  "profileDeleteConfirm": "Ištrinti {name}?",
+  "profileDeleteText": "Šio žmogaus gydymas, istorija ir dienoraštis bus ištrinti iš šio telefono. Pirmiausia padarykite atsarginę kopiją.",
+  "profileAdded": "Sukurtas profilis: {name}. Gydymą pridėkite skiltyje {tab}.",
+  "profileDeleted": "Ištrintas profilis: {name}",
+  "profileTreatments": "{n, plural, =0{Gydymo nėra} =1{1 gydymas} few{{n} gydymai} other{{n} gydymų}}"
 }

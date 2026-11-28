@@ -4,7 +4,9 @@
 <ul>
 <li>A reminder, then follow-ups at +15, +30 and +60 min until the dose is confirmed.</li>
 <li>"Taken ✓" button right on the notification, even with the app closed.</li>
-<li>"Taken ✓" tile in the Quick Settings, without opening the app.</li>
+<li>"Taken ✓" tile in the Quick Settings, and a home screen widget, without opening the app.</li>
+<li>The next morning, a question when a dose was not confirmed.</li>
+<li>Several people (a child, a relative), each with their own treatments.</li>
 <li>One or several doses a day, each with its own reminder.</li>
 <li>When travelling: reminders at local time or at home time, your choice.</li>
 </ul>

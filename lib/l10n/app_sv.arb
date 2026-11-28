@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget för hemskärmen",
   "homeWidgetHint": "Visar nästa dos och kvarvarande lager, med en knapp ”Tagen ✓”. I diskret läge visas aliaset.",
   "homeWidgetAdd": "Lägg till widgeten",
-  "homeWidgetManual": "Tryck länge på hemskärmen, sedan Widgetar, sedan Lubio."
+  "homeWidgetManual": "Tryck länge på hemskärmen, sedan Widgetar, sedan Lubio.",
+  "profilesTitle": "Personer som följs",
+  "profilesSummaryOne": "Bara en hittills. Lägg till en närstående för att också följa deras behandling.",
+  "profilesExplain": "Varje person har egna behandlingar, en egen karta och en egen dagbok. Allas påminnelser förblir på och börjar med namnet. Lås, diskret läge och övriga inställningar är gemensamma.",
+  "profileAdd": "Lägg till en person",
+  "profileNameLabel": "Förnamn eller smeknamn",
+  "profileMe": "Jag",
+  "profileRename": "Byt namn",
+  "profileDeleteConfirm": "Ta bort {name}?",
+  "profileDeleteText": "Personens behandlingar, historik och dagbok raderas från den här telefonen. Gör gärna en säkerhetskopia först.",
+  "profileAdded": "Profil för {name} skapad. Lägg till behandlingar på fliken {tab}.",
+  "profileDeleted": "Profil för {name} borttagen",
+  "profileTreatments": "{n, plural, =0{Ingen behandling} =1{1 behandling} other{{n} behandlingar}}"
 }

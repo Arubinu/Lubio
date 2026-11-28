@@ -576,5 +576,17 @@
   "homeWidgetTitle": "ホーム画面ウィジェット",
   "homeWidgetHint": "次の服用と残りの在庫を「服用済み ✓」ボタン付きで表示します。目立たないモードでは別名を表示します。",
   "homeWidgetAdd": "ウィジェットを追加",
-  "homeWidgetManual": "ホーム画面を長押しし、ウィジェット、Lubio の順に選びます。"
+  "homeWidgetManual": "ホーム画面を長押しし、ウィジェット、Lubio の順に選びます。",
+  "profilesTitle": "見守る人",
+  "profilesSummaryOne": "今は1人だけです。身近な人を追加すると、その人の治療も記録できます。",
+  "profilesExplain": "人ごとに治療、シート、日記があります。全員のリマインダーは有効なままで、名前から始まります。ロック、目立たないモード、その他の設定は共通です。",
+  "profileAdd": "人を追加",
+  "profileNameLabel": "名前またはニックネーム",
+  "profileMe": "自分",
+  "profileRename": "名前を変更",
+  "profileDeleteConfirm": "{name}を削除しますか？",
+  "profileDeleteText": "この人の治療、履歴、日記がこのスマートフォンから消去されます。先にバックアップをおすすめします。",
+  "profileAdded": "{name}のプロフィールを作成しました。{tab}タブで治療を追加してください。",
+  "profileDeleted": "{name}のプロフィールを削除しました",
+  "profileTreatments": "{n, plural, =0{治療なし} =1{治療 1件} other{治療 {n}件}}"
 }

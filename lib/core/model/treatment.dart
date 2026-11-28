@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import 'profile.dart';
+
 /// How doses are planned.
 enum RhythmKind {
   /// Active days then pause days (e.g. 21/7, 24/4), repeated.
@@ -139,6 +141,7 @@ class Treatment {
     this.prescriptionEnd,
     this.prescriptionAlertDays = 14,
     this.reminders = true,
+    this.profile = defaultProfileId,
   });
 
   final String id;
@@ -195,6 +198,9 @@ class Treatment {
 
   /// Notification reminders for this treatment (when reminders are on).
   final bool reminders;
+
+  /// Person this treatment is for (see profile.dart).
+  final String profile;
 
   bool get isMain => id == mainTreatmentId;
 
@@ -260,6 +266,7 @@ class Treatment {
     PillColor? color,
     String? name,
     String? alias,
+    String? profile,
   }) => Treatment(
     id: id,
     name: name ?? this.name,
@@ -285,6 +292,7 @@ class Treatment {
     prescriptionEnd: clearPrescriptionEnd ? null : (prescriptionEnd ?? this.prescriptionEnd),
     prescriptionAlertDays: prescriptionAlertDays ?? this.prescriptionAlertDays,
     reminders: reminders ?? this.reminders,
+    profile: profile ?? this.profile,
   );
 
   Map<String, Object?> toJson() => {
@@ -312,6 +320,7 @@ class Treatment {
     'prescriptionEnd': prescriptionEnd,
     'prescriptionAlertDays': prescriptionAlertDays,
     'reminders': reminders,
+    if (profile != defaultProfileId) 'profile': profile,
   };
 
   factory Treatment.fromJson(Map<String, Object?> j) => Treatment(
@@ -339,5 +348,6 @@ class Treatment {
     prescriptionEnd: j['prescriptionEnd'] as String?,
     prescriptionAlertDays: j['prescriptionAlertDays'] as int? ?? 14,
     reminders: j['reminders'] as bool? ?? true,
+    profile: j['profile'] as String? ?? defaultProfileId,
   );
 }

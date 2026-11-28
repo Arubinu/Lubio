@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widżet ekranu głównego",
   "homeWidgetHint": "Pokazuje następną dawkę i pozostały zapas, z przyciskiem „Wzięte ✓”. W trybie dyskretnym pokazuje alias.",
   "homeWidgetAdd": "Dodaj widżet",
-  "homeWidgetManual": "Przytrzymaj ekran główny, potem Widżety, potem Lubio."
+  "homeWidgetManual": "Przytrzymaj ekran główny, potem Widżety, potem Lubio.",
+  "profilesTitle": "Obserwowane osoby",
+  "profilesSummaryOne": "Na razie tylko jedna. Dodaj bliską osobę, aby śledzić także jej leczenie.",
+  "profilesExplain": "Każda osoba ma własne leczenie, blister i dziennik. Przypomnienia wszystkich pozostają włączone i zaczynają się od imienia. Blokada, tryb dyskretny i inne ustawienia są wspólne.",
+  "profileAdd": "Dodaj osobę",
+  "profileNameLabel": "Imię lub pseudonim",
+  "profileMe": "Ja",
+  "profileRename": "Zmień nazwę",
+  "profileDeleteConfirm": "Usunąć {name}?",
+  "profileDeleteText": "Leczenie, historia i dziennik tej osoby zostaną usunięte z tego telefonu. Najpierw zrób kopię zapasową.",
+  "profileAdded": "Utworzono profil: {name}. Dodaj leczenie w zakładce {tab}.",
+  "profileDeleted": "Usunięto profil: {name}",
+  "profileTreatments": "{n, plural, =0{Brak leczenia} =1{1 leczenie} few{{n} leczenia} many{{n} leczeń} other{{n} leczenia}}"
 }

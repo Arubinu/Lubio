@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Giuirléid an scáileáin bhaile",
   "homeWidgetHint": "Taispeánann sé an chéad dáileog eile agus an stoc atá fágtha, le cnaipe \"Glactha ✓\". I mód discréideach, taispeánann sé an t-ailias.",
   "homeWidgetAdd": "Cuir an ghiuirléid leis",
-  "homeWidgetManual": "Brúigh go fada ar an scáileán baile, ansin Giuirléidí, ansin Lubio."
+  "homeWidgetManual": "Brúigh go fada ar an scáileán baile, ansin Giuirléidí, ansin Lubio.",
+  "profilesTitle": "Daoine á leanúint",
+  "profilesSummaryOne": "Duine amháin go fóill. Cuir duine gar duit leis chun a c(h)óireáil a leanúint freisin.",
+  "profilesExplain": "Tá a c(h)óireálacha, a s(h)tiall agus a d(h)ialann féin ag gach duine. Fanann meabhrúcháin gach duine ar siúl agus tosaíonn siad leis an ainm. Tá an glas, an mód discréideach agus na socruithe eile comónta.",
+  "profileAdd": "Cuir duine leis",
+  "profileNameLabel": "Céadainm nó leasainm",
+  "profileMe": "Mé féin",
+  "profileRename": "Athainmnigh",
+  "profileDeleteConfirm": "Scrios {name}?",
+  "profileDeleteText": "Scriosfar a c(h)óireálacha, a s(h)tair agus a d(h)ialann ón bhfón seo. Déan cúltaca ar dtús.",
+  "profileAdded": "Cruthaíodh próifíl {name}. Cuir a c(h)óireálacha leis sa chluaisín {tab}.",
+  "profileDeleted": "Scriosadh próifíl {name}",
+  "profileTreatments": "{n, plural, =0{Gan chóireáil} =1{1 chóireáil} other{{n} cóireáil}}"
 }

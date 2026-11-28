@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Ana ekran widget'ı",
   "homeWidgetHint": "Sonraki dozu ve kalan stoğu \"Alındı ✓\" düğmesiyle gösterir. Gizli modda takma adı gösterir.",
   "homeWidgetAdd": "Widget'ı ekle",
-  "homeWidgetManual": "Ana ekrana uzun basın, sonra Widget'lar, sonra Lubio."
+  "homeWidgetManual": "Ana ekrana uzun basın, sonra Widget'lar, sonra Lubio.",
+  "profilesTitle": "Takip edilen kişiler",
+  "profilesSummaryOne": "Şimdilik yalnızca bir kişi. Bir yakınınızı ekleyerek onun tedavisini de takip edin.",
+  "profilesExplain": "Her kişinin kendi tedavileri, blisteri ve günlüğü vardır. Herkesin hatırlatıcıları açık kalır ve adla başlar. Kilit, gizli mod ve diğer ayarlar ortaktır.",
+  "profileAdd": "Kişi ekle",
+  "profileNameLabel": "Ad veya takma ad",
+  "profileMe": "Ben",
+  "profileRename": "Yeniden adlandır",
+  "profileDeleteConfirm": "{name} silinsin mi?",
+  "profileDeleteText": "Bu kişinin tedavileri, geçmişi ve günlüğü bu telefondan silinir. Önce bir yedek almanız önerilir.",
+  "profileAdded": "{name} profili oluşturuldu. Tedavileri {tab} sekmesinden ekleyin.",
+  "profileDeleted": "{name} profili silindi",
+  "profileTreatments": "{n, plural, =0{Tedavi yok} =1{1 tedavi} other{{n} tedavi}}"
 }

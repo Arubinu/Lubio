@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget početnog zaslona",
   "homeWidgetHint": "Prikazuje sljedeću dozu i preostalu zalihu, s gumbom „Uzeto ✓”. U diskretnom načinu prikazuje nadimak.",
   "homeWidgetAdd": "Dodaj widget",
-  "homeWidgetManual": "Dugo pritisnite početni zaslon, zatim Widgeti, zatim Lubio."
+  "homeWidgetManual": "Dugo pritisnite početni zaslon, zatim Widgeti, zatim Lubio.",
+  "profilesTitle": "Praćene osobe",
+  "profilesSummaryOne": "Zasad samo jedna. Dodajte blisku osobu kako biste pratili i njezino liječenje.",
+  "profilesExplain": "Svaka osoba ima svoje liječenje, blister i dnevnik. Podsjetnici svih ostaju uključeni i počinju imenom. Zaključavanje, diskretni način i ostale postavke su zajedničke.",
+  "profileAdd": "Dodaj osobu",
+  "profileNameLabel": "Ime ili nadimak",
+  "profileMe": "Ja",
+  "profileRename": "Preimenuj",
+  "profileDeleteConfirm": "Izbrisati {name}?",
+  "profileDeleteText": "Liječenje, povijest i dnevnik te osobe bit će izbrisani s ovog telefona. Prije toga napravite sigurnosnu kopiju.",
+  "profileAdded": "Profil {name} izrađen. Liječenje dodajte na kartici {tab}.",
+  "profileDeleted": "Profil {name} izbrisan",
+  "profileTreatments": "{n, plural, =0{Nema liječenja} =1{1 liječenje} few{{n} liječenja} other{{n} liječenja}}"
 }

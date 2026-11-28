@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Widget de la pantalla de inicio",
   "homeWidgetHint": "Muestra la próxima toma y el stock restante, con un botón «Tomada ✓». En modo discreto, muestra el alias.",
   "homeWidgetAdd": "Añadir el widget",
-  "homeWidgetManual": "Mantén pulsada la pantalla de inicio, luego Widgets y luego Lubio."
+  "homeWidgetManual": "Mantén pulsada la pantalla de inicio, luego Widgets y luego Lubio.",
+  "profilesTitle": "Personas seguidas",
+  "profilesSummaryOne": "Solo una por ahora. Añade a alguien cercano para seguir también su tratamiento.",
+  "profilesExplain": "Cada persona tiene sus tratamientos, su blíster y su diario. Los recordatorios de todos siguen activos y empiezan por el nombre. El bloqueo, el modo discreto y los demás ajustes son comunes.",
+  "profileAdd": "Añadir una persona",
+  "profileNameLabel": "Nombre o apodo",
+  "profileMe": "Yo",
+  "profileRename": "Cambiar nombre",
+  "profileDeleteConfirm": "¿Eliminar a {name}?",
+  "profileDeleteText": "Sus tratamientos, historial y diario se borrarán de este teléfono. Conviene hacer una copia de seguridad antes.",
+  "profileAdded": "Perfil de {name} creado. Añade sus tratamientos en la pestaña {tab}.",
+  "profileDeleted": "Perfil de {name} eliminado",
+  "profileTreatments": "{n, plural, =0{Ningún tratamiento} =1{1 tratamiento} other{{n} tratamientos}}"
 }

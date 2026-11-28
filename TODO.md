@@ -95,6 +95,13 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   *Fait :* 38 langues, dont l'arabe, le persan et l'ourdou (de droite à gauche). Traductions automatiques, à faire relire. Le PDF reste en anglais pour l'arabe, le persan, l'ourdou, le hindi, le bengali, le chinois, le japonais et le coréen (sa police n'a pas ces écritures).
 - [x] **Tuile « Pris ✓ »** dans les réglages rapides d'Android.
   *Fait :* confirme la prochaine prise du jour (la plus tôt prévue, tous traitements confondus) et l'annonce par une courte notification. Icône neutre si l'app est déguisée ou en mode discret. Réglages › Rappels › « Ajouter la tuile » (Android 13+, sinon à la main).
+- [x] **Widget d'écran d'accueil** : prochaine prise, bouton « Pris ✓ » et stock.
+  *Fait :* se met à jour dès qu'une prise est enregistrée, app ouverte ou non, et passe au jour suivant tout seul. Alias en mode discret. Réglages › Rappels › « Ajouter le widget » (Android 8+, sinon à la main).
+- [x] **Montre connectée** : rien à ajouter. Android transmet déjà les rappels et leurs boutons « Pris ✓ » et « +15 min » à la montre.
+- [x] **Prise non confirmée la veille** : une question le lendemain, sans aucun conseil.
+  *Fait :* notification à 9 h (boutons « Pris ✓ » et « Non pris » s'il n'y a qu'une prise en question) et bandeau dans Focus. « Pris » enregistre l'heure prévue, comme « Marquer pris à l'heure » ; l'heure réelle peut être choisie depuis le bandeau. Réglages › Rappels, activé par défaut, jamais pour les jours d'avant l'installation de cette version.
+- [x] **Plusieurs personnes**, très simple, invisible avec une seule.
+  *Fait :* Réglages › Personnes suivies › « Ajouter une personne » (juste un prénom). Dès deux personnes, leurs prénoms s'affichent en haut des onglets : un appui pour passer de l'une à l'autre. Chacune a ses traitements, sa plaquette, son journal et sa synthèse PDF (avec son prénom). Les rappels de tout le monde restent actifs et commencent par le prénom (« Léa · Vitamine D »). Verrouillage, mode discret et réglages communs. Supprimer une personne efface ses données ; la sauvegarde contient tout le monde.
 
 ## Reste à faire
 
@@ -103,6 +110,9 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - plusieurs prises par jour avec les notifications ;
   - « Ouvrir » sur le PDF ;
   - « Pris ✓ » app fermée ;
-  - la tuile des réglages rapides.
+  - la tuile des réglages rapides ;
+  - le widget (bouton « Pris ✓ », passage à minuit, mise à jour après un « Pris ✓ » depuis une notification) ;
+  - la question du lendemain à 9 h ;
+  - deux personnes avec des rappels à la même heure.
 - [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

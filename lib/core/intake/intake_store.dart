@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/journal.dart';
+import '../model/profile.dart';
 import '../model/treatment.dart';
 import '../storage/vault.dart';
 
@@ -93,6 +94,7 @@ class IntakeStore {
   static const _kIntakesSealed = 'intakes.enc';
   static const _kTreatmentsSealed = 'treatments.enc';
   static const _kJournalSealed = 'journal.enc';
+  static const _kProfilesSealed = 'profiles.enc';
 
   static const _kReminderEnabled = 'reminder.enabled';
   static const _kReminderMinutes = 'reminder.minutes';
@@ -398,6 +400,23 @@ class IntakeStore {
   Future<bool> supplyAlerts() async => await _prefs.getBool(_kSupplyAlerts) ?? true;
 
   Future<void> setSupplyAlerts(bool value) => _prefs.setBool(_kSupplyAlerts, value);
+
+  // Profiles ------------------------------------------------------------------
+
+  /// People followed; empty while there is only one (nothing is shown).
+  Future<List<Profile>> profiles() async {
+    final sealed = await _readSealed(_kProfilesSealed);
+    if (sealed == null) return [];
+    return [for (final e in jsonDecode(sealed) as List) Profile.fromJson(e as Map<String, Object?>)];
+  }
+
+  Future<void> saveProfiles(List<Profile> list) =>
+      _writeSealed(_kProfilesSealed, jsonEncode([for (final p in list) p.toJson()]));
+
+  /// Person shown in the app.
+  Future<String?> currentProfile() => _prefs.getString('ui.profile');
+
+  Future<void> setCurrentProfile(String id) => _prefs.setString('ui.profile', id);
 
   /// The next morning, ask about the doses of the day before left without
   /// an answer (on by default).

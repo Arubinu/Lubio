@@ -18,8 +18,8 @@ import '../lock/lock_screen.dart';
 import '../supply/supply_sheet.dart';
 import 'permission_checklist.dart';
 import '../../l10n/l10n.dart';
-import '../../core/model/treatment.dart';
 import 'launcher_icon_picker.dart';
+import '../profiles/profiles.dart';
 import '../../core/time/timezone_setup.dart';
 
 String _themeLabel(L10n l, ThemeMode m) => switch (m) {
@@ -84,7 +84,7 @@ class SettingsScreen extends StatelessWidget {
             summary: !supported
                 ? context.l10n.remindersAndroidOnly
                 : s.remindersEnabled
-                ? context.l10n.remindersOnSummary(s.treatments.where((t) => t.kind != RhythmKind.prn && t.reminders).length)
+                ? context.l10n.remindersOnSummary(s.allScheduled.where((t) => t.reminders).length)
                 : context.l10n.remindersOff,
             onTap: () => open(const RemindersSettingsPage()),
             trailing: Switch(
@@ -160,6 +160,14 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 12),
+          _HubCard(
+            icon: Icons.people_outline_rounded,
+            color: s.multiProfile ? k.cobalt : k.textSecondary,
+            title: context.l10n.profilesTitle,
+            summary: s.multiProfile ? s.profiles.map((p) => p.name).join(' • ') : context.l10n.profilesSummaryOne,
+            onTap: () => open(const ProfilesPage()),
           ),
           const SizedBox(height: 12),
           _HubCard(
@@ -427,15 +435,16 @@ class RemindersSettingsPage extends StatelessWidget {
             ],
           ),
         ),
-        if (s.scheduled.isNotEmpty)
+        if (s.allScheduled.isNotEmpty)
           SettingsSection(
             title: context.l10n.remindersPerTreatment,
             child: Column(
               children: [
-                for (final t in s.scheduled)
+                // Everyone's: the reminders of every person stay on.
+                for (final t in s.allScheduled)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(s.displayName(t)),
+                    title: Text(s.displayNameWithPerson(t)),
                     subtitle: Text(context.l10n.remindersAt(timesLabel(t)), style: lubioText(12, color: k.textSecondary, tabular: true)),
                     // Several times: they are edited in the protocol.
                     onTap: t.dosesPerDay > 1 ? null : () async {

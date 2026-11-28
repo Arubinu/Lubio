@@ -43,6 +43,7 @@ Future<void> exportPdfReport(BuildContext context) async {
         intakes: s.intakes,
         journal: s.journal,
         tagLabel: (t) => journalTagLabel(pl, t),
+        person: s.multiProfile ? s.profile?.name : null,
       ),
     );
     final uri = await FilePicker.saveFile(
@@ -699,7 +700,7 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
       Treatment(
         id: 't${DateTime.now().millisecondsSinceEpoch}',
         name: name,
-        alias: l.protocolAlias((s.treatments.length + 1).toString().padLeft(2, '0')),
+        alias: l.protocolAlias((s.allTreatments.length + 1).toString().padLeft(2, '0')),
         kind: _kind,
         startDate: today,
         minutes: _time.hour * 60 + _time.minute,

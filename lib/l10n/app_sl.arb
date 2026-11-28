@@ -576,5 +576,17 @@
   "homeWidgetTitle": "Gradnik za začetni zaslon",
   "homeWidgetHint": "Prikaže naslednji odmerek in preostalo zalogo z gumbom »Vzeto ✓«. V diskretnem načinu prikaže vzdevek.",
   "homeWidgetAdd": "Dodaj gradnik",
-  "homeWidgetManual": "Dolgo pritisnite začetni zaslon, nato Gradniki, nato Lubio."
+  "homeWidgetManual": "Dolgo pritisnite začetni zaslon, nato Gradniki, nato Lubio.",
+  "profilesTitle": "Spremljane osebe",
+  "profilesSummaryOne": "Zaenkrat samo ena. Dodajte bližnjo osebo, da boste spremljali tudi njeno zdravljenje.",
+  "profilesExplain": "Vsaka oseba ima svoja zdravljenja, platico in dnevnik. Opomniki vseh ostanejo vklopljeni in se začnejo z imenom. Zaklep, diskretni način in druge nastavitve so skupni.",
+  "profileAdd": "Dodaj osebo",
+  "profileNameLabel": "Ime ali vzdevek",
+  "profileMe": "Jaz",
+  "profileRename": "Preimenuj",
+  "profileDeleteConfirm": "Izbrišem {name}?",
+  "profileDeleteText": "Zdravljenja, zgodovina in dnevnik te osebe bodo izbrisani s tega telefona. Najprej naredite varnostno kopijo.",
+  "profileAdded": "Profil {name} ustvarjen. Zdravljenja dodajte na zavihku {tab}.",
+  "profileDeleted": "Profil {name} izbrisan",
+  "profileTreatments": "{n, plural, =0{Ni zdravljenja} =1{1 zdravljenje} =2{2 zdravljenji} few{{n} zdravljenja} other{{n} zdravljenj}}"
 }

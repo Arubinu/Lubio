@@ -180,6 +180,7 @@ class _EditorState extends State<_Editor> {
         at: old?.at ?? DateTime(_day.year, _day.month, _day.day, now.hour, now.minute),
         tags: [for (final t in journalTags) if (_tags.contains(t)) t],
         note: _note.text.trim(),
+        profile: old?.profile ?? s.profileId,
       ),
     );
     if (!mounted) return;
