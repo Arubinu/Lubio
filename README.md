@@ -65,6 +65,12 @@ Les textes sont dans [lib/l10n/app_fr.arb](lib/l10n/app_fr.arb) (source) et [lib
 
   Les APK servent à l'installation directe et aux stores alternatifs qui lisent les *releases* GitHub (Obtainium, IzzyOnDroid). F-Droid recompile lui-même depuis les sources.
 
+  Vérifier un fichier téléchargé :
+  - **empreinte** : GitHub affiche le `sha256:` de chaque fichier de la *release*, et `SHA256SUMS.txt` les reprend tous (`sha256sum -c SHA256SUMS.txt --ignore-missing`) ;
+  - **provenance** : chaque fichier a une attestation signée par GitHub, qui prouve qu'il a été construit par ce workflow, depuis ce commit : `gh attestation verify lubio-X.Y.Z-universal.apk -R <propriétaire>/<dépôt>`.
+
+  Les actions GitHub sont fixées par leur commit (`@<sha> # vX.Y.Z`), et non par une étiquette déplaçable ; Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) propose leurs mises à jour une fois par mois.
+
 ### Clé de signature (une seule fois)
 
 La clé ne doit **jamais** être dans le dépôt, et doit être **sauvegardée** : sans elle, impossible de publier une mise à jour installable par-dessus la version existante.

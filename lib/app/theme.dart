@@ -151,6 +151,9 @@ TextStyle lubioText(
   bool tabular = false,
 }) => TextStyle(
   fontFamily: display ? 'SpaceGrotesk' : 'Inter',
+  // Space Grotesk has no ✓: taken from Inter, never from the system or,
+  // on the web, from Google's font servers.
+  fontFamilyFallback: display ? const ['Inter'] : null,
   fontSize: size,
   fontWeight: weight,
   fontVariations: [FontVariation('wght', weight.value.toDouble())],

@@ -113,7 +113,8 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - notification de confirmation masquée sur l'écran de verrouillage, comme les autres ;
   - export CSV : un texte qui commence comme une formule reste du texte dans le tableur ;
   - code de sauvegarde copié : marqué sensible (Android 13+) ;
-  - version web : moteur de rendu servi avec l'app, plus depuis le CDN de Google.
+  - version web : moteur de rendu servi avec l'app, plus depuis le CDN de Google ;
+  - actions GitHub fixées par leur commit, mises à jour par Dependabot, et attestation de provenance signée pour chaque fichier publié.
 
 ## Reste à faire
 
@@ -127,6 +128,6 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - la question du lendemain à 9 h ;
   - deux personnes avec des rappels à la même heure.
 - [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
-- [ ] Version web : les polices de secours (symboles comme ✓, écritures non latines) viennent encore de fonts.gstatic.com. À décider : les embarquer (plus lourd) ou s'en passer.
-- [ ] Épingler les actions GitHub par leur empreinte (SHA) plutôt que par version, surtout dans `release.yml`, qui a accès à la clé de signature.
+- [ ] Version web : les écritures non latines (arabe, persan, ourdou, hindi, bengali, chinois, japonais, coréen) viennent encore de fonts.gstatic.com. Les symboles (✓…) viennent désormais d'Inter. À décider : héberger ces polices avec le site.
+- [ ] Version web : la clé de chiffrement est rangée à côté des données dans le navigateur. Choisir une protection (clé non exportable, passkey, phrase secrète).
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.
