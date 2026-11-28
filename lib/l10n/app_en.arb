@@ -515,5 +515,17 @@
   "changeDateTime": "Change the date or time",
   "deleteIntakeConfirm": "Delete this dose?",
   "intakeDeleted": "Dose deleted",
-  "intakeUpdated": "Dose updated"
+  "intakeUpdated": "Dose updated",
+  "csvType": "Type",
+  "csvTreatment": "Treatment",
+  "csvQuantity": "Quantity",
+  "csvSource": "Confirmed from",
+  "csvSourceNotification": "notification",
+  "csvSourceApp": "app",
+  "csvTypeDose": "planned dose",
+  "csvTypeOnDemand": "as needed",
+  "csvTypeJournal": "journal",
+  "csvFileName": "lubio-history-{date}.csv",
+  "csvSaved": "History saved. This file is not encrypted: keep it somewhere safe.",
+  "reportCardCsv": "Or the whole history as CSV, for a spreadsheet."
 }

@@ -1292,5 +1292,24 @@
   "changeDateTime": "Changer la date ou l’heure",
   "deleteIntakeConfirm": "Supprimer cette prise ?",
   "intakeDeleted": "Prise supprimée",
-  "intakeUpdated": "Prise modifiée"
+  "intakeUpdated": "Prise modifiée",
+  "csvType": "Type",
+  "csvTreatment": "Traitement",
+  "csvQuantity": "Quantité",
+  "csvSource": "Validée depuis",
+  "csvSourceNotification": "notification",
+  "csvSourceApp": "application",
+  "csvTypeDose": "prise prévue",
+  "csvTypeOnDemand": "à la demande",
+  "csvTypeJournal": "journal",
+  "csvFileName": "lubio-historique-{date}.csv",
+  "@csvFileName": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "csvSaved": "Historique enregistré. Ce fichier n’est pas chiffré : gardez-le en lieu sûr.",
+  "reportCardCsv": "Ou tout l’historique en CSV, pour un tableur."
 }

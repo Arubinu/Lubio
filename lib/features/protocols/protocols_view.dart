@@ -21,6 +21,7 @@ import '../../core/platform/system_bridge.dart';
 import '../../shared/pill_color_picker.dart';
 import '../../core/schedule/schedule.dart';
 import '../../shared/dose_widgets.dart';
+import '../export/csv_export.dart';
 
 String rhythmLabel(L10n l, Treatment t) => switch (t.kind) {
   RhythmKind.cyclic => l.rhythmLabelCyclic(t.activeDays, t.pauseDays, timesLabel(t)),
@@ -56,6 +57,43 @@ Future<void> exportPdfReport(BuildContext context) async {
       onAction: SystemBridge.canOpenDocuments
           ? () async {
               final ok = await SystemBridge.openDocument(uri.toString(), 'application/pdf');
+              if (!ok && context.mounted) showToast(context, l.noAppToOpen);
+            }
+          : null,
+    );
+  } on Exception {
+    if (context.mounted) showToast(context, l.saveFailed);
+  }
+}
+
+/// Whole history as CSV, saved where the user chooses.
+Future<void> exportCsv(BuildContext context) async {
+  final s = AppScope.of(context);
+  final l = context.l10n;
+  try {
+    final bytes = buildCsv(
+      l,
+      ReportInput(
+        now: DateTime.now(),
+        treatments: s.treatments,
+        intakes: s.intakes,
+        journal: s.journal,
+        tagLabel: (t) => journalTagLabel(l, t),
+      ),
+    );
+    final uri = await FilePicker.saveFile(
+      fileName: l.csvFileName(dayKey(DateTime.now())),
+      bytes: bytes,
+      mimeType: 'text/csv',
+    );
+    if (uri == null || !context.mounted) return;
+    showToast(
+      context,
+      l.csvSaved,
+      actionLabel: SystemBridge.canOpenDocuments ? l.open : null,
+      onAction: SystemBridge.canOpenDocuments
+          ? () async {
+              final ok = await SystemBridge.openDocument(uri.toString(), 'text/csv');
               if (!ok && context.mounted) showToast(context, l.noAppToOpen);
             }
           : null,
@@ -120,10 +158,23 @@ class ProtocolsView extends StatelessWidget {
                     Text(l.reportCardTitle, style: lubioText(12, weight: FontWeight.w600, color: k.text)),
                     const SizedBox(height: 2),
                     Text(l.reportCardSubtitle, style: lubioText(11, color: k.textSecondary)),
+                    const SizedBox(height: 2),
+                    Text(l.reportCardCsv, style: lubioText(11, color: k.textMuted)),
                   ],
                 ),
               ),
-              ChipButton(label: l.export, onTap: () => exportPdfReport(context)),
+              const SizedBox(width: 8),
+              IntrinsicWidth(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ChipButton(label: 'PDF', onTap: () => exportPdfReport(context)),
+                    const SizedBox(height: 6),
+                    ChipButton(label: 'CSV', onTap: () => exportCsv(context)),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
