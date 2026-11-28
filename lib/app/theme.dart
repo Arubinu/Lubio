@@ -139,6 +139,24 @@ extension LubioContext on BuildContext {
   LubioTokens get tokens => Theme.of(this).extension<LubioTokens>()!;
 }
 
+/// Fonts of the non-Latin writing systems (tool/make_fonts.py), used for
+/// any character Inter lacks. Never the system's nor, on the web, Google's
+/// for the texts of the app.
+List<String> scriptFallback = _scriptsFor('');
+
+List<String> _scriptsFor(String language) => [
+  'NotoSansArabic',
+  'NotoSansDevanagari',
+  'NotoSansBengali',
+  // Chinese and Japanese share ideographs drawn differently: the language
+  // of the app goes first.
+  if (language == 'zh') ...['NotoSansSC', 'NotoSansJP'] else ...['NotoSansJP', 'NotoSansSC'],
+  'NotoSansKR',
+];
+
+/// Called when the language of the app changes.
+void setScriptFallback(String language) => scriptFallback = _scriptsFor(language);
+
 /// Text style using the embedded variable fonts. The weight is applied to the
 /// `wght` axis explicitly so variable fonts render the right weight.
 TextStyle lubioText(
@@ -153,7 +171,7 @@ TextStyle lubioText(
   fontFamily: display ? 'SpaceGrotesk' : 'Inter',
   // Space Grotesk has no ✓: taken from Inter, never from the system or,
   // on the web, from Google's font servers.
-  fontFamilyFallback: display ? const ['Inter'] : null,
+  fontFamilyFallback: [if (display) 'Inter', ...scriptFallback],
   fontSize: size,
   fontWeight: weight,
   fontVariations: [FontVariation('wght', weight.value.toDouble())],
@@ -183,6 +201,7 @@ ThemeData _build(LubioTokens k) {
     brightness: brightness,
     colorScheme: scheme,
     fontFamily: 'Inter',
+    fontFamilyFallback: scriptFallback,
     scaffoldBackgroundColor: k.app,
     extensions: [k],
     cardTheme: CardThemeData(

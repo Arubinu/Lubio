@@ -111,6 +111,9 @@ void main() {
   setUpAll(() async {
     await _loadFont('Inter', 'assets/fonts/Inter.ttf');
     await _loadFont('SpaceGrotesk', 'assets/fonts/SpaceGrotesk.ttf');
+    for (final f in const ['NotoSansArabic', 'NotoSansDevanagari', 'NotoSansBengali', 'NotoSansJP', 'NotoSansSC', 'NotoSansKR']) {
+      await _loadFont(f, 'assets/fonts/$f-Lubio.ttf');
+    }
     final root = Platform.environment['FLUTTER_ROOT'] ?? '.tooling/flutter';
     await _loadFont('MaterialIcons', '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   });
@@ -276,6 +279,8 @@ void main() {
   shot('de_dark_focus', language: 'de', home: () => const HomeShell());
   shot('de_dark_protocols', language: 'de', home: () => const HomeShell(), then: _tab('Behandlungen'));
   shot('ar_dark_focus', language: 'ar', home: () => const HomeShell());
+  shot('ja_dark_focus', language: 'ja', home: () => const HomeShell());
+  shot('hi_light_focus', language: 'hi', dark: false, home: () => const HomeShell());
   shot('ar_dark_blister', language: 'ar', home: () => const HomeShell(), then: _tab('الشريط'));
 
   // Two people followed: names above the tabs, "Léa" shown.
