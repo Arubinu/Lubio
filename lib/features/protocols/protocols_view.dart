@@ -231,22 +231,27 @@ class _Details extends StatelessWidget {
           const SizedBox(height: 12),
         ],
         _DoseEditor(t: t),
-        const SizedBox(height: 14),
-        if (t.kind != RhythmKind.prn) ...[
-          _SuspensionEditor(t: t),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.packAlert),
-            subtitle: Text(l.packAlertHelp, style: lubioText(12, color: k.textSecondary)),
-            value: t.packAlert,
-            onChanged: (v) => s.updateTreatment(t.copyWith(packAlert: v)),
+        if (t.kind != RhythmKind.prn)
+          SheetButton(
+            label: l.pausesAndAlerts,
+            trailing: '›',
+            onTap: () => showLubioSheet<void>(
+              context,
+              title: l.pausesAndAlerts,
+              subtitle: s.displayName(t),
+              child: _PausesPanel(id: t.id),
+            ),
           ),
-          const SizedBox(height: 8),
-        ],
-        Text(l.pillColorChange, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
-        const SizedBox(height: 8),
-        PillColorPicker(value: t.color, onChanged: (c) => s.updateTreatment(t.copyWith(color: c))),
-        const SizedBox(height: 14),
+        SheetButton(
+          label: l.nameAndColor,
+          trailing: '›',
+          onTap: () => showLubioSheet<void>(
+            context,
+            title: l.nameAndColor,
+            subtitle: s.displayName(t),
+            child: _NamePanel(id: t.id),
+          ),
+        ),
         SheetButton(
           label: l.stockAndPrescription,
           trailing: '›',
@@ -332,6 +337,111 @@ class _TimesEditor extends StatelessWidget {
   }
 }
 
+/// Sub-sheet: suspensions and the new-pack alert.
+class _PausesPanel extends StatelessWidget {
+  const _PausesPanel({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    final t = s.byId(id);
+    if (t == null) return const SizedBox();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SuspensionEditor(t: t),
+        const SizedBox(height: 8),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.packAlert),
+          subtitle: Text(l.packAlertHelp, style: lubioText(12, color: k.textSecondary)),
+          value: t.packAlert,
+          onChanged: (v) => s.updateTreatment(t.copyWith(packAlert: v)),
+        ),
+      ],
+    );
+  }
+}
+
+/// Sub-sheet: name, name in discreet mode, pill colour.
+class _NamePanel extends StatefulWidget {
+  const _NamePanel({required this.id});
+
+  final String id;
+
+  @override
+  State<_NamePanel> createState() => _NamePanelState();
+}
+
+class _NamePanelState extends State<_NamePanel> {
+  late final AppState _s = AppScope.of(context);
+  late final Treatment? _t0 = _s.byId(widget.id);
+  late final _name = TextEditingController(text: _t0?.name ?? '');
+  late final _alias = TextEditingController(text: _t0?.alias ?? '');
+
+  /// Saved when the sheet closes (or on "done" on the keyboard).
+  void _save() {
+    final t = _s.byId(widget.id);
+    if (t == null) return;
+    final name = _name.text.trim();
+    final alias = _alias.text.trim();
+    if ((name.isEmpty || name == t.name) && (alias.isEmpty || alias == t.alias)) return;
+    _s.updateTreatment(t.copyWith(name: name.isEmpty ? null : name, alias: alias.isEmpty ? null : alias));
+  }
+
+  @override
+  void dispose() {
+    _save();
+    _name.dispose();
+    _alias.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    final l = context.l10n;
+    final t = AppScope.of(context).byId(widget.id);
+    if (t == null) return const SizedBox();
+    InputDecoration deco(String label) => InputDecoration(
+      labelText: label,
+      filled: true,
+      fillColor: k.inner,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: k.border)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: k.accentText)),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _name,
+          textCapitalization: TextCapitalization.sentences,
+          style: lubioText(14, color: k.text),
+          decoration: deco(l.treatmentName),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _alias,
+          style: lubioText(14, color: k.text),
+          decoration: deco(l.stealthAlias),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 16),
+        Text(l.pillColorChange, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
+        const SizedBox(height: 8),
+        PillColorPicker(value: t.color, onChanged: (c) => _s.updateTreatment(t.copyWith(color: c))),
+      ],
+    );
+  }
+}
+
 /// Periods without doses: add one with a date range, remove one with ×.
 class _SuspensionEditor extends StatelessWidget {
   const _SuspensionEditor({required this.t});
@@ -399,30 +509,14 @@ class _DoseEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final k = context.tokens;
     final l = context.l10n;
-    final past = [for (final x in t.doseSteps.reversed) if (x.from.compareTo(s.today) <= 0) x];
-    final future = [for (final x in t.doseSteps) if (x.from.compareTo(s.today) > 0) x];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SheetButton(
-          label: l.doseValue(doseLabel(l, t.doseOn(s.today))),
-          trailing: '›',
-          onTap: () async {
-            final step = await showDoseDialog(context, t);
-            if (step != null) await s.updateTreatment(t.withDoseStep(step));
-          },
-        ),
-        for (final x in [...future, ...past.skip(1)])
-          Padding(
-            padding: const EdgeInsets.only(left: 4, top: 2),
-            child: Text(
-              l.doseSince(inlineDate(parseDay(x.from)), doseLabel(l, x)),
-              style: lubioText(11, color: k.textMuted),
-            ),
-          ),
-      ],
+    return SheetButton(
+      label: l.doseValue(doseLabel(l, t.doseOn(s.today))),
+      trailing: '›',
+      onTap: () async {
+        final step = await showDoseDialog(context, t);
+        if (step != null) await s.updateTreatment(t.withDoseStep(step));
+      },
     );
   }
 }

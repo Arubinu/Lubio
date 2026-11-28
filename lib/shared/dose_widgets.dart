@@ -120,6 +120,16 @@ Future<DoseStep?> showDoseDialog(BuildContext context, Treatment t) {
                 ),
                 const SizedBox(height: 8),
                 Text(l.doseKeepsHistory, style: lubioText(11, color: k.textMuted, height: 1.4)),
+                if (t.doseSteps.length > 1) ...[
+                  const SizedBox(height: 12),
+                  Text(l.doseHistory, style: lubioText(12, weight: FontWeight.w600, color: k.textSecondary)),
+                  const SizedBox(height: 4),
+                  for (final x in t.doseSteps.reversed)
+                    Text(
+                      l.doseSince(inlineDate(parseDay(x.from)), doseLabel(l, x)),
+                      style: lubioText(11, color: k.textSecondary, height: 1.5),
+                    ),
+                ],
               ],
             ),
           ),

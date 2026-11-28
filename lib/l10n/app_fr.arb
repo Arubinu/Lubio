@@ -1378,5 +1378,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pausesAndAlerts": "Suspensions et nouvelle plaquette",
+  "nameAndColor": "Nom et couleur",
+  "stealthAlias": "Nom en mode discret",
+  "doseHistory": "Changements de dose"
 }

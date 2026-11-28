@@ -159,9 +159,19 @@ void main() {
     ]);
   }
 
-  shot('dark_protocol_details', height: 1700, home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
+  shot('dark_protocol_details', height: 1100, home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
     await _tab('Protocoles')(tester);
     await tester.tap(find.text('Vitamine D3 2000 UI'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  shot('dark_protocol_pauses', home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
+    await _tab('Protocoles')(tester);
+    await tester.tap(find.text('Vitamine D3 2000 UI'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text('Suspensions et nouvelle plaquette'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
   });

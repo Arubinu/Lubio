@@ -259,10 +259,11 @@ class Treatment {
     bool? reminders,
     PillColor? color,
     String? name,
+    String? alias,
   }) => Treatment(
     id: id,
     name: name ?? this.name,
-    alias: alias,
+    alias: alias ?? this.alias,
     kind: kind,
     startDate: startDate ?? this.startDate,
     activeDays: activeDays,
