@@ -77,6 +77,19 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   >
   > Les APK n'embarquent pas les métadonnées signées par Google, que les stores alternatifs refusent ou signalent. Voir le README, section Publication.
 
+## Nouvelles demandes
+
+- [ ] **Fiche pour les stores alternatifs** : description, captures et notes de version au format `fastlane/metadata` (F-Droid, IzzyOnDroid).
+- [ ] **Build reproductible** pour F-Droid : leur APK identique au nôtre, donc même signature.
+- [ ] **Voyage / fuseau horaire** : choisir si le rappel suit l'heure locale ou garde la même heure absolue (sans rien recommander).
+- [ ] **Prévenir avant la plaquette suivante** (option), utile aussi pour remplir un pilulier.
+- [ ] **Suspendre les rappels sur une période**, sans compter ces jours comme oubliés.
+- [ ] **Modifier ou supprimer une prise « à la demande »**.
+- [ ] **Export CSV** de l'historique.
+- [ ] **Passe d'accessibilité** : TalkBack, très grandes polices, contrastes.
+- [ ] **Langues** : langues européennes et langues les plus parlées dans le monde.
+- [ ] *À confirmer* : tuile « Pris ✓ » dans les réglages rapides d'Android.
+
 ## Reste à faire
 
 - [ ] Tester sur un vrai téléphone, notamment :
