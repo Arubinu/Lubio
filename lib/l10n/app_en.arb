@@ -535,5 +535,13 @@
   "zoneHomeExplain": "Reminders keep the time of {zone}. When travelling, they come at the matching local time.",
   "zoneHereNow": "Here, {home} in {zone} is {local}.",
   "zoneUseCurrent": "Use the current time zone ({zone}) as home",
-  "zoneAdvice": "Lubio recommends neither. If in doubt about your treatment, ask your doctor or pharmacist."
+  "zoneAdvice": "Lubio recommends neither. If in doubt about your treatment, ask your doctor or pharmacist.",
+  "suspendPeriod": "Suspend for a period…",
+  "suspendHelp": "During a suspension: no reminder, and those days do not count as missed.",
+  "suspendedRange": "Suspended from {from} to {to}",
+  "heroSuspended": "Suspended • back {date}",
+  "removeSuspension": "Remove this suspension",
+  "packAlert": "Warn the day before a new pack",
+  "packAlertHelp": "Also handy to fill a pill organiser.",
+  "notifPackBody": "Tomorrow: new pack of {name}."
 }

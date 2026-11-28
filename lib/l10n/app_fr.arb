@@ -1346,5 +1346,37 @@
       }
     }
   },
-  "zoneAdvice": "Lubio ne recommande ni l'un ni l'autre. En cas de doute pour votre traitement, demandez à votre médecin ou à votre pharmacien."
+  "zoneAdvice": "Lubio ne recommande ni l'un ni l'autre. En cas de doute pour votre traitement, demandez à votre médecin ou à votre pharmacien.",
+  "suspendPeriod": "Suspendre sur une période…",
+  "suspendHelp": "Pendant une suspension : aucun rappel, et ces jours ne comptent pas comme oubliés.",
+  "suspendedRange": "Suspendu du {from} au {to}",
+  "@suspendedRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "heroSuspended": "Suspendu • reprise {date}",
+  "@heroSuspended": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "removeSuspension": "Retirer cette suspension",
+  "packAlert": "Prévenir la veille d’une nouvelle plaquette",
+  "packAlertHelp": "Pratique aussi pour remplir un pilulier.",
+  "notifPackBody": "Demain : nouvelle plaquette de {name}.",
+  "@notifPackBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

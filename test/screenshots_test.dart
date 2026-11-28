@@ -153,12 +153,13 @@ void main() {
                 .withTimes([9 * 60, 21 * 60])
                 .withDoseStep(DoseStep(from: dayKey(DateTime(now.year, now.month, now.day - 20)), strength: '1000 UI'))
                 .withDoseStep(DoseStep(from: dayKey(DateTime(now.year, now.month, now.day - 3)), quantity: 0.5, strength: '1000 UI'))
-                .copyWith(color: const PillColor(0xFFB06BFF))
+                .withSuspension(Suspension(from: dayKey(DateTime(now.year, now.month, now.day + 10)), to: dayKey(DateTime(now.year, now.month, now.day + 14))))
+                .copyWith(color: const PillColor(0xFFB06BFF), packAlert: true)
             : t,
     ]);
   }
 
-  shot('dark_protocol_details', height: 1300, home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
+  shot('dark_protocol_details', height: 1700, home: () => const HomeShell(), prepare: twiceADay, then: (tester) async {
     await _tab('Protocoles')(tester);
     await tester.tap(find.text('Vitamine D3 2000 UI'));
     await tester.pump();

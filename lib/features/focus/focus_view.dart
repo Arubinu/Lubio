@@ -252,8 +252,14 @@ class _HeroCard extends StatelessWidget {
     final Color glow;
     if (!doseDay) {
       final next = nextDoseDay(t, now);
+      final suspended = t.suspendedOn(s.today);
+      final back = next == null ? '' : '${inlineWeekday(next)} ${next.day}';
       badge = Badge2(
-        label: next == null ? context.l10n.heroPause : context.l10n.heroPauseUntil('${inlineWeekday(next)} ${next.day}'),
+        label: next == null
+            ? context.l10n.heroPause
+            : suspended
+            ? context.l10n.heroSuspended(back)
+            : context.l10n.heroPauseUntil(back),
         color: k.cobalt,
       );
       glow = k.cobalt;

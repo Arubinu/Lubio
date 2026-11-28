@@ -171,4 +171,34 @@ void main() {
     expect(ids, hasLength(maxDosesPerDay * (slotSnooze + 1)));
     expect(doseNotificationId(2, '2026-11-27', slotSnooze, dose: 3) % 10, slotSnooze);
   });
+
+  group('suspensions and packs', () {
+    test('suspended days are neither planned nor missed, and use no stock', () {
+      final t = twice().withSuspension(const Suspension(from: '2026-11-04', to: '2026-11-06'));
+      final now = DateTime(2026, 11, 10, 23);
+      expect(isDoseDay(t, DateTime(2026, 11, 5)), isFalse);
+      expect(cellStatus(t, DateTime(2026, 11, 5), now, null), CellStatus.skip);
+      final a = adherence(t, now, (day, dose) => null, days: 10);
+      expect(a.ratio, 0); // 7 planned days x 2, none taken, suspension excluded
+      expect(doseHistory(t, now, (day, dose) => null, days: 10), hasLength((10 - 3) * 2));
+      // 4 units from Nov 3: 2 on the 3rd, the 4th-6th suspended, 2 on the 7th.
+      expect(stockRunOutDay(t, DateTime(2026, 11, 3, 6), 4), DateTime(2026, 11, 8));
+      expect(nextDoseDay(t, DateTime(2026, 11, 4)), DateTime(2026, 11, 7));
+      expect(t.withoutSuspension(t.suspensions.single).suspensions, isEmpty);
+    });
+
+    test('next pack start', () {
+      const pill = Treatment(id: 'p', name: 'P', alias: 'P', kind: RhythmKind.cyclic, startDate: '2026-11-01');
+      expect(nextPackStart(pill, DateTime(2026, 11, 14)), DateTime(2026, 11, 29));
+      expect(nextPackStart(pill.copyWith(), DateTime(2026, 11, 28)), DateTime(2026, 11, 29));
+      expect(nextPackStart(const Treatment(id: 'x', name: 'X', alias: 'X', kind: RhythmKind.prn, startDate: '2026-11-01'), DateTime(2026, 11, 5)), isNull);
+    });
+
+    test('suspensions and pack alert survive JSON', () {
+      final t = twice().withSuspension(const Suspension(from: '2026-12-01', to: '2026-12-03')).copyWith(packAlert: true);
+      final back = Treatment.fromJson(t.toJson());
+      expect(back.suspensions, t.suspensions);
+      expect(back.packAlert, isTrue);
+    });
+  });
 }

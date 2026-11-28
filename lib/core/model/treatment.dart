@@ -61,6 +61,28 @@ const mainTreatmentId = 'main';
 /// Most doses in one day (notification ids keep room for 10).
 const maxDosesPerDay = 6;
 
+/// Days without doses chosen by the user (hospital stay, a break decided
+/// with the doctor…): no reminder, and not counted as missed.
+class Suspension {
+  const Suspension({required this.from, required this.to});
+
+  /// First and last day, `yyyy-MM-dd`, both included.
+  final String from;
+  final String to;
+
+  bool covers(String day) => from.compareTo(day) <= 0 && to.compareTo(day) >= 0;
+
+  Map<String, Object?> toJson() => {'from': from, 'to': to};
+
+  factory Suspension.fromJson(Map<String, Object?> j) => Suspension(from: j['from']! as String, to: j['to']! as String);
+
+  @override
+  bool operator ==(Object other) => other is Suspension && other.from == from && other.to == to;
+
+  @override
+  int get hashCode => Object.hash(from, to);
+}
+
 /// Quantity and strength of each dose, from [from] on. Kept as a history so
 /// that a change never rewrites the past.
 class DoseStep {
@@ -104,6 +126,8 @@ class Treatment {
     this.minutes = 18 * 60,
     this.moreTimes = const [],
     this.doseSteps = const [],
+    this.suspensions = const [],
+    this.packAlert = false,
     this.minIntervalHours = 4,
     this.color = PillColor.lime,
     this.stockCount = 28,
@@ -138,6 +162,12 @@ class Treatment {
 
   /// Quantity / strength history, oldest first (empty: 1 unit).
   final List<DoseStep> doseSteps;
+
+  /// Periods without doses, sorted.
+  final List<Suspension> suspensions;
+
+  /// Notification the day before a new pack starts.
+  final bool packAlert;
   final int minIntervalHours;
   final PillColor color;
 
@@ -188,6 +218,22 @@ class Treatment {
     return copyWith(minutes: sorted.first, moreTimes: sorted.skip(1).take(maxDosesPerDay - 1).toList());
   }
 
+  /// Suspended on [day] (`yyyy-MM-dd`).
+  bool suspendedOn(String day) => suspensions.any((s) => s.covers(day));
+
+  /// Suspension covering [day], if any.
+  Suspension? suspensionOn(String day) {
+    for (final s in suspensions) {
+      if (s.covers(day)) return s;
+    }
+    return null;
+  }
+
+  Treatment withSuspension(Suspension s) =>
+      copyWith(suspensions: [...suspensions, s]..sort((a, b) => a.from.compareTo(b.from)));
+
+  Treatment withoutSuspension(Suspension s) => copyWith(suspensions: [for (final x in suspensions) if (x != s) x]);
+
   /// Same treatment with a new quantity / strength from [step.from] on.
   Treatment withDoseStep(DoseStep step) {
     final steps = [for (final s in doseSteps) if (s.from != step.from) s, step]
@@ -200,6 +246,8 @@ class Treatment {
     int? minutes,
     List<int>? moreTimes,
     List<DoseStep>? doseSteps,
+    List<Suspension>? suspensions,
+    bool? packAlert,
     int? intervalDays,
     double? stockCount,
     int? stockPerBox,
@@ -223,6 +271,8 @@ class Treatment {
     minutes: minutes ?? this.minutes,
     moreTimes: moreTimes ?? this.moreTimes,
     doseSteps: doseSteps ?? this.doseSteps,
+    suspensions: suspensions ?? this.suspensions,
+    packAlert: packAlert ?? this.packAlert,
     minIntervalHours: minIntervalHours,
     color: color ?? this.color,
     stockCount: stockCount ?? this.stockCount,
@@ -248,6 +298,8 @@ class Treatment {
     'minutes': minutes,
     'moreTimes': moreTimes,
     'doseSteps': [for (final s in doseSteps) s.toJson()],
+    'suspensions': [for (final s in suspensions) s.toJson()],
+    'packAlert': packAlert,
     'minIntervalHours': minIntervalHours,
     'color': color.toJson(),
     'stockCount': stockCount,
@@ -273,6 +325,8 @@ class Treatment {
     minutes: j['minutes'] as int? ?? 18 * 60,
     moreTimes: [for (final m in j['moreTimes'] as List? ?? const []) m as int],
     doseSteps: [for (final s in j['doseSteps'] as List? ?? const []) DoseStep.fromJson(s as Map<String, Object?>)],
+    suspensions: [for (final s in j['suspensions'] as List? ?? const []) Suspension.fromJson(s as Map<String, Object?>)],
+    packAlert: j['packAlert'] as bool? ?? false,
     minIntervalHours: j['minIntervalHours'] as int? ?? 4,
     color: PillColor.fromJson(j['color'] as String?),
     stockCount: (j['stockCount'] as num?)?.toDouble() ?? 28,

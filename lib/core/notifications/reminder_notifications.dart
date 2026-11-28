@@ -50,9 +50,11 @@ const maxTreatments = 100;
 const _testBase = 1900000000;
 const _confirmId = 1950000000;
 
-/// Stock alerts: _stockBase + treatment index; prescription: _rxBase + index.
+/// Stock alerts: _stockBase + treatment index; prescription: _rxBase + index;
+/// new pack: _packBase + index.
 const _stockBase = 1960000000;
 const _rxBase = 1970000000;
+const _packBase = 1975000000;
 const _supplyEnd = 1980000000;
 
 /// Time of day of the stock / prescription alerts.
@@ -339,6 +341,12 @@ class ReminderNotifications {
             stockAlertDay(treatment, runOut),
             t.notifStockBody(name, treatment.stockAlertDays, inlineDate(last)),
           );
+        }
+      }
+      if (treatment.packAlert) {
+        final next = nextPackStart(treatment, now);
+        if (next != null) {
+          await show(_packBase + i, DateTime(next.year, next.month, next.day - 1), t.notifPackBody(name));
         }
       }
       final rxDay = prescriptionAlertDay(treatment);

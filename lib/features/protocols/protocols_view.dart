@@ -232,6 +232,17 @@ class _Details extends StatelessWidget {
         ],
         _DoseEditor(t: t),
         const SizedBox(height: 14),
+        if (t.kind != RhythmKind.prn) ...[
+          _SuspensionEditor(t: t),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.packAlert),
+            subtitle: Text(l.packAlertHelp, style: lubioText(12, color: k.textSecondary)),
+            value: t.packAlert,
+            onChanged: (v) => s.updateTreatment(t.copyWith(packAlert: v)),
+          ),
+          const SizedBox(height: 8),
+        ],
         Text(l.pillColorChange, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
         const SizedBox(height: 8),
         PillColorPicker(value: t.color, onChanged: (c) => s.updateTreatment(t.copyWith(color: c))),
@@ -316,6 +327,64 @@ class _TimesEditor extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(l.severalTimesHint, style: lubioText(11, color: k.textMuted)),
+      ],
+    );
+  }
+}
+
+/// Periods without doses: add one with a date range, remove one with ×.
+class _SuspensionEditor extends StatelessWidget {
+  const _SuspensionEditor({required this.t});
+
+  final Treatment t;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    final now = dateOnly(s.now);
+    // Past suspensions stay in the data (history) but are not listed.
+    final current = [for (final x in t.suspensions) if (x.to.compareTo(s.today) >= 0) x];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetButton(
+          label: l.suspendPeriod,
+          trailing: '›',
+          onTap: () async {
+            final range = await showDateRangePicker(
+              context: context,
+              firstDate: DateTime(now.year - 1),
+              lastDate: DateTime(now.year + 2, 12, 31),
+              initialDateRange: DateTimeRange(start: now, end: DateTime(now.year, now.month, now.day + 6)),
+              helpText: l.suspendPeriod,
+            );
+            if (range == null) return;
+            await s.updateTreatment(t.withSuspension(Suspension(from: dayKey(range.start), to: dayKey(range.end))));
+          },
+        ),
+        for (final x in current)
+          Row(
+            children: [
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  l.suspendedRange(inlineDate(parseDay(x.from)), inlineDate(parseDay(x.to))),
+                  style: lubioText(12, color: k.text),
+                ),
+              ),
+              IconButton(
+                tooltip: l.removeSuspension,
+                icon: Icon(Icons.close_rounded, size: 18, color: k.textSecondary),
+                onPressed: () => s.updateTreatment(t.withoutSuspension(x)),
+              ),
+            ],
+          ),
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 4),
+          child: Text(l.suspendHelp, style: lubioText(11, color: k.textMuted)),
+        ),
       ],
     );
   }

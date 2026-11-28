@@ -18,6 +18,15 @@ DateTime parseDay(String day) => DateTime.parse(day);
 
 int _offset(Treatment t, DateTime date) => daysBetween(parseDay(t.startDate), date);
 
+String _key(DateTime d) => dayKey(d);
+
+/// First day of the pack after the one of [now] (null for on-demand).
+DateTime? nextPackStart(Treatment t, DateTime now) {
+  if (t.kind == RhythmKind.prn) return null;
+  final start = periodStart(t, now);
+  return DateTime(start.year, start.month, start.day + periodLength(t));
+}
+
 /// Most days shown as one pack for non-cyclic treatments (6 weeks).
 const maxPackDays = 42;
 
@@ -37,6 +46,7 @@ int periodLength(Treatment t) {
 bool isDoseDay(Treatment t, DateTime date) {
   final d = _offset(t, date);
   if (d < 0) return false;
+  if (t.suspensions.isNotEmpty && t.suspendedOn(_key(date))) return false;
   return switch (t.kind) {
     RhythmKind.daily => true,
     RhythmKind.cyclic => d % periodLength(t) < t.activeDays,
@@ -87,7 +97,8 @@ CellStatus cellStatus(
   int dose = 0,
 }) {
   if (!isDoseDay(t, date)) {
-    return t.kind == RhythmKind.cyclic ? CellStatus.pause : CellStatus.skip;
+    final suspended = t.suspensions.isNotEmpty && t.suspendedOn(_key(date));
+    return t.kind == RhythmKind.cyclic && !suspended ? CellStatus.pause : CellStatus.skip;
   }
   if (record != null) {
     if (record.status == IntakeStatus.missed) return CellStatus.missed;
