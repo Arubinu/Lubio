@@ -74,6 +74,10 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Accent? systemAccent;
   bool remindersEnabled = false;
   bool supplyAlerts = true;
+
+  /// Ask the next day about doses left without an answer.
+  bool yesterdayCheck = true;
+  String? _yesterdaySince;
   Permissions permissions = const Permissions();
   LockMode lockMode = LockMode.none;
   int lockDelay = 0;
@@ -164,6 +168,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     stealth = await _store.stealth();
     remindersEnabled = await _store.reminderEnabled();
     supplyAlerts = await _store.supplyAlerts();
+    yesterdayCheck = await _store.yesterdayCheck();
+    _yesterdaySince = await _store.yesterdaySince();
+    if (_yesterdaySince == null && onboarded) {
+      // Never about the days before this version of the app was used.
+      _yesterdaySince = dayKey(DateTime.now());
+      await _store.setYesterdaySince(_yesterdaySince!);
+    }
     themeMode = switch (await _store.theme()) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
@@ -306,6 +317,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
     return out;
+  }
+
+  /// Doses of yesterday still without an answer (option on).
+  List<(Treatment, int)> get yesterdayPending {
+    if (!yesterdayCheck) return const [];
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    if (_yesterdaySince == null || dayKey(yesterday).compareTo(_yesterdaySince!) < 0) return const [];
+    return unansweredDoses(treatments, intakes, yesterday);
   }
 
   IntakeRecord? lastOnDemand(Treatment t) {
@@ -495,6 +514,33 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> setRemindersEnabled(bool value) async {
     await _store.setReminderEnabled(value);
+    await refresh(reschedule: true);
+  }
+
+  /// Answer about a past dose: taken at [takenAt], or not taken (kept, so
+  /// that the question is not asked again).
+  Future<void> answerPast(Treatment t, DateTime date, int dose, {DateTime? takenAt}) async {
+    final day = dayKey(date);
+    final step = t.doseOn(day);
+    await _store.setIntake(
+      IntakeRecord(
+        day: day,
+        takenAt: takenAt ?? DateTime.now(),
+        source: IntakeSource.app,
+        treatmentId: t.id,
+        status: takenAt == null ? IntakeStatus.missed : IntakeStatus.taken,
+        dose: dose,
+        quantity: step.quantity,
+        strength: step.strength,
+      ),
+    );
+    await refresh(reschedule: true);
+  }
+
+  Future<void> setYesterdayCheck(bool value) async {
+    await _store.setYesterdayCheck(value);
+    // From now on only, when turned back on.
+    if (value) await _store.setYesterdaySince(today);
     await refresh(reschedule: true);
   }
 

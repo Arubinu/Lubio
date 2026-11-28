@@ -566,5 +566,11 @@
   "quickTileHint": "Ubin di panel yang Anda tarik dari atas layar mengonfirmasi dosis berikutnya hari ini tanpa membuka Lubio. Jika beberapa pengobatan menunggu, dosis yang direncanakan paling awal didahulukan.",
   "quickTileAdd": "Tambahkan ubin",
   "quickTileManual": "Buka Setelan Cepat, ketuk pensil, lalu seret ubin Lubio ke tempatnya.",
-  "tileNothing": "Tidak ada lagi dosis untuk dikonfirmasi hari ini."
+  "tileNothing": "Tidak ada lagi dosis untuk dikonfirmasi hari ini.",
+  "yesterdayCheckTitle": "Tanyakan keesokan harinya tentang dosis yang terlewat",
+  "yesterdayCheckSubtitle": "Jika dosis hari sebelumnya belum dikonfirmasi: notifikasi pukul {time}, dan spanduk di tab Fokus.",
+  "yesterdayCheckSubtitleWeb": "Jika dosis hari sebelumnya belum dikonfirmasi, spanduk di tab Fokus akan menanyakannya.",
+  "yesterdayBannerTitle": "Dosis kemarin perlu dikonfirmasi: {name}",
+  "yesterdayBannerText": "Dijadwalkan kemarin pukul {time}. Diminum atau tidak?",
+  "notifYesterdayBody": "{n, plural, =1{Dosis kemarin belum dikonfirmasi: {what}} other{Dosis kemarin belum dikonfirmasi: {what}}}"
 }

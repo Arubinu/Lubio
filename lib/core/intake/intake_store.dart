@@ -399,6 +399,18 @@ class IntakeStore {
 
   Future<void> setSupplyAlerts(bool value) => _prefs.setBool(_kSupplyAlerts, value);
 
+  /// The next morning, ask about the doses of the day before left without
+  /// an answer (on by default).
+  Future<bool> yesterdayCheck() async => await _prefs.getBool('alerts.yesterday') ?? true;
+
+  Future<void> setYesterdayCheck(bool value) => _prefs.setBool('alerts.yesterday', value);
+
+  /// First day the question may be about (`yyyy-MM-dd`): days before the
+  /// app (or this option) was in use are never asked about.
+  Future<String?> yesterdaySince() => _prefs.getString('alerts.yesterdaySince');
+
+  Future<void> setYesterdaySince(String day) => _prefs.setString('alerts.yesterdaySince', day);
+
   // App lock ------------------------------------------------------------------
 
   /// 'none' | 'device' | 'pin'

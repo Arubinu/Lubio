@@ -566,5 +566,11 @@
   "quickTileHint": "在从屏幕顶部下拉的面板中，有一个图块可以不打开 Lubio 就确认今天的下一次服药。若有多项用药在等待，最早计划的一次优先。",
   "quickTileAdd": "添加图块",
   "quickTileManual": "打开快捷设置，点按铅笔图标，然后将 Lubio 图块拖到合适位置。",
-  "tileNothing": "今天已没有需要确认的服药。"
+  "tileNothing": "今天已没有需要确认的服药。",
+  "yesterdayCheckTitle": "次日询问漏记的服药",
+  "yesterdayCheckSubtitle": "如果前一天的服药未确认：{time} 发送通知，并在“焦点”标签页显示横幅。",
+  "yesterdayCheckSubtitleWeb": "如果前一天的服药未确认，“焦点”标签页会显示横幅询问。",
+  "yesterdayBannerTitle": "昨天的服药待确认：{name}",
+  "yesterdayBannerText": "原定昨天 {time}。服了没有？",
+  "notifYesterdayBody": "{n, plural, =1{昨天的服药未确认：{what}} other{昨天的服药未确认：{what}}}"
 }

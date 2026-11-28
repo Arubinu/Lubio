@@ -1422,5 +1422,42 @@
   "quickTileHint": "Une tuile dans le volet que l'on tire du haut de l'écran confirme la prochaine prise du jour sans ouvrir Lubio. Si plusieurs traitements attendent, la prise prévue le plus tôt passe en premier.",
   "quickTileAdd": "Ajouter la tuile",
   "quickTileManual": "Ouvrez les réglages rapides, touchez le crayon, puis glissez la tuile de Lubio à sa place.",
-  "tileNothing": "Plus aucune prise à confirmer aujourd'hui."
+  "tileNothing": "Plus aucune prise à confirmer aujourd'hui.",
+  "yesterdayCheckTitle": "Demander le lendemain si une prise manque",
+  "yesterdayCheckSubtitle": "Si une prise de la veille n'a pas été confirmée : une notification à {time}, et un bandeau dans l'onglet Focus.",
+  "@yesterdayCheckSubtitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayCheckSubtitleWeb": "Si une prise de la veille n'a pas été confirmée, un bandeau le demande dans l'onglet Focus.",
+  "yesterdayBannerTitle": "Prise d'hier à confirmer : {name}",
+  "@yesterdayBannerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayBannerText": "Prévue hier à {time}. Prise ou non ?",
+  "@yesterdayBannerText": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifYesterdayBody": "{n, plural, =1{Prise d'hier non confirmée : {what}} other{Prises d'hier non confirmées : {what}}}",
+  "@notifYesterdayBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  }
 }

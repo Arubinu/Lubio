@@ -97,6 +97,20 @@ DateTime plannedAt(Treatment t, DateTime date, [int dose = 0]) {
   return best;
 }
 
+/// Doses of [date] still without an answer ("taken" or "not taken"), for
+/// the treatments with reminders, in order of their planned time.
+List<(Treatment, int)> unansweredDoses(List<Treatment> treatments, List<IntakeRecord> intakes, DateTime date) {
+  final day = dayKey(date);
+  final out = <(Treatment, int)>[
+    for (final t in treatments)
+      if (t.reminders && isDoseDay(t, date))
+        for (var dose = 0; dose < t.dosesPerDay; dose++)
+          if (!intakes.any((r) => r.day == day && r.treatmentId == t.id && r.dose == dose && !r.test)) (t, dose),
+  ];
+  out.sort((a, b) => plannedAt(a.$1, date, a.$2).compareTo(plannedAt(b.$1, date, b.$2)));
+  return out;
+}
+
 /// Next dose day on or after [from] (null for on-demand treatments).
 DateTime? nextDoseDay(Treatment t, DateTime from) {
   if (t.kind == RhythmKind.prn) return null;

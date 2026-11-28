@@ -414,6 +414,16 @@ class RemindersSettingsPage extends StatelessWidget {
                 const SizedBox(height: 4),
                 PermissionStatusTile(permissions: s.permissions),
               ],
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(context.l10n.yesterdayCheckTitle),
+                subtitle: Text(
+                  supported ? context.l10n.yesterdayCheckSubtitle(minutesLabel(9 * 60)) : context.l10n.yesterdayCheckSubtitleWeb,
+                  style: lubioText(12, color: k.textSecondary),
+                ),
+                value: s.yesterdayCheck,
+                onChanged: s.setYesterdayCheck,
+              ),
             ],
           ),
         ),

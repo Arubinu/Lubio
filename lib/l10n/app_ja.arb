@@ -566,5 +566,11 @@
   "quickTileHint": "画面上部から引き下ろすパネルのタイルで、Lubio を開かずにその日の次の服用を確認できます。複数の治療が待っている場合は、予定時刻が最も早いものが先になります。",
   "quickTileAdd": "タイルを追加",
   "quickTileManual": "クイック設定を開き、鉛筆をタップして、Lubio のタイルを配置してください。",
-  "tileNothing": "今日確認する服用はもうありません。"
+  "tileNothing": "今日確認する服用はもうありません。",
+  "yesterdayCheckTitle": "翌日に未確認の服用を確認する",
+  "yesterdayCheckSubtitle": "前日の服用が確認されていない場合：{time}に通知し、フォーカスタブにバナーを表示します。",
+  "yesterdayCheckSubtitleWeb": "前日の服用が確認されていない場合、フォーカスタブのバナーで確認します。",
+  "yesterdayBannerTitle": "昨日の服用を確認：{name}",
+  "yesterdayBannerText": "昨日{time}の予定でした。服用しましたか？",
+  "notifYesterdayBody": "{n, plural, =1{昨日の服用が未確認です：{what}} other{昨日の服用が未確認です：{what}}}"
 }

@@ -566,5 +566,11 @@
   "quickTileHint": "A tile in the panel you pull down from the top of the screen confirms the next dose of the day without opening Lubio. If several treatments are waiting, the earliest planned dose comes first.",
   "quickTileAdd": "Add the tile",
   "quickTileManual": "Open the Quick Settings, tap the pencil, then drag the Lubio tile into place.",
-  "tileNothing": "No dose left to confirm today."
+  "tileNothing": "No dose left to confirm today.",
+  "yesterdayCheckTitle": "Ask the next day about a missing dose",
+  "yesterdayCheckSubtitle": "If a dose of the day before was not confirmed: a notification at {time}, and a banner in the Focus tab.",
+  "yesterdayCheckSubtitleWeb": "If a dose of the day before was not confirmed, a banner asks about it in the Focus tab.",
+  "yesterdayBannerTitle": "Yesterday's dose to confirm: {name}",
+  "yesterdayBannerText": "Planned yesterday at {time}. Taken or not?",
+  "notifYesterdayBody": "{n, plural, =1{Yesterday's dose not confirmed: {what}} other{Yesterday's doses not confirmed: {what}}}"
 }

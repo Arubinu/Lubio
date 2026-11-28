@@ -566,5 +566,11 @@
   "quickTileHint": "Một ô trong bảng kéo xuống từ đầu màn hình xác nhận liều tiếp theo trong ngày mà không cần mở Lubio. Nếu có nhiều điều trị đang chờ, liều dự kiến sớm nhất sẽ được xác nhận trước.",
   "quickTileAdd": "Thêm ô",
   "quickTileManual": "Mở Cài đặt nhanh, chạm vào bút chì rồi kéo ô Lubio vào vị trí.",
-  "tileNothing": "Hôm nay không còn liều nào cần xác nhận."
+  "tileNothing": "Hôm nay không còn liều nào cần xác nhận.",
+  "yesterdayCheckTitle": "Hỏi vào hôm sau về liều bị thiếu",
+  "yesterdayCheckSubtitle": "Nếu một liều của hôm trước chưa được xác nhận: một thông báo lúc {time}, và một biểu ngữ trong thẻ Tiêu điểm.",
+  "yesterdayCheckSubtitleWeb": "Nếu một liều của hôm trước chưa được xác nhận, một biểu ngữ trong thẻ Tiêu điểm sẽ hỏi.",
+  "yesterdayBannerTitle": "Liều hôm qua cần xác nhận: {name}",
+  "yesterdayBannerText": "Dự kiến hôm qua lúc {time}. Đã uống hay chưa?",
+  "notifYesterdayBody": "{n, plural, =1{Liều hôm qua chưa xác nhận: {what}} other{Các liều hôm qua chưa xác nhận: {what}}}"
 }

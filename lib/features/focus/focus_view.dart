@@ -97,6 +97,7 @@ class _Alerts extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final k = context.tokens;
+    final asked = <String>{};
     final banners = <Widget>[
       if (ReminderNotifications.supported && s.remindersEnabled && !s.permissions.essentialOk)
         _Banner(
@@ -105,6 +106,16 @@ class _Alerts extends StatelessWidget {
           title: context.l10n.alertRemindersBlockedTitle,
           text: context.l10n.alertRemindersBlockedText(s.permissions.done),
           onTap: () => showPermissionSheet(context),
+        ),
+      // Yesterday: the first dose without an answer of each treatment.
+      for (final (t, dose) in s.yesterdayPending)
+        if (asked.add(t.id))
+        _Banner(
+          icon: Icons.help_outline_rounded,
+          color: k.cobalt,
+          title: context.l10n.yesterdayBannerTitle(s.displayName(t)),
+          text: context.l10n.yesterdayBannerText(minutesLabel(t.times[dose])),
+          onTap: () => _askYesterday(context, t, dose),
         ),
       for (final w in s.supplyWarnings)
         w.kind == SupplyKind.stock
@@ -134,6 +145,55 @@ class _Alerts extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Taken on time, at another time, or not taken: the same choices as in
+/// the blister.
+void _askYesterday(BuildContext context, Treatment t, int dose) {
+  final s = AppScope.of(context);
+  final date = DateTime(s.now.year, s.now.month, s.now.day - 1);
+  final planned = plannedAt(t, date, dose);
+  showLubioSheet<void>(
+    context,
+    title: context.l10n.yesterdayBannerTitle(s.displayName(t)),
+    subtitle: context.l10n.yesterdayBannerText(hhmm(planned)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SheetButton(
+          label: context.l10n.markOnTime(hhmm(planned)),
+          trailing: '✓',
+          style: SheetButtonStyle.primary,
+          onTap: () async {
+            Navigator.of(context).pop();
+            await s.answerPast(t, date, dose, takenAt: planned);
+          },
+        ),
+        SheetButton(
+          label: context.l10n.takenOtherTime,
+          trailing: '›',
+          style: SheetButtonStyle.warning,
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: TimeOfDay.fromDateTime(planned.add(const Duration(hours: 2))),
+            );
+            if (picked == null || !context.mounted) return;
+            Navigator.of(context).pop();
+            await s.answerPast(t, date, dose, takenAt: DateTime(date.year, date.month, date.day, picked.hour, picked.minute));
+          },
+        ),
+        SheetButton(
+          label: context.l10n.notTaken,
+          trailing: '—',
+          onTap: () async {
+            Navigator.of(context).pop();
+            await s.answerPast(t, date, dose);
+          },
+        ),
+      ],
+    ),
+  );
 }
 
 class _Banner extends StatelessWidget {

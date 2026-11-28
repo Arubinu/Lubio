@@ -566,5 +566,11 @@
   "quickTileHint": "Deimhníonn tíl sa phainéal a tharraingíonn tú anuas ó bharr an scáileáin an chéad dáileog eile den lá gan Lubio a oscailt. Má tá roinnt cóireálacha ag fanacht, tagann an dáileog is luaithe atá pleanáilte ar dtús.",
   "quickTileAdd": "Cuir an tíl leis",
   "quickTileManual": "Oscail na Socruithe Tapa, tapáil an peann luaidhe, ansin tarraing tíl Lubio ina háit.",
-  "tileNothing": "Níl aon dáileog eile le deimhniú inniu."
+  "tileNothing": "Níl aon dáileog eile le deimhniú inniu.",
+  "yesterdayCheckTitle": "Fiafraigh an lá dár gcionn faoi dháileog atá in easnamh",
+  "yesterdayCheckSubtitle": "Mura ndearbhaíodh dáileog ón lá roimhe: fógra ag {time}, agus meirge sa chluaisín Fócas.",
+  "yesterdayCheckSubtitleWeb": "Mura ndearbhaíodh dáileog ón lá roimhe, fiafraíonn meirge sa chluaisín Fócas faoi.",
+  "yesterdayBannerTitle": "Dáileog inné le dearbhú: {name}",
+  "yesterdayBannerText": "Beartaithe inné ag {time}. Glactha nó nach ea?",
+  "notifYesterdayBody": "{n, plural, =1{Dáileog inné gan dearbhú: {what}} other{Dáileoga inné gan dearbhú: {what}}}"
 }

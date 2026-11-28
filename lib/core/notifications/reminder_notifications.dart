@@ -27,6 +27,8 @@ import '../time/timezone_setup.dart';
 
 const _actionTake = 'take';
 const _actionSnooze = 'snooze';
+const _actionPastTaken = 'past_taken';
+const _actionPastMissed = 'past_missed';
 
 const _channelReminders = 'reminders';
 const _channelFollowUps = 'follow_ups';
@@ -56,6 +58,12 @@ const _stockBase = 1960000000;
 const _rxBase = 1970000000;
 const _packBase = 1975000000;
 const _supplyEnd = 1980000000;
+
+/// "Yesterday's dose not confirmed": _checkBase + day number (of the day
+/// asked about) % 10 000, shown the next morning at [_checkHour].
+const _checkBase = 1985000000;
+const _checkEnd = _checkBase + 10000;
+const _checkHour = 9;
 
 /// Time of day of the stock / prescription alerts.
 const _supplyHour = 10;
@@ -248,7 +256,8 @@ class ReminderNotifications {
     for (final p in await _plugin.pendingNotificationRequests()) {
       final dose = isDoseNotificationId(p.id) && p.id % 10 != slotSnooze;
       final supply = p.id >= _stockBase && p.id < _supplyEnd;
-      if (dose || supply) await _plugin.cancel(id: p.id);
+      final check = p.id >= _checkBase && p.id < _checkEnd;
+      if (dose || supply || check) await _plugin.cancel(id: p.id);
     }
     final t = await _texts();
     final list = await _store.treatments();
@@ -292,6 +301,92 @@ class ReminderNotifications {
         }
       }
     }
+    await _scheduleChecks();
+  }
+
+  /// Next morning question about the doses of yesterday and of today still
+  /// without an answer. Rebuilt after every answer, from any isolate.
+  static Future<void> _scheduleChecks() async {
+    final zone = scheduleLocation(await _store.homeZone());
+    final now = tz.TZDateTime.now(zone);
+    final today = DateTime(now.year, now.month, now.day);
+    for (var d = -1; d <= 0; d++) {
+      await _plugin.cancel(id: _checkBase + _dayNumber(DateTime(today.year, today.month, today.day + d)) % 10000);
+    }
+    if (!await _store.reminderEnabled() || !await _store.yesterdayCheck()) return;
+    final since = await _store.yesterdaySince();
+    final t = await _texts();
+    final list = await _store.treatments();
+    final intakes = await _store.intakes();
+    final stealth = await _store.stealth();
+    final mode = await _mode();
+    final icon = await _icon();
+    for (var d = -1; d <= 0; d++) {
+      final about = DateTime(today.year, today.month, today.day + d);
+      final day = dayKey(about);
+      if (since != null && day.compareTo(since) < 0) continue;
+      final at = tz.TZDateTime(zone, about.year, about.month, about.day + 1, _checkHour);
+      if (!at.isAfter(now)) continue; // past: the banner of the app asks instead
+      final missing = unansweredDoses(list, intakes, about);
+      if (missing.isEmpty) continue;
+      // "Pill (08:00, 20:00), Vitamin D (09:00)"
+      final byTreatment = <Treatment, List<String>>{};
+      for (final (treatment, dose) in missing) {
+        (byTreatment[treatment] ??= []).add(minutesLabel(treatment.times[dose]));
+      }
+      final what = [
+        for (final e in byTreatment.entries) '${stealth ? e.key.alias : e.key.name} (${e.value.join(', ')})',
+      ].join(', ');
+      // One dose: answered from the notification. Several: in the app.
+      final single = missing.length == 1;
+      await _plugin.zonedSchedule(
+        id: _checkBase + _dayNumber(about) % 10000,
+        scheduledDate: at,
+        title: 'Lubio',
+        body: t.notifYesterdayBody(missing.length, what),
+        payload: single ? _Payload(day, treatmentId: missing.first.$1.id, dose: missing.first.$2).encode() : null,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelReminders,
+            t.notifChannelReminders,
+            icon: icon,
+            category: AndroidNotificationCategory.reminder,
+            visibility: NotificationVisibility.private,
+            actions: single
+                ? [
+                    AndroidNotificationAction(_actionPastTaken, t.notifActionTaken, showsUserInterface: false, cancelNotification: true),
+                    AndroidNotificationAction(_actionPastMissed, t.notTaken, showsUserInterface: false, cancelNotification: true),
+                  ]
+                : null,
+          ),
+        ),
+        androidScheduleMode: mode,
+      );
+    }
+  }
+
+  /// Answer about a past dose: taken (recorded at its planned time, as
+  /// "mark taken on time" in the blister) or not taken.
+  static Future<void> answerPast(String day, String treatmentId, int dose, {required bool taken, IntakeSource source = IntakeSource.app}) async {
+    Treatment? treatment;
+    for (final t in await _store.treatments()) {
+      if (t.id == treatmentId) treatment = t;
+    }
+    if (treatment == null) return;
+    final step = treatment.doseOn(day);
+    await _store.setIntake(
+      IntakeRecord(
+        day: day,
+        takenAt: taken ? plannedAt(treatment, parseDay(day), dose) : DateTime.now(),
+        source: source,
+        treatmentId: treatmentId,
+        status: taken ? IntakeStatus.taken : IntakeStatus.missed,
+        dose: dose,
+        quantity: step.quantity,
+        strength: step.strength,
+      ),
+    );
+    if (supported) await _scheduleChecks();
   }
 
   /// Name, with the quantity / strength when it is not simply one unit.
@@ -416,6 +511,14 @@ class ReminderNotifications {
         );
       case _actionSnooze:
         await _snooze(payload);
+      case _actionPastTaken || _actionPastMissed:
+        await answerPast(
+          payload.day,
+          payload.treatmentId,
+          payload.dose,
+          taken: r.actionId == _actionPastTaken,
+          source: IntakeSource.notification,
+        );
       default:
         break; // Plain tap: the app opens, nothing else to do.
     }
@@ -450,6 +553,7 @@ class ReminderNotifications {
     );
     if (!supported) return;
     await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test, dose: dose));
+    if (!test) await _scheduleChecks();
     if (added && source == IntakeSource.notification) {
       final t = await _texts();
       await _confirm('${test ? '[Test] ' : ''}${t.notifConfirmation(hhmm(now))}');

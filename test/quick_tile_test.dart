@@ -56,4 +56,20 @@ void main() {
     final suspended = daily('s', 8).withSuspension(const Suspension(from: '2026-11-27', to: '2026-11-30'));
     expect(pendingDoseToday([suspended], const [], now), isNull);
   });
+
+  group('next morning question', () {
+    final day = DateTime(2026, 11, 28);
+
+    test('doses without an answer, in order of their time', () {
+      final list = [daily('pill', 20), daily('vit', 9, more: [21])];
+      final missing = unansweredDoses(list, [rec('vit', 0)], day);
+      expect([for (final (t, d) in missing) '${t.id}$d'], ['pill0', 'vit1']);
+    });
+
+    test('"not taken" is an answer; no question without reminders', () {
+      expect(unansweredDoses([daily('x', 8)], [rec('x', 0, status: IntakeStatus.missed)], day), isEmpty);
+      expect(unansweredDoses([daily('x', 8).copyWith(reminders: false)], const [], day), isEmpty);
+      expect(unansweredDoses([daily('p', 8, kind: RhythmKind.prn)], const [], day), isEmpty);
+    });
+  });
 }

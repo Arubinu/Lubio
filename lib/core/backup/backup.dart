@@ -54,7 +54,8 @@ class BackupContent {
   final List<IntakeRecord> intakes;
   final List<JournalEntry> journal;
 
-  /// reminders, reminderMinutes, stealth, theme, accent, supplyAlerts.
+  /// reminders, reminderMinutes, stealth, theme, accent, supplyAlerts,
+  /// yesterdayCheck.
   final Map<String, Object?> settings;
 
   Map<String, Object?> toJson() => {
@@ -85,6 +86,7 @@ class BackupContent {
       'theme': await store.theme(),
       'accent': await store.accent(),
       'supplyAlerts': await store.supplyAlerts(),
+      'yesterdayCheck': await store.yesterdayCheck(),
     },
   );
 
@@ -100,6 +102,7 @@ class BackupContent {
     if (s['theme'] is String) await store.setTheme(s['theme']! as String);
     if (s['accent'] is String) await store.setAccent(s['accent']! as String);
     if (s['supplyAlerts'] is bool) await store.setSupplyAlerts(s['supplyAlerts']! as bool);
+    if (s['yesterdayCheck'] is bool) await store.setYesterdayCheck(s['yesterdayCheck']! as bool);
     await store.setOnboarded(true);
   }
 }

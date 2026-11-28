@@ -566,5 +566,11 @@
   "quickTileHint": "화면 위에서 끌어내리는 패널의 타일로 Lubio를 열지 않고 오늘의 다음 복용을 확인합니다. 여러 치료가 대기 중이면 가장 이른 예정 복용이 먼저입니다.",
   "quickTileAdd": "타일 추가",
   "quickTileManual": "빠른 설정을 열고 연필을 탭한 다음 Lubio 타일을 원하는 위치로 끌어 놓으세요.",
-  "tileNothing": "오늘 확인할 복용이 더 없습니다."
+  "tileNothing": "오늘 확인할 복용이 더 없습니다.",
+  "yesterdayCheckTitle": "다음 날 빠진 복용 여부 묻기",
+  "yesterdayCheckSubtitle": "전날 복용이 확인되지 않았으면: {time}에 알림, 포커스 탭에 배너 표시.",
+  "yesterdayCheckSubtitleWeb": "전날 복용이 확인되지 않았으면 포커스 탭의 배너가 물어봅니다.",
+  "yesterdayBannerTitle": "확인할 어제 복용: {name}",
+  "yesterdayBannerText": "어제 {time} 예정이었습니다. 복용했나요?",
+  "notifYesterdayBody": "{n, plural, =1{어제 복용 미확인: {what}} other{어제 복용 미확인: {what}}}"
 }
