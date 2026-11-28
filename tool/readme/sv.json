@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Påminnelser om p-piller och behandlingar. Tagen ✓, direkt från aviseringen.",
+  "intro": "Lubio påminner dig om ditt p-piller och dina behandlingar. Ett tryck på påminnelsen så är det noterat: Påminnelserna slutar och kartan går vidare. Fri programvara, utan konto, utan server och utan reklam.",
+  "h_features": "Funktioner",
+  "reminders_more": "”Tagen ✓” och ”+15 min” direkt i aviseringen, även när appen är stängd.",
+  "f_pack": "En digital tvilling av din karta; tryck på en tidigare dag för att rätta en tid eller markera en glömd dos.",
+  "f_treatments": "21/7, 24/4, kontinuerligt, var N:e dag, valda dagar eller vid behov; flera doser per dag, flera personer.",
+  "f_journal": "Daterade anteckningar och symtom, regelbundenhet över 30 eller 90 dagar, en PDF-sammanfattning till ett besök. Lubio tolkar dem aldrig.",
+  "f_privacy": "Allt krypterat på enheten, lås med fingeravtryck eller kod, diskret ikon och namn, säkerhetskopia i en fil krypterad med din kod.",
+  "f_look": "Ljust eller mörkt tema, accentfärg, widget på startskärmen, ruta i snabbinställningarna.",
+  "h_install": "Installera",
+  "pc": "dator",
+  "i_android": "Ladda ner APK:n från den [senaste versionen](../../releases/latest) (`arm64-v8a` passar de flesta telefoner) eller följ versionerna med [Obtainium](https://obtainium.imranr.dev). Påminnelserna ringer även när appen är stängd.",
+  "i_web": "Öppna [webbappen]({webapp}) och lägg till den på startskärmen. Den fungerar offline; dess påminnelser ringer bara medan den är öppen.",
+  "h_data": "Dina data stannar hos dig",
+  "privacy_text": "Inget konto, ingen server, ingen statistik, ingen reklam. Android-appen har inte ens internetbehörighet, och webbappen skickar inga förfrågningar till Google eller någon annan. Detaljerna finns i [SECURITY.md](SECURITY.md) (på engelska).",
+  "h_contrib": "Bidra",
+  "contrib": "Kod, översättningar och idéer är välkomna: Börja med [CONTRIBUTING.md](CONTRIBUTING.md). Utvecklardokumentationen finns i [docs/](docs/), på engelska.",
+  "h_license": "Licens",
+  "license": "[GPL-3.0-or-later](LICENSE): fri att använda, studera, dela och förbättra.",
+  "name_note": "*Lubio* är ett anagram av *oubli*, franska för ”glömska”."
+}

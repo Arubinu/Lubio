@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Mementouri pentru pilulă și tratamente. Luată ✓, direct din notificare.",
+  "intro": "Lubio îți amintește de pilulă și de tratamente. O atingere pe memento și e notat: reamintirile se opresc, blisterul avansează. Software liber, fără cont, fără server și fără reclame.",
+  "h_features": "Funcții",
+  "reminders_more": "„Luată ✓” și „+15 min” direct pe notificare, chiar și cu aplicația închisă.",
+  "f_pack": "Un geamăn digital al blisterului tău; atinge o zi trecută pentru a corecta ora sau a marca o doză uitată.",
+  "f_treatments": "21/7, 24/4, continuu, la fiecare N zile, zile alese sau la nevoie; mai multe doze pe zi, mai multe persoane.",
+  "f_journal": "Note și simptome datate, regularitate pe 30 sau 90 de zile, un rezumat PDF pentru o programare. Lubio nu le interpretează niciodată.",
+  "f_privacy": "Totul criptat pe dispozitiv, blocare cu amprentă sau cod, pictogramă și nume discrete, copie de rezervă într-un fișier criptat cu codul tău.",
+  "f_look": "Temă deschisă sau întunecată, culoare de accent, widget pe ecranul de pornire, dală în setările rapide.",
+  "h_install": "Instalare",
+  "pc": "computer",
+  "i_android": "Descarcă APK-ul din [cea mai recentă versiune](../../releases/latest) (`arm64-v8a` se potrivește majorității telefoanelor) sau urmărește versiunile cu [Obtainium](https://obtainium.imranr.dev). Mementourile sună chiar și cu aplicația închisă.",
+  "i_web": "Deschide [versiunea web]({webapp}), apoi adaug-o pe ecranul de pornire. Funcționează offline; mementourile ei sună doar cât timp este deschisă.",
+  "h_data": "Datele tale rămân la tine",
+  "privacy_text": "Fără cont, fără server, fără statistici, fără reclame. Aplicația Android nu are nici măcar permisiunea de Internet, iar versiunea web nu trimite nicio cerere către Google sau altcineva. Detaliile sunt în [SECURITY.md](SECURITY.md) (în engleză).",
+  "h_contrib": "Contribuie",
+  "contrib": "Codul, traducerile și ideile sunt binevenite: începe cu [CONTRIBUTING.md](CONTRIBUTING.md). Documentația pentru dezvoltatori este în [docs/](docs/), în engleză.",
+  "h_license": "Licență",
+  "license": "[GPL-3.0-or-later](LICENSE): liber de folosit, studiat, distribuit și îmbunătățit.",
+  "name_note": "*Lubio* este o anagramă a lui *oubli*, „uitare” în franceză."
+}

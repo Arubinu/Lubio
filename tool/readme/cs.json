@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Připomínky pilulky a léčby. Užito ✓, přímo z oznámení.",
+  "intro": "Lubio ti připomene pilulku a léčbu. Jedno klepnutí na připomínku a je to zapsané: opakované připomínky skončí, blistr se posune. Svobodný software bez účtu, bez serveru a bez reklam.",
+  "h_features": "Funkce",
+  "reminders_more": "„Užito ✓“ a „+15 min“ přímo v oznámení, i když je aplikace zavřená.",
+  "f_pack": "Digitální dvojče tvého blistru; klepnutím na minulý den opravíš čas nebo označíš vynechanou dávku.",
+  "f_treatments": "21/7, 24/4, nepřetržitě, každý N-tý den, ve vybrané dny nebo podle potřeby; více dávek denně, více osob.",
+  "f_journal": "Datované poznámky a příznaky, pravidelnost za 30 nebo 90 dní, souhrn v PDF na návštěvu lékaře. Lubio je nikdy nevykládá.",
+  "f_privacy": "Vše šifrované v zařízení, zámek otiskem prstu nebo kódem, nenápadná ikona a název, záloha v souboru šifrovaném tvým kódem.",
+  "f_look": "Světlý nebo tmavý motiv, barva zvýraznění, widget na plochu, dlaždice rychlého nastavení.",
+  "h_install": "Instalace",
+  "pc": "počítač",
+  "i_android": "Stáhni APK z [nejnovější verze](../../releases/latest) (`arm64-v8a` se hodí pro většinu telefonů) nebo sleduj verze přes [Obtainium](https://obtainium.imranr.dev). Připomínky zvoní, i když je aplikace zavřená.",
+  "i_web": "Otevři [webovou aplikaci]({webapp}) a přidej ji na plochu. Funguje offline; její připomínky zvoní, jen když je otevřená.",
+  "h_data": "Tvá data zůstávají u tebe",
+  "privacy_text": "Žádný účet, žádný server, žádné statistiky, žádné reklamy. Aplikace pro Android nemá ani oprávnění k internetu a webová aplikace neposílá žádné požadavky Googlu ani nikomu jinému. Podrobnosti jsou v [SECURITY.md](SECURITY.md) (anglicky).",
+  "h_contrib": "Přispívání",
+  "contrib": "Kód, překlady i nápady jsou vítány: začni souborem [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentace pro vývojáře je v [docs/](docs/), anglicky.",
+  "h_license": "Licence",
+  "license": "[GPL-3.0-or-later](LICENSE): svobodně používej, zkoumej, sdílej a vylepšuj.",
+  "name_note": "*Lubio* je přesmyčka slova *oubli*, francouzsky „zapomnění“."
+}

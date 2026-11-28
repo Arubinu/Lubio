@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Erinnerungen an Pille und Medikamente. Genommen ✓, direkt aus der Benachrichtigung.",
+  "intro": "Lubio erinnert dich an deine Pille und deine Medikamente. Ein Tipp auf die Erinnerung und es ist notiert: Die Nachfragen hören auf, der Blister rückt weiter. Freie Software, ohne Konto, ohne Server und ohne Werbung.",
+  "h_features": "Funktionen",
+  "reminders_more": "„Genommen ✓“ und „+15 Min.“ direkt in der Benachrichtigung, auch bei geschlossener App.",
+  "f_pack": "Ein digitaler Zwilling deines Blisters; tippe auf einen vergangenen Tag, um eine Uhrzeit zu korrigieren oder eine vergessene Einnahme einzutragen.",
+  "f_treatments": "21/7, 24/4, durchgehend, alle N Tage, gewählte Tage oder bei Bedarf; mehrere Einnahmen pro Tag, mehrere Personen.",
+  "f_journal": "Datierte Notizen und Symptome, Regelmäßigkeit über 30 oder 90 Tage, eine PDF-Zusammenfassung für einen Termin. Lubio deutet sie nie.",
+  "f_privacy": "Alles verschlüsselt auf dem Gerät, Sperre per Fingerabdruck oder Code, unauffälliges Symbol und unauffälliger Name, Sicherung in einer mit deinem Code verschlüsselten Datei.",
+  "f_look": "Helles oder dunkles Design, Akzentfarbe, Startbildschirm-Widget, Schnelleinstellungs-Kachel.",
+  "h_install": "Installieren",
+  "pc": "Computer",
+  "i_android": "Lade die APK aus der [neuesten Version](../../releases/latest) herunter (`arm64-v8a` passt für die meisten Handys) oder folge den Versionen mit [Obtainium](https://obtainium.imranr.dev). Die Erinnerungen klingeln auch bei geschlossener App.",
+  "i_web": "Öffne die [Web-App]({webapp}) und füge sie dann zum Startbildschirm hinzu. Sie funktioniert offline; ihre Erinnerungen klingeln nur, solange sie geöffnet ist.",
+  "h_data": "Deine Daten bleiben bei dir",
+  "privacy_text": "Kein Konto, kein Server, keine Statistiken, keine Werbung. Die Android-App hat nicht einmal die Internet-Berechtigung, und die Web-App sendet keine Anfrage an Google oder sonst jemanden. Details stehen in [SECURITY.md](SECURITY.md) (auf Englisch).",
+  "h_contrib": "Mitmachen",
+  "contrib": "Code, Übersetzungen und Ideen sind willkommen: Fang mit [CONTRIBUTING.md](CONTRIBUTING.md) an. Die Entwicklerdokumentation liegt in [docs/](docs/), auf Englisch.",
+  "h_license": "Lizenz",
+  "license": "[GPL-3.0-or-later](LICENSE): frei zu nutzen, zu untersuchen, zu teilen und zu verbessern.",
+  "name_note": "*Lubio* ist ein Anagramm von *oubli*, französisch für „Vergessen“."
+}

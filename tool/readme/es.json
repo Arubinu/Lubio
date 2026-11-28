@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Recordatorios de píldora y tratamientos. Tomada ✓, desde la notificación.",
+  "intro": "Lubio te recuerda tu píldora y tus tratamientos. Un toque en el recordatorio y queda anotado: los avisos se detienen y el blíster avanza. Software libre, sin cuenta, sin servidor y sin publicidad.",
+  "h_features": "Funciones",
+  "reminders_more": "«Tomada ✓» y «+15 min» directamente en la notificación, incluso con la app cerrada.",
+  "f_pack": "Un gemelo digital de tu blíster; toca un día pasado para corregir la hora o marcar un olvido.",
+  "f_treatments": "21/7, 24/4, continuo, cada N días, días elegidos o a demanda; varias tomas al día, varias personas.",
+  "f_journal": "Notas y síntomas fechados, regularidad en 30 o 90 días, un resumen en PDF para una cita. Lubio nunca los interpreta.",
+  "f_privacy": "Todo cifrado en el dispositivo, bloqueo con huella o código, icono y nombre discretos, copia de seguridad en un archivo cifrado con tu código.",
+  "f_look": "Tema claro u oscuro, color de acento, widget de pantalla de inicio, mosaico de ajustes rápidos.",
+  "h_install": "Instalar",
+  "pc": "ordenador",
+  "i_android": "Descarga el APK de la [última versión](../../releases/latest) (`arm64-v8a` sirve para la mayoría de los teléfonos) o sigue las versiones con [Obtainium](https://obtainium.imranr.dev). Los recordatorios suenan incluso con la app cerrada.",
+  "i_web": "Abre la [versión web]({webapp}) y añádela a la pantalla de inicio. Funciona sin conexión; sus recordatorios solo suenan mientras está abierta.",
+  "h_data": "Tus datos se quedan contigo",
+  "privacy_text": "Sin cuenta, sin servidor, sin estadísticas, sin publicidad. La app de Android ni siquiera tiene el permiso de Internet, y la versión web no envía ninguna petición a Google ni a nadie. Los detalles están en [SECURITY.md](SECURITY.md) (en inglés).",
+  "h_contrib": "Contribuir",
+  "contrib": "El código, las traducciones y las ideas son bienvenidos: empieza por [CONTRIBUTING.md](CONTRIBUTING.md). La documentación para desarrolladores está en [docs/](docs/), en inglés.",
+  "h_license": "Licencia",
+  "license": "[GPL-3.0-or-later](LICENSE): libre para usar, estudiar, compartir y mejorar.",
+  "name_note": "*Lubio* es un anagrama de *oubli*, «olvido» en francés."
+}

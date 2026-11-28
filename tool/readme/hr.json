@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Podsjetnici za pilulu i terapije. Uzeto ✓, izravno iz obavijesti.",
+  "intro": "Lubio te podsjeća na pilulu i terapije. Jedan dodir na podsjetnik i zabilježeno je: ponovljeni podsjetnici prestaju, blister ide dalje. Slobodni softver, bez računa, bez poslužitelja i bez oglasa.",
+  "h_features": "Značajke",
+  "reminders_more": "„Uzeto ✓” i „+15 min” izravno na obavijesti, čak i kad je aplikacija zatvorena.",
+  "f_pack": "Digitalni blizanac tvog blistera; dodirni prošli dan da ispraviš vrijeme ili označiš propuštenu dozu.",
+  "f_treatments": "21/7, 24/4, neprekidno, svakih N dana, odabrani dani ili po potrebi; više doza dnevno, više osoba.",
+  "f_journal": "Datirane bilješke i simptomi, redovitost kroz 30 ili 90 dana, PDF sažetak za pregled. Lubio ih nikad ne tumači.",
+  "f_privacy": "Sve šifrirano na uređaju, zaključavanje otiskom prsta ili kodom, diskretna ikona i naziv, sigurnosna kopija u datoteci šifriranoj tvojim kodom.",
+  "f_look": "Svijetla ili tamna tema, boja naglaska, widget početnog zaslona, pločica brzih postavki.",
+  "h_install": "Instalacija",
+  "pc": "računalo",
+  "i_android": "Preuzmi APK iz [najnovije verzije](../../releases/latest) (`arm64-v8a` odgovara većini telefona) ili prati verzije s [Obtainium](https://obtainium.imranr.dev). Podsjetnici zvone čak i kad je aplikacija zatvorena.",
+  "i_web": "Otvori [web-aplikaciju]({webapp}) pa je dodaj na početni zaslon. Radi izvanmrežno; njezini podsjetnici zvone samo dok je otvorena.",
+  "h_data": "Tvoji podaci ostaju kod tebe",
+  "privacy_text": "Bez računa, bez poslužitelja, bez statistike, bez oglasa. Android aplikacija nema čak ni dopuštenje za internet, a web-aplikacija ne šalje nikakve zahtjeve Googleu ni bilo kome drugome. Pojedinosti su u [SECURITY.md](SECURITY.md) (na engleskom).",
+  "h_contrib": "Doprinos",
+  "contrib": "Kod, prijevodi i ideje su dobrodošli: počni s [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentacija za programere nalazi se u [docs/](docs/), na engleskom.",
+  "h_license": "Licenca",
+  "license": "[GPL-3.0-or-later](LICENSE): slobodno za korištenje, proučavanje, dijeljenje i poboljšavanje.",
+  "name_note": "*Lubio* je anagram riječi *oubli*, što na francuskom znači „zaborav”."
+}

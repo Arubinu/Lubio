@@ -1,0 +1,23 @@
+{
+  "colon": "：",
+  "tagline": "避孕药与用药提醒。在通知里直接点「已服用 ✓」。",
+  "intro": "Lubio 提醒你按时服用避孕药和其他药物。在提醒上点一下就记好了：后续提醒停止，药板前进一格。自由软件，无需账号，没有服务器，也没有广告。",
+  "h_features": "功能",
+  "reminders_more": "通知上直接有「已服用 ✓」和「+15 分钟」，即使应用已关闭也能用。",
+  "f_pack": "药板的数字孪生；点按过去的某一天即可更正时间或标记漏服。",
+  "f_treatments": "21/7、24/4、连续、每 N 天、指定日期或按需；每天多次服用，多人使用。",
+  "f_journal": "带日期的笔记和症状，30 天或 90 天的规律性，就诊用的 PDF 摘要。Lubio 从不解读这些内容。",
+  "f_privacy": "所有数据在设备上加密，指纹或密码锁定，低调的图标和名称，用你的密码加密的备份文件。",
+  "f_look": "浅色或深色主题、强调色、主屏幕小部件、快捷设置图块。",
+  "h_install": "安装",
+  "pc": "电脑",
+  "i_android": "从[最新版本](../../releases/latest)下载 APK（大多数手机适用 `arm64-v8a`），或使用 [Obtainium](https://obtainium.imranr.dev) 跟踪版本更新。即使应用已关闭，提醒也会响起。",
+  "i_web": "打开[网页版]({webapp})，然后添加到主屏幕。它可离线使用；只有在打开时提醒才会响起。",
+  "h_data": "你的数据只属于你",
+  "privacy_text": "没有账号，没有服务器，没有统计，没有广告。Android 应用甚至没有联网权限，网页版也不会向 Google 或任何人发送请求。详情见 [SECURITY.md](SECURITY.md)（英文）。",
+  "h_contrib": "参与贡献",
+  "contrib": "欢迎贡献代码、翻译和想法：请从 [CONTRIBUTING.md](CONTRIBUTING.md) 开始。开发者文档位于 [docs/](docs/)（英文）。",
+  "h_license": "许可证",
+  "license": "[GPL-3.0-or-later](LICENSE)：可自由使用、研究、分享和改进。",
+  "name_note": "*Lubio* 是法语 *oubli*（「遗忘」）的变位词。"
+}

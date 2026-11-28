@@ -1,0 +1,23 @@
+{
+  "colon": " : ",
+  "tagline": "Rappels de pilule et de traitements. Pris ✓, depuis la notification.",
+  "intro": "Lubio vous rappelle votre pilule et vos traitements. Un geste sur le rappel et c'est noté : les relances s'arrêtent, la plaquette avance. Logiciel libre, sans compte, sans serveur et sans publicité.",
+  "h_features": "Fonctionnalités",
+  "reminders_more": "« Pris ✓ » et « +15 min » directement sur la notification, même app fermée.",
+  "f_pack": "le jumeau numérique de votre plaquette ; un appui sur un jour passé corrige l'heure ou signale un oubli.",
+  "f_treatments": "21/7, 24/4, continu, un jour sur N, jours choisis ou à la demande ; plusieurs prises par jour, plusieurs personnes.",
+  "f_journal": "notes et ressentis datés, régularité sur 30 ou 90 jours, synthèse PDF pour un rendez-vous. Lubio ne les interprète jamais.",
+  "f_privacy": "tout est chiffré sur l'appareil, verrouillage par empreinte ou code, icône et nom discrets, sauvegarde dans un fichier chiffré par votre code.",
+  "f_look": "thème clair ou sombre, couleur d'accent, widget d'écran d'accueil, tuile des réglages rapides.",
+  "h_install": "Installer",
+  "pc": "ordinateur",
+  "i_android": "téléchargez l'APK de la [dernière version](../../releases/latest) (`arm64-v8a` convient à la plupart des téléphones), ou suivez les versions avec [Obtainium](https://obtainium.imranr.dev). Les rappels sonnent même app fermée.",
+  "i_web": "ouvrez la [version web]({webapp}), puis ajoutez-la à l'écran d'accueil. Elle fonctionne hors ligne ; ses rappels ne sonnent que lorsqu'elle est ouverte.",
+  "h_data": "Vos données restent chez vous",
+  "privacy_text": "Pas de compte, pas de serveur, pas de statistiques, pas de publicité. L'app Android n'a même pas la permission d'accès à Internet, et la version web n'envoie aucune requête à Google ni à personne d'autre. Les détails sont dans [SECURITY.md](SECURITY.md) (en anglais).",
+  "h_contrib": "Contribuer",
+  "contrib": "Code, traductions et idées sont les bienvenus : commencez par [CONTRIBUTING.md](CONTRIBUTING.md). La documentation pour les développeurs est dans [docs/](docs/), en anglais.",
+  "h_license": "Licence",
+  "license": "[GPL-3.0-or-later](LICENSE) : libre d'utiliser, d'étudier, de partager et d'améliorer.",
+  "name_note": "*Lubio* est l'anagramme d'« oubli »."
+}

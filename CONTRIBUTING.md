@@ -1,42 +1,48 @@
-# Contribuer à Lubio
+# Contributing to Lubio
 
-Merci de votre intérêt ! Quelques règles s'appliquent à toutes les contributions (code, traductions, textes, site).
+Thank you for your interest! A few rules apply to every contribution: code, translations, texts, site. How to build and test is in [docs/development.md](docs/development.md).
 
-## 1. Aucune directive médicale (règle absolue)
+## 1. No medical directions (absolute rule)
 
-Lubio est un outil de **rappel et de journal**, pas un dispositif médical. Ni l'application, ni les notifications, ni le site ne doivent :
+Lubio is a **reminder and journal** tool, not a medical device. Neither the app, nor the notifications, nor the site may:
 
-- dire à l'utilisateur quoi faire (« prenez-la maintenant », « utilisez un préservatif pendant 7 jours »…) ;
-- évaluer une protection ou un risque (« vous êtes protégée », « risque de grossesse ») ;
-- coder une règle médicale (fenêtres de 3 h / 12 h, conduite à tenir après un oubli…).
+- tell the user what to do ("take it now", "use a condom for 7 days"…);
+- assess a protection or a risk ("you are protected", "risk of pregnancy");
+- encode a medical rule (3 h / 12 h windows, what to do after a missed pill…).
 
-Ce qui est permis :
+What is allowed:
 
-- des **faits** : heure prévue, heure réelle, retard, position dans la plaquette ;
-- des **renvois** : notice du médicament, liens vers des sites officiels d'information, contact du pharmacien ou du médecin ;
-- l'avertissement « Lubio ne fournit pas d'avis médical ».
+- **facts**: planned time, actual time, delay, position in the pack;
+- **pointers**: the medicine's leaflet, links to official information sites, the pharmacist or doctor;
+- the warning "Lubio gives no medical advice".
 
-Une contribution qui enfreint cette règle sera refusée, même si son contenu est médicalement exact.
+A contribution that breaks this rule is refused, even if its content is medically accurate.
 
-## 2. Vie privée
+## 2. Privacy
 
-- Aucune donnée ne quitte l'appareil sans action explicite de l'utilisateur.
-- Aucun SDK publicitaire, de suivi ou d'analytics tiers.
-- Aucune dépendance propriétaire (Firebase, Google Play Services…) : l'app doit pouvoir être publiée sur F-Droid.
+- No data leaves the device without an explicit action of the user.
+- No advertising, tracking or third-party analytics SDK.
+- No proprietary dependency (Firebase, Google Play Services…): the app must be publishable on F-Droid.
+- The Android app has no Internet permission; keep it that way.
 
-## 3. Licence
+## 3. License
 
-- Le projet est sous **GPL-3.0-or-later**. En contribuant, vous acceptez que votre contribution soit publiée sous cette licence.
-- Chaque nouveau fichier source commence par `// SPDX-License-Identifier: GPL-3.0-or-later`.
-- Les dépendances ajoutées doivent avoir une licence compatible : MIT, BSD, Apache-2.0, LGPL, MPL-2.0 ou GPL.
+- The project is under **GPL-3.0-or-later**. By contributing, you agree that your contribution is published under this license.
+- Every new source file starts with `// SPDX-License-Identifier: GPL-3.0-or-later`.
+- Added dependencies must have a compatible license: MIT, BSD, Apache-2.0, LGPL, MPL-2.0 or GPL.
 
 ## 4. Code
 
-- Les commandes Flutter passent par `./tool/flutter.sh` (ou `.\tool\flutter.ps1`), voir le [README](README.md).
-- Avant une pull request : `./tool/flutter.sh analyze` et `./tool/flutter.sh test` passent sans erreur.
-- Toute logique de planification (horaires, cycles, fuseaux, changement d'heure) doit être couverte par des tests unitaires.
-- Les textes affichés passeront par les fichiers de traduction (ARB) dès que l'internationalisation sera en place ; ne pas coder de texte en dur dans les nouveaux écrans.
+- Flutter commands go through `./tool/flutter.sh` (or `.\tool\flutter.ps1`), see [docs/development.md](docs/development.md).
+- Before a pull request, `./tool/flutter.sh analyze` and `./tool/flutter.sh test` pass with no error.
+- Any scheduling logic (times, cycles, time zones, daylight saving time) is covered by unit tests.
+- Displayed texts go through the translation files (ARB): no hard-coded text in screens.
+- Code, comments, commit messages and documentation are in English.
 
-## 5. Traductions
+## 5. Translations
 
-Les traductions sont bienvenues. Les termes doivent rester neutres et informatifs (voir la règle 1).
+Translations are welcome: see [Translations](docs/development.md#translations). Terms stay neutral and factual (see rule 1).
+
+## 6. Security
+
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.

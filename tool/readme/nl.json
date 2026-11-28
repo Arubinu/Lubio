@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Herinneringen voor pil en behandelingen. Genomen ✓, direct vanuit de melding.",
+  "intro": "Lubio herinnert je aan je pil en je behandelingen. Eén tik op de herinnering en het is genoteerd: de herhalingen stoppen, de strip schuift door. Vrije software, zonder account, zonder server en zonder advertenties.",
+  "h_features": "Functies",
+  "reminders_more": "‘Genomen ✓’ en ‘+15 min’ direct in de melding, ook als de app gesloten is.",
+  "f_pack": "Een digitale tweeling van je strip; tik op een eerdere dag om een tijd te corrigeren of een vergeten inname aan te geven.",
+  "f_treatments": "21/7, 24/4, doorlopend, om de N dagen, gekozen dagen of naar behoefte; meerdere innames per dag, meerdere personen.",
+  "f_journal": "Gedateerde notities en klachten, regelmaat over 30 of 90 dagen, een PDF-overzicht voor een afspraak. Lubio interpreteert ze nooit.",
+  "f_privacy": "Alles versleuteld op het apparaat, vergrendeling met vingerafdruk of code, onopvallend pictogram en naam, back-up in een bestand versleuteld met jouw code.",
+  "f_look": "Licht of donker thema, accentkleur, widget voor het startscherm, tegel voor snelle instellingen.",
+  "h_install": "Installeren",
+  "pc": "computer",
+  "i_android": "Download de APK van de [nieuwste versie](../../releases/latest) (`arm64-v8a` past bij de meeste telefoons) of volg de versies met [Obtainium](https://obtainium.imranr.dev). Herinneringen gaan af, ook als de app gesloten is.",
+  "i_web": "Open de [webapp]({webapp}) en zet hem op het startscherm. Hij werkt offline; zijn herinneringen gaan alleen af terwijl hij open is.",
+  "h_data": "Je gegevens blijven bij jou",
+  "privacy_text": "Geen account, geen server, geen statistieken, geen advertenties. De Android-app heeft zelfs geen internettoestemming, en de webapp stuurt geen verzoek naar Google of wie dan ook. Details staan in [SECURITY.md](SECURITY.md) (in het Engels).",
+  "h_contrib": "Bijdragen",
+  "contrib": "Code, vertalingen en ideeën zijn welkom: begin bij [CONTRIBUTING.md](CONTRIBUTING.md). De documentatie voor ontwikkelaars staat in [docs/](docs/), in het Engels.",
+  "h_license": "Licentie",
+  "license": "[GPL-3.0-or-later](LICENSE): vrij om te gebruiken, te bestuderen, te delen en te verbeteren.",
+  "name_note": "*Lubio* is een anagram van *oubli*, Frans voor ‘vergeten’."
+}

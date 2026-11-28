@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Nhắc uống thuốc tránh thai và thuốc điều trị. Đã uống ✓, ngay từ thông báo.",
+  "intro": "Lubio nhắc bạn uống thuốc và theo dõi việc điều trị. Một chạm vào lời nhắc là đã ghi lại: các lần nhắc lại dừng, vỉ thuốc tiến lên. Phần mềm tự do, không tài khoản, không máy chủ và không quảng cáo.",
+  "h_features": "Tính năng",
+  "reminders_more": "“Đã uống ✓” và “+15 phút” ngay trên thông báo, kể cả khi ứng dụng đã đóng.",
+  "f_pack": "Bản sao số của vỉ thuốc; chạm vào một ngày đã qua để sửa giờ hoặc đánh dấu liều bị quên.",
+  "f_treatments": "21/7, 24/4, liên tục, mỗi N ngày, ngày tự chọn hoặc khi cần; nhiều liều mỗi ngày, nhiều người.",
+  "f_journal": "Ghi chú và triệu chứng có ngày, mức đều đặn trong 30 hoặc 90 ngày, bản tóm tắt PDF cho buổi khám. Lubio không bao giờ diễn giải chúng.",
+  "f_privacy": "Mọi thứ được mã hóa trên thiết bị, khóa bằng vân tay hoặc mã, biểu tượng và tên kín đáo, sao lưu vào tệp được mã hóa bằng mã của bạn.",
+  "f_look": "Giao diện sáng hoặc tối, màu nhấn, tiện ích màn hình chính, ô cài đặt nhanh.",
+  "h_install": "Cài đặt",
+  "pc": "máy tính",
+  "i_android": "Tải APK từ [bản phát hành mới nhất](../../releases/latest) (`arm64-v8a` hợp với hầu hết điện thoại), hoặc theo dõi các bản phát hành bằng [Obtainium](https://obtainium.imranr.dev). Lời nhắc vẫn đổ chuông kể cả khi ứng dụng đã đóng.",
+  "i_web": "Mở [ứng dụng web]({webapp}), rồi thêm vào màn hình chính. Ứng dụng hoạt động ngoại tuyến; lời nhắc chỉ đổ chuông khi ứng dụng đang mở.",
+  "h_data": "Dữ liệu của bạn ở lại với bạn",
+  "privacy_text": "Không tài khoản, không máy chủ, không thống kê, không quảng cáo. Ứng dụng Android thậm chí không có quyền truy cập Internet, và ứng dụng web không gửi yêu cầu nào tới Google hay bất kỳ ai. Chi tiết có trong [SECURITY.md](SECURITY.md) (bằng tiếng Anh).",
+  "h_contrib": "Đóng góp",
+  "contrib": "Mã nguồn, bản dịch và ý tưởng đều được chào đón: hãy bắt đầu với [CONTRIBUTING.md](CONTRIBUTING.md). Tài liệu cho nhà phát triển nằm trong [docs/](docs/), bằng tiếng Anh.",
+  "h_license": "Giấy phép",
+  "license": "[GPL-3.0-or-later](LICENSE): tự do sử dụng, nghiên cứu, chia sẻ và cải tiến.",
+  "name_note": "*Lubio* là phép đảo chữ của *oubli*, tiếng Pháp nghĩa là “sự lãng quên”."
+}

@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Atgādinājumi par tabletēm un ārstēšanu. Iedzerts ✓, tieši no paziņojuma.",
+  "intro": "Lubio atgādina par tavām tabletēm un ārstēšanu. Viens pieskāriens atgādinājumam, un tas ir pierakstīts: atkārtojumi apstājas, blisteris virzās tālāk. Brīva programmatūra bez konta, bez servera un bez reklāmām.",
+  "h_features": "Funkcijas",
+  "reminders_more": "“Iedzerts ✓” un “+15 min” tieši paziņojumā, pat ja lietotne ir aizvērta.",
+  "f_pack": "Tava blistera digitālais dvīnis; pieskaries pagājušai dienai, lai labotu laiku vai atzīmētu aizmirstu devu.",
+  "f_treatments": "21/7, 24/4, nepārtraukti, ik pēc N dienām, izvēlētās dienās vai pēc vajadzības; vairākas devas dienā, vairākas personas.",
+  "f_journal": "Datētas piezīmes un simptomi, regularitāte 30 vai 90 dienās, PDF kopsavilkums vizītei. Lubio tās nekad neinterpretē.",
+  "f_privacy": "Viss šifrēts ierīcē, bloķēšana ar pirkstu nospiedumu vai kodu, neuzkrītoša ikona un nosaukums, dublējums failā, kas šifrēts ar tavu kodu.",
+  "f_look": "Gaišs vai tumšs motīvs, akcenta krāsa, sākuma ekrāna logrīks, ātro iestatījumu flīze.",
+  "h_install": "Instalēšana",
+  "pc": "dators",
+  "i_android": "Lejupielādē APK no [jaunākās versijas](../../releases/latest) (`arm64-v8a` der lielākajai daļai tālruņu) vai seko versijām ar [Obtainium](https://obtainium.imranr.dev). Atgādinājumi skan pat tad, ja lietotne ir aizvērta.",
+  "i_web": "Atver [tīmekļa lietotni]({webapp}) un pievieno to sākuma ekrānam. Tā darbojas bezsaistē; tās atgādinājumi skan tikai tad, kad tā ir atvērta.",
+  "h_data": "Tavi dati paliek pie tevis",
+  "privacy_text": "Nav konta, nav servera, nav statistikas, nav reklāmu. Android lietotnei nav pat interneta atļaujas, un tīmekļa lietotne nesūta pieprasījumus ne Google, ne kādam citam. Sīkāk – [SECURITY.md](SECURITY.md) (angļu valodā).",
+  "h_contrib": "Iesaisties",
+  "contrib": "Kods, tulkojumi un idejas ir gaidīti: sāc ar [CONTRIBUTING.md](CONTRIBUTING.md). Izstrādātāju dokumentācija ir [docs/](docs/), angļu valodā.",
+  "h_license": "Licence",
+  "license": "[GPL-3.0-or-later](LICENSE): brīvi lietojama, pētāma, kopīgojama un uzlabojama.",
+  "name_note": "*Lubio* ir vārda *oubli* anagramma; franciski tas nozīmē “aizmirstība”."
+}

@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Emlékeztetők a tablettára és a kezelésekre. Bevéve ✓, egyenesen az értesítésből.",
+  "intro": "A Lubio emlékeztet a tablettádra és a kezeléseidre. Egy koppintás az emlékeztetőre, és rögzítve: az ismétlések leállnak, a levél továbblép. Szabad szoftver, fiók, szerver és reklám nélkül.",
+  "h_features": "Funkciók",
+  "reminders_more": "„Bevéve ✓” és „+15 perc” közvetlenül az értesítésen, akkor is, ha az alkalmazás be van zárva.",
+  "f_pack": "A tablettás leveled digitális ikertestvére; koppints egy elmúlt napra az időpont javításához vagy egy kihagyott adag jelöléséhez.",
+  "f_treatments": "21/7, 24/4, folyamatos, N naponta, kiválasztott napokon vagy szükség szerint; napi több adag, több személy.",
+  "f_journal": "Dátumozott jegyzetek és tünetek, rendszeresség 30 vagy 90 napra, PDF-összefoglaló egy vizsgálathoz. A Lubio soha nem értelmezi őket.",
+  "f_privacy": "Minden titkosítva az eszközön, zárolás ujjlenyomattal vagy kóddal, diszkrét ikon és név, biztonsági mentés a kódoddal titkosított fájlba.",
+  "f_look": "Világos vagy sötét téma, kiemelőszín, kezdőképernyő-widget, gyorsbeállítás-csempe.",
+  "h_install": "Telepítés",
+  "pc": "számítógép",
+  "i_android": "Töltsd le az APK-t a [legújabb verzióból](../../releases/latest) (az `arm64-v8a` a legtöbb telefonhoz jó), vagy kövesd a verziókat az [Obtainium](https://obtainium.imranr.dev) segítségével. Az emlékeztetők akkor is szólnak, ha az alkalmazás be van zárva.",
+  "i_web": "Nyisd meg a [webalkalmazást]({webapp}), majd add hozzá a kezdőképernyőhöz. Offline is működik; az emlékeztetői csak akkor szólnak, amikor nyitva van.",
+  "h_data": "Az adataid nálad maradnak",
+  "privacy_text": "Nincs fiók, nincs szerver, nincs statisztika, nincs reklám. Az Android-alkalmazásnak még internetengedélye sincs, a webalkalmazás pedig semmilyen kérést nem küld a Google-nak vagy bárki másnak. A részletek a [SECURITY.md](SECURITY.md) fájlban (angolul).",
+  "h_contrib": "Közreműködés",
+  "contrib": "Kódot, fordítást és ötleteket is szívesen fogadunk: kezdd a [CONTRIBUTING.md](CONTRIBUTING.md) fájllal. A fejlesztői dokumentáció a [docs/](docs/) mappában van, angolul.",
+  "h_license": "Licenc",
+  "license": "[GPL-3.0-or-later](LICENSE): szabadon használható, tanulmányozható, megosztható és fejleszthető.",
+  "name_note": "A *Lubio* az *oubli* anagrammája, ami franciául felejtést jelent."
+}

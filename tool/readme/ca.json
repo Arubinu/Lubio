@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Recordatoris de píndola i tractaments. Presa ✓, des de la notificació.",
+  "intro": "Lubio et recorda la píndola i els tractaments. Un toc al recordatori i queda anotat: els avisos s'aturen i el blíster avança. Programari lliure, sense compte, sense servidor i sense publicitat.",
+  "h_features": "Funcions",
+  "reminders_more": "«Presa ✓» i «+15 min» directament a la notificació, fins i tot amb l'app tancada.",
+  "f_pack": "Un bessó digital del teu blíster; toca un dia passat per corregir l'hora o marcar un oblit.",
+  "f_treatments": "21/7, 24/4, continu, cada N dies, dies triats o a demanda; diverses preses al dia, diverses persones.",
+  "f_journal": "Notes i símptomes datats, regularitat en 30 o 90 dies, un resum en PDF per a una visita. Lubio no els interpreta mai.",
+  "f_privacy": "Tot xifrat al dispositiu, bloqueig amb empremta o codi, icona i nom discrets, còpia de seguretat en un fitxer xifrat amb el teu codi.",
+  "f_look": "Tema clar o fosc, color d'accent, giny de la pantalla d'inici, rajola de configuració ràpida.",
+  "h_install": "Instal·lar",
+  "pc": "ordinador",
+  "i_android": "Baixa l'APK de la [darrera versió](../../releases/latest) (`arm64-v8a` serveix per a la majoria de telèfons) o segueix les versions amb [Obtainium](https://obtainium.imranr.dev). Els recordatoris sonen fins i tot amb l'app tancada.",
+  "i_web": "Obre la [versió web]({webapp}) i afegeix-la a la pantalla d'inici. Funciona sense connexió; els seus recordatoris només sonen mentre és oberta.",
+  "h_data": "Les teves dades es queden amb tu",
+  "privacy_text": "Sense compte, sense servidor, sense estadístiques, sense publicitat. L'app d'Android ni tan sols té el permís d'Internet, i la versió web no envia cap petició a Google ni a ningú. Els detalls són a [SECURITY.md](SECURITY.md) (en anglès).",
+  "h_contrib": "Contribuir",
+  "contrib": "El codi, les traduccions i les idees són benvinguts: comença per [CONTRIBUTING.md](CONTRIBUTING.md). La documentació per a desenvolupadors és a [docs/](docs/), en anglès.",
+  "h_license": "Llicència",
+  "license": "[GPL-3.0-or-later](LICENSE): lliure per usar, estudiar, compartir i millorar.",
+  "name_note": "*Lubio* és un anagrama d'*oubli*, «oblit» en francès."
+}

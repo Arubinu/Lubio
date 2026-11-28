@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Promemoria per pillola e terapie. Presa ✓, direttamente dalla notifica.",
+  "intro": "Lubio ti ricorda la pillola e le terapie. Un tocco sul promemoria ed è registrato: i solleciti si fermano, il blister va avanti. Software libero, senza account, senza server e senza pubblicità.",
+  "h_features": "Funzionalità",
+  "reminders_more": "«Presa ✓» e «+15 min» direttamente sulla notifica, anche ad app chiusa.",
+  "f_pack": "Un gemello digitale del tuo blister; tocca un giorno passato per correggere l'ora o segnare una dimenticanza.",
+  "f_treatments": "21/7, 24/4, continua, ogni N giorni, giorni scelti o al bisogno; più assunzioni al giorno, più persone.",
+  "f_journal": "Note e sintomi datati, regolarità su 30 o 90 giorni, un riepilogo PDF per un appuntamento. Lubio non li interpreta mai.",
+  "f_privacy": "Tutto cifrato sul dispositivo, blocco con impronta o codice, icona e nome discreti, backup in un file cifrato con il tuo codice.",
+  "f_look": "Tema chiaro o scuro, colore d'accento, widget della schermata Home, riquadro delle impostazioni rapide.",
+  "h_install": "Installare",
+  "pc": "computer",
+  "i_android": "Scarica l'APK dall'[ultima versione](../../releases/latest) (`arm64-v8a` va bene per la maggior parte dei telefoni) oppure segui le versioni con [Obtainium](https://obtainium.imranr.dev). I promemoria suonano anche ad app chiusa.",
+  "i_web": "Apri la [versione web]({webapp}), poi aggiungila alla schermata Home. Funziona offline; i suoi promemoria suonano solo mentre è aperta.",
+  "h_data": "I tuoi dati restano con te",
+  "privacy_text": "Nessun account, nessun server, nessuna statistica, nessuna pubblicità. L'app Android non ha nemmeno il permesso Internet, e la versione web non invia richieste a Google né a nessun altro. I dettagli sono in [SECURITY.md](SECURITY.md) (in inglese).",
+  "h_contrib": "Contribuire",
+  "contrib": "Codice, traduzioni e idee sono benvenuti: inizia da [CONTRIBUTING.md](CONTRIBUTING.md). La documentazione per sviluppatori è in [docs/](docs/), in inglese.",
+  "h_license": "Licenza",
+  "license": "[GPL-3.0-or-later](LICENSE): libero di usarlo, studiarlo, condividerlo e migliorarlo.",
+  "name_note": "*Lubio* è l'anagramma di *oubli*, «dimenticanza» in francese."
+}

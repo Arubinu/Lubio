@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Meabhrúcháin le haghaidh piollaire agus cóireálacha. Glactha ✓, díreach ón bhfógra.",
+  "intro": "Meabhraíonn Lubio duit do phiollaire agus do chóireálacha. Tapáil amháin ar an meabhrúchán agus tá sé curtha síos: stopann na meabhrúcháin bhreise, bogann an paca ar aghaidh. Bogearraí saor, gan chuntas, gan fhreastalaí agus gan fógraíocht.",
+  "h_features": "Gnéithe",
+  "reminders_more": "“Glactha ✓” agus “+15 nóim” díreach ar an bhfógra, fiú nuair atá an aip dúnta.",
+  "f_pack": "Cúpla digiteach de do phaca; tapáil lá atá caite chun am a cheartú nó dáileog a ligeadh thart a mharcáil.",
+  "f_treatments": "21/7, 24/4, leanúnach, gach N lá, laethanta roghnaithe nó de réir mar is gá; roinnt dáileog sa lá, roinnt daoine.",
+  "f_journal": "Nótaí agus comharthaí dátaithe, rialtacht thar 30 nó 90 lá, achoimre PDF le haghaidh coinne. Ní léirmhíníonn Lubio iad riamh.",
+  "f_privacy": "Gach rud criptithe ar an ngléas, glas le méarlorg nó cód, deilbhín agus ainm discréideach, cúltaca i gcomhad criptithe le do chód.",
+  "f_look": "Téama geal nó dorcha, dath béime, giuirléid scáileáin baile, tíl na socruithe tapa.",
+  "h_install": "Suiteáil",
+  "pc": "ríomhaire",
+  "i_android": "Íoslódáil an APK ón [leagan is déanaí](../../releases/latest) (oireann `arm64-v8a` don chuid is mó de na fóin), nó lean na leaganacha le [Obtainium](https://obtainium.imranr.dev). Buaileann na meabhrúcháin fiú nuair atá an aip dúnta.",
+  "i_web": "Oscail an [aip ghréasáin]({webapp}), ansin cuir leis an scáileán baile í. Oibríonn sí as líne; ní bhuaileann a meabhrúcháin ach fad is atá sí oscailte.",
+  "h_data": "Fanann do shonraí agatsa",
+  "privacy_text": "Gan chuntas, gan fhreastalaí, gan staitisticí, gan fógraíocht. Níl cead Idirlín fiú ag an aip Android, agus ní sheolann an aip ghréasáin aon iarratas chuig Google ná chuig aon duine eile. Tá na sonraí in [SECURITY.md](SECURITY.md) (i mBéarla).",
+  "h_contrib": "Cuidiú",
+  "contrib": "Fáiltítear roimh chód, aistriúcháin agus smaointe: tosaigh le [CONTRIBUTING.md](CONTRIBUTING.md). Tá an doiciméadú d'fhorbróirí in [docs/](docs/), i mBéarla.",
+  "h_license": "Ceadúnas",
+  "license": "[GPL-3.0-or-later](LICENSE): saor le húsáid, le staidéar, le roinnt agus le feabhsú.",
+  "name_note": "Is anagram é *Lubio* de *oubli*, focal Fraincise a chiallaíonn “dearmad”."
+}

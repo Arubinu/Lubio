@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Priminimai apie tabletes ir gydymą. Išgerta ✓, tiesiai iš pranešimo.",
+  "intro": "Lubio primena apie tavo tabletes ir gydymą. Vienas palietimas ant priminimo ir užfiksuota: pakartotiniai priminimai sustoja, lizdinė plokštelė pasislenka. Laisva programinė įranga be paskyros, be serverio ir be reklamų.",
+  "h_features": "Funkcijos",
+  "reminders_more": "„Išgerta ✓“ ir „+15 min“ tiesiai pranešime, net kai programėlė uždaryta.",
+  "f_pack": "Skaitmeninis tavo plokštelės dvynys; palietęs praėjusią dieną pataisyk laiką arba pažymėk praleistą dozę.",
+  "f_treatments": "21/7, 24/4, nepertraukiamai, kas N dienų, pasirinktomis dienomis arba prireikus; kelios dozės per dieną, keli žmonės.",
+  "f_journal": "Datuotos pastabos ir simptomai, reguliarumas per 30 ar 90 dienų, PDF santrauka vizitui. Lubio jų niekada neinterpretuoja.",
+  "f_privacy": "Viskas užšifruota įrenginyje, užraktas piršto atspaudu arba kodu, diskreti piktograma ir pavadinimas, atsarginė kopija faile, užšifruotame tavo kodu.",
+  "f_look": "Šviesi arba tamsi tema, akcento spalva, pradžios ekrano valdiklis, sparčiųjų nustatymų plytelė.",
+  "h_install": "Įdiegimas",
+  "pc": "kompiuteris",
+  "i_android": "Atsisiųsk APK iš [naujausios versijos](../../releases/latest) (`arm64-v8a` tinka daugumai telefonų) arba sek versijas su [Obtainium](https://obtainium.imranr.dev). Priminimai skamba net kai programėlė uždaryta.",
+  "i_web": "Atidaryk [žiniatinklio programėlę]({webapp}) ir pridėk ją prie pradžios ekrano. Ji veikia neprisijungus; jos priminimai skamba tik kol ji atidaryta.",
+  "h_data": "Tavo duomenys lieka pas tave",
+  "privacy_text": "Jokios paskyros, jokio serverio, jokios statistikos, jokių reklamų. Android programėlė net neturi interneto leidimo, o žiniatinklio programėlė nesiunčia jokių užklausų nei „Google“, nei kam nors kitam. Išsamiau – [SECURITY.md](SECURITY.md) (anglų kalba).",
+  "h_contrib": "Prisidėk",
+  "contrib": "Kodas, vertimai ir idėjos laukiami: pradėk nuo [CONTRIBUTING.md](CONTRIBUTING.md). Kūrėjų dokumentacija yra [docs/](docs/), anglų kalba.",
+  "h_license": "Licencija",
+  "license": "[GPL-3.0-or-later](LICENSE): laisvai naudok, nagrinėk, dalinkis ir tobulink.",
+  "name_note": "*Lubio* yra žodžio *oubli* anagrama; prancūziškai tai reiškia „užmarštis“."
+}

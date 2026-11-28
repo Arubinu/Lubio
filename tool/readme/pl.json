@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Przypomnienia o tabletce i lekach. Wzięte ✓, prosto z powiadomienia.",
+  "intro": "Lubio przypomina o tabletce i lekach. Jedno dotknięcie przypomnienia i gotowe: ponaglenia ustają, blister przesuwa się dalej. Wolne oprogramowanie, bez konta, bez serwera i bez reklam.",
+  "h_features": "Funkcje",
+  "reminders_more": "„Wzięte ✓” i „+15 min” bezpośrednio w powiadomieniu, nawet przy zamkniętej aplikacji.",
+  "f_pack": "Cyfrowy bliźniak twojego blistra; dotknij minionego dnia, aby poprawić godzinę lub oznaczyć pominiętą dawkę.",
+  "f_treatments": "21/7, 24/4, ciągle, co N dni, w wybrane dni lub w razie potrzeby; kilka dawek dziennie, kilka osób.",
+  "f_journal": "Datowane notatki i objawy, regularność z 30 lub 90 dni, podsumowanie PDF na wizytę. Lubio nigdy ich nie interpretuje.",
+  "f_privacy": "Wszystko zaszyfrowane na urządzeniu, blokada odciskiem palca lub kodem, dyskretna ikona i nazwa, kopia zapasowa w pliku zaszyfrowanym twoim kodem.",
+  "f_look": "Jasny lub ciemny motyw, kolor akcentu, widżet na ekranie głównym, kafelek szybkich ustawień.",
+  "h_install": "Instalacja",
+  "pc": "komputer",
+  "i_android": "Pobierz APK z [najnowszej wersji](../../releases/latest) (`arm64-v8a` pasuje do większości telefonów) albo śledź wersje w [Obtainium](https://obtainium.imranr.dev). Przypomnienia dzwonią nawet przy zamkniętej aplikacji.",
+  "i_web": "Otwórz [wersję webową]({webapp}), a następnie dodaj ją do ekranu głównego. Działa offline; jej przypomnienia dzwonią tylko wtedy, gdy jest otwarta.",
+  "h_data": "Twoje dane zostają u ciebie",
+  "privacy_text": "Bez konta, bez serwera, bez statystyk, bez reklam. Aplikacja na Androida nie ma nawet uprawnienia do internetu, a wersja webowa nie wysyła żadnych zapytań do Google ani nikogo innego. Szczegóły w [SECURITY.md](SECURITY.md) (po angielsku).",
+  "h_contrib": "Współtworzenie",
+  "contrib": "Kod, tłumaczenia i pomysły są mile widziane: zacznij od [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentacja dla programistów jest w [docs/](docs/), po angielsku.",
+  "h_license": "Licencja",
+  "license": "[GPL-3.0-or-later](LICENSE): wolno używać, badać, udostępniać i ulepszać.",
+  "name_note": "*Lubio* to anagram słowa *oubli*, po francusku „zapomnienie”."
+}

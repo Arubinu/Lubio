@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Lembretes de pílula e tratamentos. Tomada ✓, direto da notificação.",
+  "intro": "O Lubio lembra-te da pílula e dos tratamentos. Um toque no lembrete e fica registado: os avisos param e a cartela avança. Software livre, sem conta, sem servidor e sem publicidade.",
+  "h_features": "Funcionalidades",
+  "reminders_more": "«Tomada ✓» e «+15 min» diretamente na notificação, mesmo com a app fechada.",
+  "f_pack": "Um gémeo digital da tua cartela; toca num dia passado para corrigir a hora ou marcar um esquecimento.",
+  "f_treatments": "21/7, 24/4, contínuo, a cada N dias, dias escolhidos ou quando necessário; várias tomas por dia, várias pessoas.",
+  "f_journal": "Notas e sintomas datados, regularidade em 30 ou 90 dias, um resumo em PDF para uma consulta. O Lubio nunca os interpreta.",
+  "f_privacy": "Tudo cifrado no dispositivo, bloqueio por impressão digital ou código, ícone e nome discretos, cópia de segurança num ficheiro cifrado com o teu código.",
+  "f_look": "Tema claro ou escuro, cor de destaque, widget do ecrã inicial, mosaico das definições rápidas.",
+  "h_install": "Instalar",
+  "pc": "computador",
+  "i_android": "Descarrega o APK da [versão mais recente](../../releases/latest) (`arm64-v8a` serve para a maioria dos telemóveis) ou acompanha as versões com o [Obtainium](https://obtainium.imranr.dev). Os lembretes tocam mesmo com a app fechada.",
+  "i_web": "Abre a [versão web]({webapp}) e adiciona-a ao ecrã inicial. Funciona offline; os lembretes só tocam enquanto está aberta.",
+  "h_data": "Os teus dados ficam contigo",
+  "privacy_text": "Sem conta, sem servidor, sem estatísticas, sem publicidade. A app Android nem sequer tem a permissão de Internet, e a versão web não envia nenhum pedido à Google nem a mais ninguém. Os detalhes estão em [SECURITY.md](SECURITY.md) (em inglês).",
+  "h_contrib": "Contribuir",
+  "contrib": "Código, traduções e ideias são bem-vindos: começa por [CONTRIBUTING.md](CONTRIBUTING.md). A documentação para programadores está em [docs/](docs/), em inglês.",
+  "h_license": "Licença",
+  "license": "[GPL-3.0-or-later](LICENSE): livre para usar, estudar, partilhar e melhorar.",
+  "name_note": "*Lubio* é um anagrama de *oubli*, «esquecimento» em francês."
+}

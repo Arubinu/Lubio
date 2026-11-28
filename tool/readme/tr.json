@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Hap ve tedavi hatırlatıcıları. Alındı ✓, doğrudan bildirimden.",
+  "intro": "Lubio hapını ve tedavilerini hatırlatır. Hatırlatıcıya bir dokunuş ve kaydedilir: tekrar hatırlatmalar durur, blister ilerler. Hesapsız, sunucusuz ve reklamsız özgür yazılım.",
+  "h_features": "Özellikler",
+  "reminders_more": "“Alındı ✓” ve “+15 dk” doğrudan bildirimde, uygulama kapalıyken bile.",
+  "f_pack": "Blisterinin dijital ikizi; saati düzeltmek ya da unutulan bir dozu işaretlemek için geçmiş bir güne dokun.",
+  "f_treatments": "21/7, 24/4, sürekli, N günde bir, seçilen günler ya da gerektiğinde; günde birkaç doz, birkaç kişi.",
+  "f_journal": "Tarihli notlar ve belirtiler, 30 ya da 90 günlük düzenlilik, randevu için PDF özeti. Lubio bunları asla yorumlamaz.",
+  "f_privacy": "Her şey cihazda şifreli, parmak izi ya da kodla kilit, göze çarpmayan simge ve ad, kendi kodunla şifrelenmiş bir dosyaya yedek.",
+  "f_look": "Açık ya da koyu tema, vurgu rengi, ana ekran widget'ı, hızlı ayarlar kutucuğu.",
+  "h_install": "Kurulum",
+  "pc": "bilgisayar",
+  "i_android": "APK'yı [en son sürümden](../../releases/latest) indir (`arm64-v8a` çoğu telefona uyar) ya da sürümleri [Obtainium](https://obtainium.imranr.dev) ile takip et. Hatırlatıcılar uygulama kapalıyken bile çalar.",
+  "i_web": "[Web uygulamasını]({webapp}) aç, ardından ana ekrana ekle. Çevrimdışı çalışır; hatırlatıcıları yalnızca açıkken çalar.",
+  "h_data": "Verilerin sende kalır",
+  "privacy_text": "Hesap yok, sunucu yok, istatistik yok, reklam yok. Android uygulamasının İnternet izni bile yok ve web uygulaması Google'a ya da başka birine hiçbir istek göndermez. Ayrıntılar [SECURITY.md](SECURITY.md) dosyasında (İngilizce).",
+  "h_contrib": "Katkıda bulun",
+  "contrib": "Kod, çeviri ve fikirlere açığız: [CONTRIBUTING.md](CONTRIBUTING.md) ile başla. Geliştirici belgeleri [docs/](docs/) klasöründe, İngilizce.",
+  "h_license": "Lisans",
+  "license": "[GPL-3.0-or-later](LICENSE): kullanmak, incelemek, paylaşmak ve geliştirmek serbest.",
+  "name_note": "*Lubio*, Fransızcada “unutma” anlamına gelen *oubli* kelimesinin anagramıdır."
+}

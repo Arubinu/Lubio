@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Opomniki za tabletko in zdravljenje. Vzeto ✓, kar iz obvestila.",
+  "intro": "Lubio te opomni na tabletko in zdravljenje. En dotik opomnika in je zabeleženo: ponovni opomniki se ustavijo, platnica se premakne naprej. Prosto programje brez računa, brez strežnika in brez oglasov.",
+  "h_features": "Funkcije",
+  "reminders_more": "»Vzeto ✓« in »+15 min« neposredno v obvestilu, tudi ko je aplikacija zaprta.",
+  "f_pack": "Digitalni dvojček tvoje platnice; dotakni se preteklega dne, da popraviš uro ali označiš izpuščen odmerek.",
+  "f_treatments": "21/7, 24/4, neprekinjeno, vsakih N dni, izbrane dni ali po potrebi; več odmerkov na dan, več oseb.",
+  "f_journal": "Datirane opombe in simptomi, rednost v 30 ali 90 dneh, povzetek v PDF za obisk. Lubio jih nikoli ne razlaga.",
+  "f_privacy": "Vse šifrirano v napravi, zaklep s prstnim odtisom ali kodo, neopazna ikona in ime, varnostna kopija v datoteki, šifrirani s tvojo kodo.",
+  "f_look": "Svetla ali temna tema, barva poudarka, pripomoček na začetnem zaslonu, ploščica hitrih nastavitev.",
+  "h_install": "Namestitev",
+  "pc": "računalnik",
+  "i_android": "Prenesi APK iz [najnovejše različice](../../releases/latest) (`arm64-v8a` ustreza večini telefonov) ali spremljaj različice z [Obtainium](https://obtainium.imranr.dev). Opomniki zvonijo, tudi ko je aplikacija zaprta.",
+  "i_web": "Odpri [spletno aplikacijo]({webapp}) in jo dodaj na začetni zaslon. Deluje brez povezave; njeni opomniki zvonijo le, ko je odprta.",
+  "h_data": "Tvoji podatki ostanejo pri tebi",
+  "privacy_text": "Brez računa, brez strežnika, brez statistike, brez oglasov. Aplikacija za Android nima niti dovoljenja za internet, spletna aplikacija pa ne pošilja nobenih zahtev Googlu ali komurkoli drugemu. Podrobnosti so v [SECURITY.md](SECURITY.md) (v angleščini).",
+  "h_contrib": "Sodelovanje",
+  "contrib": "Koda, prevodi in ideje so dobrodošli: začni z [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentacija za razvijalce je v [docs/](docs/), v angleščini.",
+  "h_license": "Licenca",
+  "license": "[GPL-3.0-or-later](LICENSE): prosto za uporabo, preučevanje, deljenje in izboljševanje.",
+  "name_note": "*Lubio* je premetanka besede *oubli*, ki v francoščini pomeni »pozaba«."
+}

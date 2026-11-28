@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Pripomienky tabletky a liečby. Užité ✓, priamo z oznámenia.",
+  "intro": "Lubio ti pripomenie tabletku a liečbu. Jedno ťuknutie na pripomienku a je to zapísané: opakované pripomienky skončia, blister sa posunie. Slobodný softvér bez účtu, bez servera a bez reklám.",
+  "h_features": "Funkcie",
+  "reminders_more": "„Užité ✓“ a „+15 min“ priamo v oznámení, aj keď je aplikácia zatvorená.",
+  "f_pack": "Digitálne dvojča tvojho blistra; ťuknutím na minulý deň opravíš čas alebo označíš vynechanú dávku.",
+  "f_treatments": "21/7, 24/4, nepretržite, každý N-tý deň, vo vybrané dni alebo podľa potreby; viac dávok denne, viac osôb.",
+  "f_journal": "Datované poznámky a príznaky, pravidelnosť za 30 alebo 90 dní, súhrn v PDF na návštevu. Lubio ich nikdy nevykladá.",
+  "f_privacy": "Všetko šifrované v zariadení, zámok odtlačkom prsta alebo kódom, nenápadná ikona a názov, záloha v súbore šifrovanom tvojím kódom.",
+  "f_look": "Svetlý alebo tmavý motív, farba zvýraznenia, miniaplikácia na plochu, dlaždica rýchlych nastavení.",
+  "h_install": "Inštalácia",
+  "pc": "počítač",
+  "i_android": "Stiahni APK z [najnovšej verzie](../../releases/latest) (`arm64-v8a` sa hodí pre väčšinu telefónov) alebo sleduj verzie cez [Obtainium](https://obtainium.imranr.dev). Pripomienky zvonia, aj keď je aplikácia zatvorená.",
+  "i_web": "Otvor [webovú aplikáciu]({webapp}) a pridaj ju na plochu. Funguje offline; jej pripomienky zvonia, len keď je otvorená.",
+  "h_data": "Tvoje dáta zostávajú u teba",
+  "privacy_text": "Žiadny účet, žiadny server, žiadne štatistiky, žiadne reklamy. Aplikácia pre Android nemá ani povolenie na internet a webová aplikácia neposiela žiadne požiadavky Googlu ani nikomu inému. Podrobnosti sú v [SECURITY.md](SECURITY.md) (po anglicky).",
+  "h_contrib": "Prispievanie",
+  "contrib": "Kód, preklady aj nápady sú vítané: začni súborom [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentácia pre vývojárov je v [docs/](docs/), po anglicky.",
+  "h_license": "Licencia",
+  "license": "[GPL-3.0-or-later](LICENSE): slobodne používaj, skúmaj, zdieľaj a vylepšuj.",
+  "name_note": "*Lubio* je presmyčka slova *oubli*, po francúzsky „zabudnutie“."
+}

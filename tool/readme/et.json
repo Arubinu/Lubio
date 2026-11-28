@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Meeldetuletused rasestumisvastase tableti ja ravimite kohta. Võetud ✓, otse teavitusest.",
+  "intro": "Lubio tuletab meelde sinu tableti ja ravimid. Üks puudutus meeldetuletusel ja see on kirjas: kordused lõpevad, blister liigub edasi. Vaba tarkvara, ilma konto, serveri ja reklaamideta.",
+  "h_features": "Funktsioonid",
+  "reminders_more": "„Võetud ✓“ ja „+15 min“ otse teavitusel, ka siis, kui rakendus on suletud.",
+  "f_pack": "Sinu blistri digitaalne kaksik; puuduta möödunud päeva, et parandada kellaaega või märkida unustatud annus.",
+  "f_treatments": "21/7, 24/4, pidev, iga N päeva tagant, valitud päevadel või vajadusel; mitu annust päevas, mitu inimest.",
+  "f_journal": "Kuupäevaga märkmed ja sümptomid, regulaarsus 30 või 90 päeva jooksul, PDF-kokkuvõte vastuvõtuks. Lubio ei tõlgenda neid kunagi.",
+  "f_privacy": "Kõik krüpteeritud seadmes, lukk sõrmejälje või koodiga, diskreetne ikoon ja nimi, varukoopia sinu koodiga krüpteeritud failis.",
+  "f_look": "Hele või tume teema, aktsentvärv, avaekraani vidin, kiirseadete paan.",
+  "h_install": "Paigaldamine",
+  "pc": "arvuti",
+  "i_android": "Laadi APK alla [uusimast versioonist](../../releases/latest) (`arm64-v8a` sobib enamikule telefonidele) või jälgi versioone [Obtainiumiga](https://obtainium.imranr.dev). Meeldetuletused helisevad ka siis, kui rakendus on suletud.",
+  "i_web": "Ava [veebirakendus]({webapp}) ja lisa see avaekraanile. See töötab võrguühenduseta; selle meeldetuletused helisevad ainult siis, kui see on avatud.",
+  "h_data": "Sinu andmed jäävad sinu juurde",
+  "privacy_text": "Pole kontot, serverit, statistikat ega reklaame. Androidi rakendusel pole isegi internetiluba ning veebirakendus ei saada päringuid Google'ile ega kellelegi teisele. Üksikasjad on failis [SECURITY.md](SECURITY.md) (inglise keeles).",
+  "h_contrib": "Panusta",
+  "contrib": "Kood, tõlked ja ideed on oodatud: alusta failist [CONTRIBUTING.md](CONTRIBUTING.md). Arendajate dokumentatsioon on kaustas [docs/](docs/), inglise keeles.",
+  "h_license": "Litsents",
+  "license": "[GPL-3.0-or-later](LICENSE): vaba kasutada, uurida, jagada ja parandada.",
+  "name_note": "*Lubio* on anagramm sõnast *oubli*, mis tähendab prantsuse keeles unustust."
+}

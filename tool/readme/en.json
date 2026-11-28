@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Pill and treatment reminders. Taken ✓, right from the notification.",
+  "intro": "Lubio reminds you of your pill and your treatments. One tap on the reminder and it's noted: follow-ups stop, your pack moves on. Free software, with no account, no server and no ads.",
+  "h_features": "Features",
+  "reminders_more": "\"Taken ✓\" and \"+15 min\" right on the notification, even with the app closed.",
+  "f_pack": "a digital twin of your pack; tap a past day to fix a time or mark a missed dose.",
+  "f_treatments": "21/7, 24/4, continuous, every N days, chosen days or as needed; several doses a day, several people.",
+  "f_journal": "dated notes and symptoms, regularity over 30 or 90 days, a PDF summary for an appointment. Lubio never interprets them.",
+  "f_privacy": "everything encrypted on the device, lock by fingerprint or code, discreet icon and name, backup in a file encrypted with your code.",
+  "f_look": "light or dark theme, accent colour, home screen widget, quick settings tile.",
+  "h_install": "Install",
+  "pc": "computer",
+  "i_android": "download the APK from the [latest release](../../releases/latest) (`arm64-v8a` suits most phones), or follow the releases with [Obtainium](https://obtainium.imranr.dev). Reminders ring even when the app is closed.",
+  "i_web": "open the [web app]({webapp}), then add it to the home screen. It works offline; its reminders only ring while it is open.",
+  "h_data": "Your data stays with you",
+  "privacy_text": "No account, no server, no statistics, no ads. The Android app does not even have the Internet permission, and the web app makes no request to Google or anyone else. Details are in [SECURITY.md](SECURITY.md).",
+  "h_contrib": "Contributing",
+  "contrib": "Code, translations and ideas are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). The developer documentation is in [docs/](docs/), in English.",
+  "h_license": "License",
+  "license": "[GPL-3.0-or-later](LICENSE): free to use, study, share and improve.",
+  "name_note": "*Lubio* is an anagram of *oubli*, French for \"forgetting\"."
+}

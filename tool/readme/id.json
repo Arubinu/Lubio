@@ -1,0 +1,23 @@
+{
+  "colon": ": ",
+  "tagline": "Pengingat pil dan pengobatan. Diminum ✓, langsung dari notifikasi.",
+  "intro": "Lubio mengingatkan pil dan pengobatanmu. Satu ketukan pada pengingat dan langsung tercatat: pengingat ulang berhenti, strip maju. Perangkat lunak bebas, tanpa akun, tanpa server, dan tanpa iklan.",
+  "h_features": "Fitur",
+  "reminders_more": "“Diminum ✓” dan “+15 mnt” langsung di notifikasi, bahkan saat aplikasi ditutup.",
+  "f_pack": "Kembaran digital strip pilmu; ketuk hari yang lalu untuk memperbaiki jam atau menandai dosis yang terlewat.",
+  "f_treatments": "21/7, 24/4, terus-menerus, setiap N hari, hari pilihan, atau sesuai kebutuhan; beberapa dosis sehari, beberapa orang.",
+  "f_journal": "Catatan dan gejala bertanggal, keteraturan selama 30 atau 90 hari, ringkasan PDF untuk janji temu. Lubio tidak pernah menafsirkannya.",
+  "f_privacy": "Semua terenkripsi di perangkat, kunci dengan sidik jari atau kode, ikon dan nama samaran, cadangan dalam file yang dienkripsi dengan kodemu.",
+  "f_look": "Tema terang atau gelap, warna aksen, widget layar utama, ubin setelan cepat.",
+  "h_install": "Pasang",
+  "pc": "komputer",
+  "i_android": "Unduh APK dari [rilis terbaru](../../releases/latest) (`arm64-v8a` cocok untuk sebagian besar ponsel), atau ikuti rilisnya dengan [Obtainium](https://obtainium.imranr.dev). Pengingat tetap berbunyi meski aplikasi ditutup.",
+  "i_web": "Buka [aplikasi web]({webapp}), lalu tambahkan ke layar utama. Aplikasi ini bekerja offline; pengingatnya hanya berbunyi selama terbuka.",
+  "h_data": "Datamu tetap bersamamu",
+  "privacy_text": "Tanpa akun, tanpa server, tanpa statistik, tanpa iklan. Aplikasi Android bahkan tidak punya izin Internet, dan aplikasi web tidak mengirim permintaan apa pun ke Google atau siapa pun. Detailnya ada di [SECURITY.md](SECURITY.md) (dalam bahasa Inggris).",
+  "h_contrib": "Berkontribusi",
+  "contrib": "Kode, terjemahan, dan ide sangat diterima: mulailah dari [CONTRIBUTING.md](CONTRIBUTING.md). Dokumentasi pengembang ada di [docs/](docs/), dalam bahasa Inggris.",
+  "h_license": "Lisensi",
+  "license": "[GPL-3.0-or-later](LICENSE): bebas digunakan, dipelajari, dibagikan, dan diperbaiki.",
+  "name_note": "*Lubio* adalah anagram dari *oubli*, bahasa Prancis untuk “lupa”."
+}
