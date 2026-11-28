@@ -614,5 +614,12 @@
   "webUnlockFailed": "Розблокування відхилено.",
   "webUnlockLost": "Втрачено доступ?",
   "webUnlockLostText": "Без ключа доступу або фрази дані цього браузера не можна прочитати. Можна все стерти, а потім імпортувати резервну копію.",
-  "webUnlockErase": "Стерти все"
+  "webUnlockErase": "Стерти все",
+  "demoPillName": "Таблетка (приклад)",
+  "demoPillAlias": "Вечірня рутина #01",
+  "demoVitaminName": "Вітамін D3 2000 МО",
+  "demoVitaminAlias": "Ранкова рутина #02",
+  "demoPainkillerName": "Парацетамол 500 мг",
+  "demoPainkillerAlias": "Добавка #03",
+  "demoJournalNote": "Довгий день, мало сну."
 }

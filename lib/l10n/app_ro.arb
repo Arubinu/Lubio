@@ -614,5 +614,12 @@
   "webUnlockFailed": "Deblocare refuzată.",
   "webUnlockLost": "Acces pierdut?",
   "webUnlockLostText": "Fără cheia de acces sau fraza, datele din acest browser nu pot fi citite. Puteți șterge totul și apoi importa o copie de rezervă.",
-  "webUnlockErase": "Șterge tot"
+  "webUnlockErase": "Șterge tot",
+  "demoPillName": "Pastilă (exemplu)",
+  "demoPillAlias": "Rutina de seară #01",
+  "demoVitaminName": "Vitamina D3 2000 UI",
+  "demoVitaminAlias": "Rutina de dimineață #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Supliment #03",
+  "demoJournalNote": "Zi lungă, somn puțin."
 }

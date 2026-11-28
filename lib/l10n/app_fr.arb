@@ -1546,5 +1546,15 @@
   "webUnlockFailed": "Déverrouillage refusé.",
   "webUnlockLost": "Accès perdu ?",
   "webUnlockLostText": "Sans la clé d'accès ou la phrase, les données de ce navigateur ne peuvent pas être lues. Vous pouvez tout effacer, puis importer une sauvegarde.",
-  "webUnlockErase": "Tout effacer"
+  "webUnlockErase": "Tout effacer",
+  "demoPillName": "Pilule (exemple)",
+  "demoPillAlias": "Routine Soir #01",
+  "demoVitaminName": "Vitamine D3 2000 UI",
+  "demoVitaminAlias": "Routine Matin #02",
+  "demoPainkillerName": "Paracétamol 500 mg",
+  "demoPainkillerAlias": "Complément #03",
+  "demoJournalNote": "Longue journée, peu dormi.",
+  "@demoPillName": {
+    "description": "Example data (Settings > Load example data): names of the example treatments, their discreet aliases and a journal note."
+  }
 }

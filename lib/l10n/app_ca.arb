@@ -614,5 +614,12 @@
   "webUnlockFailed": "Desbloqueig rebutjat.",
   "webUnlockLost": "Heu perdut l'accés?",
   "webUnlockLostText": "Sense la clau d'accés o la frase, les dades d'aquest navegador no es poden llegir. Podeu esborrar-ho tot i després importar una còpia de seguretat.",
-  "webUnlockErase": "Esborrar-ho tot"
+  "webUnlockErase": "Esborrar-ho tot",
+  "demoPillName": "Píndola (exemple)",
+  "demoPillAlias": "Rutina del vespre #01",
+  "demoVitaminName": "Vitamina D3 2000 UI",
+  "demoVitaminAlias": "Rutina del matí #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Complement #03",
+  "demoJournalNote": "Dia llarg, he dormit poc."
 }

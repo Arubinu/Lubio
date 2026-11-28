@@ -614,5 +614,12 @@
   "webUnlockFailed": "Το ξεκλείδωμα απορρίφθηκε.",
   "webUnlockLost": "Χάσατε την πρόσβαση;",
   "webUnlockLostText": "Χωρίς το κλειδί πρόσβασης ή τη φράση, τα δεδομένα αυτού του προγράμματος περιήγησης δεν διαβάζονται. Μπορείτε να τα διαγράψετε όλα και μετά να εισαγάγετε αντίγραφο ασφαλείας.",
-  "webUnlockErase": "Διαγραφή όλων"
+  "webUnlockErase": "Διαγραφή όλων",
+  "demoPillName": "Χάπι (παράδειγμα)",
+  "demoPillAlias": "Βραδινή ρουτίνα #01",
+  "demoVitaminName": "Βιταμίνη D3 2000 IU",
+  "demoVitaminAlias": "Πρωινή ρουτίνα #02",
+  "demoPainkillerName": "Παρακεταμόλη 500 mg",
+  "demoPainkillerAlias": "Συμπλήρωμα #03",
+  "demoJournalNote": "Μεγάλη μέρα, λίγος ύπνος."
 }

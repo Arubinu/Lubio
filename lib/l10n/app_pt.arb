@@ -614,5 +614,12 @@
   "webUnlockFailed": "Desbloqueio recusado.",
   "webUnlockLost": "Perdeu o acesso?",
   "webUnlockLostText": "Sem a chave de acesso ou a frase, os dados deste navegador não podem ser lidos. Pode apagar tudo e depois importar uma cópia de segurança.",
-  "webUnlockErase": "Apagar tudo"
+  "webUnlockErase": "Apagar tudo",
+  "demoPillName": "Pílula (exemplo)",
+  "demoPillAlias": "Rotina da noite #01",
+  "demoVitaminName": "Vitamina D3 2000 UI",
+  "demoVitaminAlias": "Rotina da manhã #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Suplemento #03",
+  "demoJournalNote": "Dia longo, pouco sono."
 }

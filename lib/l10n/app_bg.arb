@@ -614,5 +614,12 @@
   "webUnlockFailed": "Отключването е отказано.",
   "webUnlockLost": "Загубен достъп?",
   "webUnlockLostText": "Без ключа за достъп или фразата данните в този браузър не могат да бъдат прочетени. Можете да изтриете всичко и после да импортирате резервно копие.",
-  "webUnlockErase": "Изтриване на всичко"
+  "webUnlockErase": "Изтриване на всичко",
+  "demoPillName": "Хапче (пример)",
+  "demoPillAlias": "Вечерна рутина #01",
+  "demoVitaminName": "Витамин D3 2000 IU",
+  "demoVitaminAlias": "Сутрешна рутина #02",
+  "demoPainkillerName": "Парацетамол 500 mg",
+  "demoPainkillerAlias": "Добавка #03",
+  "demoJournalNote": "Дълъг ден, малко сън."
 }

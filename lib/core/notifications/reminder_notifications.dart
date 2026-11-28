@@ -70,7 +70,7 @@ const _checkHour = 9;
 /// Time of day of the stock / prescription alerts.
 const _supplyHour = 10;
 
-/// Number of days scheduled ahead (rolling window, see PLAN.md § 5.3).
+/// Number of days scheduled ahead (rolling window, see [rescheduleWindow]).
 const scheduleWindowDays = 7;
 
 int _dayNumber(DateTime d) =>
@@ -125,7 +125,7 @@ class ReminderNotifications {
 
   static final IntakeStore _store = IntakeStore();
 
-  /// Scheduled notifications are not available on the web (PLAN.md § 5.4).
+  /// Scheduled notifications are not available on the web.
   static bool get supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 

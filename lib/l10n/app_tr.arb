@@ -614,5 +614,12 @@
   "webUnlockFailed": "Kilit açma reddedildi.",
   "webUnlockLost": "Erişim kayıp mı?",
   "webUnlockLostText": "Geçiş anahtarı veya ifade olmadan bu tarayıcının verileri okunamaz. Her şeyi silip ardından bir yedeği içe aktarabilirsiniz.",
-  "webUnlockErase": "Her şeyi sil"
+  "webUnlockErase": "Her şeyi sil",
+  "demoPillName": "Hap (örnek)",
+  "demoPillAlias": "Akşam rutini #01",
+  "demoVitaminName": "D3 Vitamini 2000 IU",
+  "demoVitaminAlias": "Sabah rutini #02",
+  "demoPainkillerName": "Parasetamol 500 mg",
+  "demoPainkillerAlias": "Takviye #03",
+  "demoJournalNote": "Uzun gün, az uyku."
 }

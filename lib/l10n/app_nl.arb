@@ -614,5 +614,12 @@
   "webUnlockFailed": "Ontgrendelen geweigerd.",
   "webUnlockLost": "Toegang kwijt?",
   "webUnlockLostText": "Zonder de toegangssleutel of de wachtzin kunnen de gegevens van deze browser niet worden gelezen. Je kunt alles wissen en daarna een back-up importeren.",
-  "webUnlockErase": "Alles wissen"
+  "webUnlockErase": "Alles wissen",
+  "demoPillName": "Pil (voorbeeld)",
+  "demoPillAlias": "Avondroutine #01",
+  "demoVitaminName": "Vitamine D3 2000 IE",
+  "demoVitaminAlias": "Ochtendroutine #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Supplement #03",
+  "demoJournalNote": "Lange dag, weinig geslapen."
 }

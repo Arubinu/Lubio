@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// "Focus" tab: today's dose (hero card) + bento grid, as in ui.html.
+// "Focus" tab: today's dose (hero card) + bento grid.
 
 import 'package:material_ui/material_ui.dart';
 

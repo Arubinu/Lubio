@@ -614,5 +614,12 @@
   "webUnlockFailed": "ロック解除が拒否されました。",
   "webUnlockLost": "アクセスできませんか？",
   "webUnlockLostText": "パスキーやフレーズがないと、このブラウザーのデータは読めません。すべて消去してからバックアップを読み込めます。",
-  "webUnlockErase": "すべて消去"
+  "webUnlockErase": "すべて消去",
+  "demoPillName": "ピル（例）",
+  "demoPillAlias": "夜のルーティン #01",
+  "demoVitaminName": "ビタミンD3 2000 IU",
+  "demoVitaminAlias": "朝のルーティン #02",
+  "demoPainkillerName": "アセトアミノフェン 500 mg",
+  "demoPainkillerAlias": "サプリ #03",
+  "demoJournalNote": "長い一日、寝不足。"
 }

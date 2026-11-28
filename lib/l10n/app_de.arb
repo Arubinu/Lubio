@@ -614,5 +614,12 @@
   "webUnlockFailed": "Entsperren abgelehnt.",
   "webUnlockLost": "Zugang verloren?",
   "webUnlockLostText": "Ohne Passkey oder Passphrase können die Daten in diesem Browser nicht gelesen werden. Sie können alles löschen und dann eine Sicherung importieren.",
-  "webUnlockErase": "Alles löschen"
+  "webUnlockErase": "Alles löschen",
+  "demoPillName": "Pille (Beispiel)",
+  "demoPillAlias": "Abendroutine #01",
+  "demoVitaminName": "Vitamin D3 2000 IE",
+  "demoVitaminAlias": "Morgenroutine #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Ergänzung #03",
+  "demoJournalNote": "Langer Tag, wenig geschlafen."
 }

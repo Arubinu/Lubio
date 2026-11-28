@@ -652,7 +652,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// End of the first-run tour with the example data.
   Future<void> resetDemo() async {
-    await _store.seedDemoIfEmpty(force: true);
+    await _store.seedDemoIfEmpty(force: true, l10n: lookupL10n(locale));
     await _store.saveProfiles(const []);
     await _store.setOnboarded(true);
     await refresh(reschedule: true);

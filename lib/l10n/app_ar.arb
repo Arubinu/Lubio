@@ -614,5 +614,12 @@
   "webUnlockFailed": "رُفض فتح القفل.",
   "webUnlockLost": "فقدت الوصول؟",
   "webUnlockLostText": "بدون مفتاح المرور أو العبارة، لا يمكن قراءة بيانات هذا المتصفح. يمكنك مسح كل شيء ثم استيراد نسخة احتياطية.",
-  "webUnlockErase": "مسح كل شيء"
+  "webUnlockErase": "مسح كل شيء",
+  "demoPillName": "حبة (مثال)",
+  "demoPillAlias": "روتين المساء #01",
+  "demoVitaminName": "فيتامين د3 2000 وحدة دولية",
+  "demoVitaminAlias": "روتين الصباح #02",
+  "demoPainkillerName": "باراسيتامول 500 ملغ",
+  "demoPainkillerAlias": "مكمل #03",
+  "demoJournalNote": "يوم طويل، نوم قليل."
 }

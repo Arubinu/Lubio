@@ -614,5 +614,12 @@
   "webUnlockFailed": "Oplåsning afvist.",
   "webUnlockLost": "Mistet adgang?",
   "webUnlockLostText": "Uden adgangsnøglen eller sætningen kan dataene i denne browser ikke læses. Du kan slette alt og derefter importere en sikkerhedskopi.",
-  "webUnlockErase": "Slet alt"
+  "webUnlockErase": "Slet alt",
+  "demoPillName": "Pille (eksempel)",
+  "demoPillAlias": "Aftenrutine #01",
+  "demoVitaminName": "D3-vitamin 2000 IE",
+  "demoVitaminAlias": "Morgenrutine #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Kosttilskud #03",
+  "demoJournalNote": "Lang dag, lidt søvn."
 }

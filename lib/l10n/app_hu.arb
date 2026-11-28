@@ -614,5 +614,12 @@
   "webUnlockFailed": "Feloldás elutasítva.",
   "webUnlockLost": "Elveszett hozzáférés?",
   "webUnlockLostText": "Az azonosítókulcs vagy a mondat nélkül a böngésző adatai nem olvashatók. Mindent törölhet, majd importálhat egy biztonsági mentést.",
-  "webUnlockErase": "Minden törlése"
+  "webUnlockErase": "Minden törlése",
+  "demoPillName": "Tabletta (példa)",
+  "demoPillAlias": "Esti rutin #01",
+  "demoVitaminName": "D3-vitamin 2000 NE",
+  "demoVitaminAlias": "Reggeli rutin #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Étrend-kiegészítő #03",
+  "demoJournalNote": "Hosszú nap, kevés alvás."
 }

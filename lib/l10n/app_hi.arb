@@ -614,5 +614,12 @@
   "webUnlockFailed": "अनलॉक अस्वीकृत।",
   "webUnlockLost": "पहुँच खो गई?",
   "webUnlockLostText": "पासकी या वाक्यांश के बिना इस ब्राउज़र का डेटा नहीं पढ़ा जा सकता। आप सब मिटाकर फिर बैकअप आयात कर सकते हैं।",
-  "webUnlockErase": "सब मिटाएँ"
+  "webUnlockErase": "सब मिटाएँ",
+  "demoPillName": "गोली (उदाहरण)",
+  "demoPillAlias": "शाम की दिनचर्या #01",
+  "demoVitaminName": "विटामिन D3 2000 IU",
+  "demoVitaminAlias": "सुबह की दिनचर्या #02",
+  "demoPainkillerName": "पैरासिटामोल 500 mg",
+  "demoPainkillerAlias": "सप्लीमेंट #03",
+  "demoJournalNote": "लंबा दिन, कम नींद।"
 }

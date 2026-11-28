@@ -614,5 +614,12 @@
   "webUnlockFailed": "Odklepanje zavrnjeno.",
   "webUnlockLost": "Izgubljen dostop?",
   "webUnlockLostText": "Brez ključa za dostop ali fraze podatkov v tem brskalniku ni mogoče prebrati. Vse lahko izbrišete in nato uvozite varnostno kopijo.",
-  "webUnlockErase": "Izbriši vse"
+  "webUnlockErase": "Izbriši vse",
+  "demoPillName": "Tableta (primer)",
+  "demoPillAlias": "Večerna rutina #01",
+  "demoVitaminName": "Vitamin D3 2000 IE",
+  "demoVitaminAlias": "Jutranja rutina #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Dodatek #03",
+  "demoJournalNote": "Dolg dan, malo spanca."
 }

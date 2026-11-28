@@ -614,5 +614,12 @@
   "webUnlockFailed": "Otključavanje odbijeno.",
   "webUnlockLost": "Izgubljen pristup?",
   "webUnlockLostText": "Bez pristupnog ključa ili fraze podaci u ovom pregledniku ne mogu se pročitati. Možete sve izbrisati, a zatim uvesti sigurnosnu kopiju.",
-  "webUnlockErase": "Izbriši sve"
+  "webUnlockErase": "Izbriši sve",
+  "demoPillName": "Pilula (primjer)",
+  "demoPillAlias": "Večernja rutina #01",
+  "demoVitaminName": "Vitamin D3 2000 IJ",
+  "demoVitaminAlias": "Jutarnja rutina #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Dodatak #03",
+  "demoJournalNote": "Dug dan, malo sna."
 }

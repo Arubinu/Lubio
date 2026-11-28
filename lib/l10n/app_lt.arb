@@ -614,5 +614,12 @@
   "webUnlockFailed": "Atrakinimas atmestas.",
   "webUnlockLost": "Praradote prieigą?",
   "webUnlockLostText": "Be prieigos rakto ar frazės šios naršyklės duomenų perskaityti negalima. Galite viską ištrinti ir tada importuoti atsarginę kopiją.",
-  "webUnlockErase": "Ištrinti viską"
+  "webUnlockErase": "Ištrinti viską",
+  "demoPillName": "Tabletė (pavyzdys)",
+  "demoPillAlias": "Vakaro rutina #01",
+  "demoVitaminName": "Vitaminas D3 2000 TV",
+  "demoVitaminAlias": "Rytinė rutina #02",
+  "demoPainkillerName": "Paracetamolis 500 mg",
+  "demoPainkillerAlias": "Papildas #03",
+  "demoJournalNote": "Ilga diena, mažai miego."
 }

@@ -614,5 +614,12 @@
   "webUnlockFailed": "Avamine keelati.",
   "webUnlockLost": "Ligipääs kadunud?",
   "webUnlockLostText": "Ilma pääsuvõtme või fraasita ei saa selle brauseri andmeid lugeda. Võid kõik kustutada ja seejärel varukoopia importida.",
-  "webUnlockErase": "Kustuta kõik"
+  "webUnlockErase": "Kustuta kõik",
+  "demoPillName": "Tablett (näide)",
+  "demoPillAlias": "Õhturutiin #01",
+  "demoVitaminName": "D3-vitamiin 2000 RÜ",
+  "demoVitaminAlias": "Hommikurutiin #02",
+  "demoPainkillerName": "Paratsetamool 500 mg",
+  "demoPainkillerAlias": "Toidulisand #03",
+  "demoJournalNote": "Pikk päev, vähe und."
 }

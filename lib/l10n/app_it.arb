@@ -614,5 +614,12 @@
   "webUnlockFailed": "Sblocco rifiutato.",
   "webUnlockLost": "Accesso perso?",
   "webUnlockLostText": "Senza la passkey o la frase, i dati di questo browser non possono essere letti. Puoi cancellare tutto e poi importare un backup.",
-  "webUnlockErase": "Cancella tutto"
+  "webUnlockErase": "Cancella tutto",
+  "demoPillName": "Pillola (esempio)",
+  "demoPillAlias": "Routine serale #01",
+  "demoVitaminName": "Vitamina D3 2000 UI",
+  "demoVitaminAlias": "Routine mattutina #02",
+  "demoPainkillerName": "Paracetamolo 500 mg",
+  "demoPainkillerAlias": "Integratore #03",
+  "demoJournalNote": "Giornata lunga, dormito poco."
 }

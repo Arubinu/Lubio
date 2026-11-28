@@ -614,5 +614,12 @@
   "webUnlockFailed": "Odomknutie odmietnuté.",
   "webUnlockLost": "Stratený prístup?",
   "webUnlockLostText": "Bez prístupového kľúča alebo frázy sa údaje v tomto prehliadači nedajú prečítať. Môžete všetko vymazať a potom importovať zálohu.",
-  "webUnlockErase": "Vymazať všetko"
+  "webUnlockErase": "Vymazať všetko",
+  "demoPillName": "Tabletka (príklad)",
+  "demoPillAlias": "Večerná rutina #01",
+  "demoVitaminName": "Vitamín D3 2000 IU",
+  "demoVitaminAlias": "Ranná rutina #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Doplnok #03",
+  "demoJournalNote": "Dlhý deň, málo spánku."
 }

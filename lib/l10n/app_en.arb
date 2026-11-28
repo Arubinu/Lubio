@@ -614,5 +614,12 @@
   "webUnlockFailed": "Unlock refused.",
   "webUnlockLost": "Access lost?",
   "webUnlockLostText": "Without the passkey or the phrase, the data of this browser cannot be read. You can erase everything, then import a backup.",
-  "webUnlockErase": "Erase everything"
+  "webUnlockErase": "Erase everything",
+  "demoPillName": "Pill (example)",
+  "demoPillAlias": "Evening routine #01",
+  "demoVitaminName": "Vitamin D3 2000 IU",
+  "demoVitaminAlias": "Morning routine #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Supplement #03",
+  "demoJournalNote": "Long day, little sleep."
 }

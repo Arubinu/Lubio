@@ -614,5 +614,12 @@
   "webUnlockFailed": "Upplåsningen nekades.",
   "webUnlockLost": "Förlorad åtkomst?",
   "webUnlockLostText": "Utan nyckeln eller frasen kan datan i den här webbläsaren inte läsas. Du kan radera allt och sedan importera en säkerhetskopia.",
-  "webUnlockErase": "Radera allt"
+  "webUnlockErase": "Radera allt",
+  "demoPillName": "Piller (exempel)",
+  "demoPillAlias": "Kvällsrutin #01",
+  "demoVitaminName": "D3-vitamin 2000 IE",
+  "demoVitaminAlias": "Morgonrutin #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Kosttillskott #03",
+  "demoJournalNote": "Lång dag, lite sömn."
 }

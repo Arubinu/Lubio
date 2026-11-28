@@ -614,5 +614,12 @@
   "webUnlockFailed": "کھولنا مسترد ہو گیا۔",
   "webUnlockLost": "رسائی کھو گئی؟",
   "webUnlockLostText": "پاس کی یا جملے کے بغیر اس براؤزر کا ڈیٹا نہیں پڑھا جا سکتا۔ آپ سب کچھ مٹا کر پھر بیک اپ درآمد کر سکتے ہیں۔",
-  "webUnlockErase": "سب مٹائیں"
+  "webUnlockErase": "سب مٹائیں",
+  "demoPillName": "گولی (مثال)",
+  "demoPillAlias": "شام کا معمول #01",
+  "demoVitaminName": "وٹامن D3 2000 IU",
+  "demoVitaminAlias": "صبح کا معمول #02",
+  "demoPainkillerName": "پیراسیٹامول 500 mg",
+  "demoPainkillerAlias": "سپلیمنٹ #03",
+  "demoJournalNote": "لمبا دن، کم نیند۔"
 }

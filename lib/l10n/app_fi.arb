@@ -614,5 +614,12 @@
   "webUnlockFailed": "Avaus hylättiin.",
   "webUnlockLost": "Pääsy kadonnut?",
   "webUnlockLostText": "Ilman pääsyavainta tai lausetta tämän selaimen tietoja ei voi lukea. Voit poistaa kaiken ja tuoda sitten varmuuskopion.",
-  "webUnlockErase": "Poista kaikki"
+  "webUnlockErase": "Poista kaikki",
+  "demoPillName": "Pilleri (esimerkki)",
+  "demoPillAlias": "Iltarutiini #01",
+  "demoVitaminName": "D3-vitamiini 2000 IU",
+  "demoVitaminAlias": "Aamurutiini #02",
+  "demoPainkillerName": "Parasetamoli 500 mg",
+  "demoPainkillerAlias": "Lisäravinne #03",
+  "demoJournalNote": "Pitkä päivä, vähän unta."
 }

@@ -64,7 +64,7 @@ void shot(
     late AppState state;
     await tester.runAsync(() async {
       final store = IntakeStore();
-      if (demo) await store.seedDemoIfEmpty();
+      if (demo) await store.seedDemoIfEmpty(l10n: lookupL10n(Locale(language)));
       await store.setAccent(accent.name);
       await store.setLanguage(language);
       if (prepare != null) await prepare(store);
@@ -306,4 +306,20 @@ void main() {
 
   shot('fr_dark_profiles_focus', home: () => const HomeShell(), prepare: twoPeople);
   shot('fr_light_profiles_page', dark: false, home: () => const ProfilesPage(), prepare: twoPeople);
+
+  // The screens of the README of every language (tool/make_readme_assets.py):
+  //   LUBIO_SCREENSHOTS=1 ./tool/flutter.sh test test/screenshots_test.dart --plain-name readme_ --update-goldens
+  for (final code in translatedLanguages) {
+    final t = lookupL10n(Locale(code));
+    // The tab bar is the last match: a screen title can carry the same word.
+    Future<void> Function(WidgetTester) tab(String label) => (tester) async {
+      await tester.tap(find.text(label).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+    };
+    shot('readme_${code}_focus', language: code, home: () => const HomeShell());
+    shot('readme_${code}_blister', language: code, home: () => const HomeShell(), then: tab(t.tabBlister));
+    shot('readme_${code}_journal', language: code, home: () => const HomeShell(), then: tab(t.tabJournal));
+    shot('readme_${code}_regularity', language: code, height: 1250, home: () => RegularityScreen(treatmentId: mainTreatmentId));
+  }
 }

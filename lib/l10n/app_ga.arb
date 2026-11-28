@@ -614,5 +614,12 @@
   "webUnlockFailed": "Diúltaíodh don díghlasáil.",
   "webUnlockLost": "Rochtain caillte?",
   "webUnlockLostText": "Gan an eochair rochtana ná an frása, ní féidir sonraí an bhrabhsálaí seo a léamh. Is féidir leat gach rud a scriosadh agus cúltaca a iompórtáil ansin.",
-  "webUnlockErase": "Scrios gach rud"
+  "webUnlockErase": "Scrios gach rud",
+  "demoPillName": "Piollaire (sampla)",
+  "demoPillAlias": "Gnáthamh tráthnóna #01",
+  "demoVitaminName": "Vitimín D3 2000 IU",
+  "demoVitaminAlias": "Gnáthamh maidine #02",
+  "demoPainkillerName": "Paraicéiteamól 500 mg",
+  "demoPainkillerAlias": "Forlíonadh #03",
+  "demoJournalNote": "Lá fada, beagán codlata."
 }

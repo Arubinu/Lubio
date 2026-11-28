@@ -614,5 +614,12 @@
   "webUnlockFailed": "باز کردن رد شد.",
   "webUnlockLost": "دسترسی از دست رفته؟",
   "webUnlockLostText": "بدون کلید عبور یا عبارت، داده‌های این مرورگر خوانده نمی‌شوند. می‌توانید همه‌چیز را پاک کنید و سپس یک نسخهٔ پشتیبان وارد کنید.",
-  "webUnlockErase": "پاک کردن همه‌چیز"
+  "webUnlockErase": "پاک کردن همه‌چیز",
+  "demoPillName": "قرص (نمونه)",
+  "demoPillAlias": "روال شب #01",
+  "demoVitaminName": "ویتامین D3 2000 واحد",
+  "demoVitaminAlias": "روال صبح #02",
+  "demoPainkillerName": "استامینوفن 500 میلی‌گرم",
+  "demoPainkillerAlias": "مکمل #03",
+  "demoJournalNote": "روز طولانی، خواب کم."
 }

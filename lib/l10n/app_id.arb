@@ -614,5 +614,12 @@
   "webUnlockFailed": "Pembukaan ditolak.",
   "webUnlockLost": "Akses hilang?",
   "webUnlockLostText": "Tanpa kunci sandi atau frasa, data di browser ini tidak dapat dibaca. Anda dapat menghapus semuanya, lalu mengimpor cadangan.",
-  "webUnlockErase": "Hapus semua"
+  "webUnlockErase": "Hapus semua",
+  "demoPillName": "Pil (contoh)",
+  "demoPillAlias": "Rutinitas malam #01",
+  "demoVitaminName": "Vitamin D3 2000 IU",
+  "demoVitaminAlias": "Rutinitas pagi #02",
+  "demoPainkillerName": "Parasetamol 500 mg",
+  "demoPainkillerAlias": "Suplemen #03",
+  "demoJournalNote": "Hari yang panjang, kurang tidur."
 }

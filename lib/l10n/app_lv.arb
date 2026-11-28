@@ -614,5 +614,12 @@
   "webUnlockFailed": "Atbloķēšana noraidīta.",
   "webUnlockLost": "Zaudēta piekļuve?",
   "webUnlockLostText": "Bez piekļuves atslēgas vai frāzes šī pārlūka datus nevar nolasīt. Varat visu izdzēst un pēc tam importēt dublējumu.",
-  "webUnlockErase": "Dzēst visu"
+  "webUnlockErase": "Dzēst visu",
+  "demoPillName": "Tablete (piemērs)",
+  "demoPillAlias": "Vakara rutīna #01",
+  "demoVitaminName": "D3 vitamīns 2000 SV",
+  "demoVitaminAlias": "Rīta rutīna #02",
+  "demoPainkillerName": "Paracetamols 500 mg",
+  "demoPainkillerAlias": "Uztura bagātinātājs #03",
+  "demoJournalNote": "Gara diena, maz miega."
 }

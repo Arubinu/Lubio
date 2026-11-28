@@ -614,5 +614,12 @@
   "webUnlockFailed": "Mở khóa bị từ chối.",
   "webUnlockLost": "Mất quyền truy cập?",
   "webUnlockLostText": "Không có khóa truy cập hoặc cụm từ, dữ liệu của trình duyệt này không thể đọc được. Bạn có thể xóa tất cả rồi nhập một bản sao lưu.",
-  "webUnlockErase": "Xóa tất cả"
+  "webUnlockErase": "Xóa tất cả",
+  "demoPillName": "Thuốc (ví dụ)",
+  "demoPillAlias": "Thói quen buổi tối #01",
+  "demoVitaminName": "Vitamin D3 2000 IU",
+  "demoVitaminAlias": "Thói quen buổi sáng #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Thực phẩm bổ sung #03",
+  "demoJournalNote": "Ngày dài, ngủ ít."
 }

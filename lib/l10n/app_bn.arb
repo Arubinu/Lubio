@@ -614,5 +614,12 @@
   "webUnlockFailed": "আনলক প্রত্যাখ্যাত।",
   "webUnlockLost": "অ্যাক্সেস হারিয়েছেন?",
   "webUnlockLostText": "পাসকি বা বাক্য ছাড়া এই ব্রাউজারের ডেটা পড়া যায় না। আপনি সব মুছে দিয়ে একটি ব্যাকআপ ইমপোর্ট করতে পারেন।",
-  "webUnlockErase": "সব মুছুন"
+  "webUnlockErase": "সব মুছুন",
+  "demoPillName": "বড়ি (উদাহরণ)",
+  "demoPillAlias": "সন্ধ্যার রুটিন #01",
+  "demoVitaminName": "ভিটামিন D3 2000 IU",
+  "demoVitaminAlias": "সকালের রুটিন #02",
+  "demoPainkillerName": "প্যারাসিটামল 500 mg",
+  "demoPainkillerAlias": "সম্পূরক #03",
+  "demoJournalNote": "লম্বা দিন, ঘুম কম।"
 }

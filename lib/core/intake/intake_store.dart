@@ -1,18 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Prototype storage for treatments, intakes and settings.
+// Storage of treatments, intakes, journal and settings, encrypted by Vault.
 // Uses SharedPreferencesAsync (no in-memory cache) because the notification
 // action handler runs in a separate background isolate: both isolates must
 // always read the latest values from disk.
-// Will be replaced by an encrypted Drift database (see PLAN.md § 6).
 
 import 'dart:convert';
+import 'dart:ui' show Locale;
 
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/journal.dart';
 import '../model/profile.dart';
 import '../model/treatment.dart';
+import '../../l10n/l10n.dart';
 import '../storage/vault.dart';
 
 /// Where a dose validation came from.
@@ -265,10 +266,12 @@ class IntakeStore {
     return null;
   }
 
-  /// Fills the app with the example data of the mockup (pack on day 14,
-  /// vitamin every other day, on-demand painkiller) when it is empty.
-  Future<void> seedDemoIfEmpty({bool force = false}) async {
+  /// Fills the app with the example data (pack on day 14, vitamin every
+  /// other day, on-demand painkiller) when it is empty. Names and the journal
+  /// note are in the language of [l10n] (French without it).
+  Future<void> seedDemoIfEmpty({bool force = false, L10n? l10n}) async {
     if (!force && (await treatments()).isNotEmpty) return;
+    final t = l10n ?? lookupL10n(const Locale('fr'));
     final now = DateTime.now();
     String daysAgo(int n) => dayKey(DateTime(now.year, now.month, now.day - n));
     final minutes = await reminderMinutes();
@@ -276,8 +279,8 @@ class IntakeStore {
     await saveTreatments([
       Treatment(
         id: mainTreatmentId,
-        name: 'Pilule (exemple)',
-        alias: 'Routine Soir #01',
+        name: t.demoPillName,
+        alias: t.demoPillAlias,
         kind: RhythmKind.cyclic,
         startDate: daysAgo(13),
         minutes: minutes,
@@ -287,8 +290,8 @@ class IntakeStore {
       ),
       Treatment(
         id: 'vitd',
-        name: 'Vitamine D3 2000 UI',
-        alias: 'Routine Matin #02',
+        name: t.demoVitaminName,
+        alias: t.demoVitaminAlias,
         kind: RhythmKind.everyNDays,
         startDate: daysAgo(1),
         minutes: 9 * 60,
@@ -299,8 +302,8 @@ class IntakeStore {
       ),
       Treatment(
         id: 'prn',
-        name: 'Paracétamol 500 mg',
-        alias: 'Complément #03',
+        name: t.demoPainkillerName,
+        alias: t.demoPainkillerAlias,
         kind: RhythmKind.prn,
         startDate: daysAgo(0),
         color: PillColor.white,
@@ -344,7 +347,7 @@ class IntakeStore {
         day: dayKey(d3),
         at: DateTime(d3.year, d3.month, d3.day, 21, 10),
         tags: const ['headache', 'fatigue'],
-        note: 'Longue journée, peu dormi.',
+        note: t.demoJournalNote,
       ),
       JournalEntry(
         id: 'demo2',

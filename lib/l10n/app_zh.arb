@@ -614,5 +614,12 @@
   "webUnlockFailed": "解锁被拒绝。",
   "webUnlockLost": "无法访问？",
   "webUnlockLostText": "没有通行密钥或密语，就无法读取此浏览器中的数据。您可以全部清除，然后导入备份。",
-  "webUnlockErase": "全部清除"
+  "webUnlockErase": "全部清除",
+  "demoPillName": "药片（示例）",
+  "demoPillAlias": "晚间例行 #01",
+  "demoVitaminName": "维生素D3 2000 IU",
+  "demoVitaminAlias": "早间例行 #02",
+  "demoPainkillerName": "对乙酰氨基酚 500 mg",
+  "demoPainkillerAlias": "补充剂 #03",
+  "demoJournalNote": "漫长的一天，睡得很少。"
 }

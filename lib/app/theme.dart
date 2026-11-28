@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Design tokens from the mockup (ui.html) and the light palette from
-// PLAN.md § 8.2. The app follows the system theme by default.
+// Design tokens (dark and light palettes). The app follows the system
+// theme by default.
 //
 // The accent colour (lime in the mockup) can be chosen in the settings or
 // taken from the system (Android 12+). Cobalt (taken / pause) and mandarin

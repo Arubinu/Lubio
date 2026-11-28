@@ -614,5 +614,12 @@
   "webUnlockFailed": "잠금 해제가 거부되었습니다.",
   "webUnlockLost": "접근할 수 없나요?",
   "webUnlockLostText": "패스키나 문구가 없으면 이 브라우저의 데이터를 읽을 수 없습니다. 모두 지운 다음 백업을 가져올 수 있습니다.",
-  "webUnlockErase": "모두 지우기"
+  "webUnlockErase": "모두 지우기",
+  "demoPillName": "알약 (예시)",
+  "demoPillAlias": "저녁 루틴 #01",
+  "demoVitaminName": "비타민 D3 2000 IU",
+  "demoVitaminAlias": "아침 루틴 #02",
+  "demoPainkillerName": "아세트아미노펜 500 mg",
+  "demoPainkillerAlias": "보충제 #03",
+  "demoJournalNote": "긴 하루, 잠이 부족함."
 }

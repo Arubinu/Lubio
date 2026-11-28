@@ -614,5 +614,12 @@
   "webUnlockFailed": "Odblokowanie odrzucone.",
   "webUnlockLost": "Utracony dostęp?",
   "webUnlockLostText": "Bez klucza dostępu lub frazy danych w tej przeglądarce nie da się odczytać. Możesz wszystko usunąć, a potem zaimportować kopię zapasową.",
-  "webUnlockErase": "Usuń wszystko"
+  "webUnlockErase": "Usuń wszystko",
+  "demoPillName": "Tabletka (przykład)",
+  "demoPillAlias": "Wieczorna rutyna #01",
+  "demoVitaminName": "Witamina D3 2000 j.m.",
+  "demoVitaminAlias": "Poranna rutyna #02",
+  "demoPainkillerName": "Paracetamol 500 mg",
+  "demoPainkillerAlias": "Suplement #03",
+  "demoJournalNote": "Długi dzień, mało snu."
 }
