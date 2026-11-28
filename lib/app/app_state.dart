@@ -37,7 +37,18 @@ class Permissions {
 
   /// Required steps done.
   bool get essentialOk => notifications && exactAlarms;
+  bool get allOk => essentialOk && battery;
   int get done => [notifications, exactAlarms, battery].where((x) => x).length;
+
+  @override
+  bool operator ==(Object other) =>
+      other is Permissions &&
+      other.notifications == notifications &&
+      other.exactAlarms == exactAlarms &&
+      other.battery == battery;
+
+  @override
+  int get hashCode => Object.hash(notifications, exactAlarms, battery);
 }
 
 enum SupplyKind { stock, prescription }
@@ -127,6 +138,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _poll?.cancel();
+    _permissionRecheck?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -149,7 +161,24 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       // Back from the system settings: permissions or the wallpaper (and so
       // the system accent) may have changed.
       _loadSystem().then((_) => refresh(reschedule: true));
+      _recheckPermissionsSoon();
     }
+  }
+
+  Timer? _permissionRecheck;
+
+  /// Android records some choices a moment after its screen closes (battery
+  /// optimisation dialog, exact alarms): checked again for a few seconds,
+  /// so the step turns green without touching anything.
+  void _recheckPermissionsSoon() {
+    _permissionRecheck?.cancel();
+    var left = 6;
+    _permissionRecheck = Timer.periodic(const Duration(milliseconds: 500), (t) async {
+      if (--left <= 0 || permissions.allOk) t.cancel();
+      final before = permissions;
+      await checkPermissions(notify: false);
+      if (permissions != before) notifyListeners();
+    });
   }
 
   Future<void> _loadSystem() async {
@@ -162,13 +191,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await checkPermissions();
   }
 
-  Future<void> checkPermissions() async {
+  Future<void> checkPermissions({bool notify = true}) async {
     permissions = Permissions(
       notifications: await ReminderNotifications.notificationsEnabled(),
       exactAlarms: await ReminderNotifications.exactAlarmsAllowed(),
       battery: await SystemBridge.isIgnoringBatteryOptimizations(),
     );
-    notifyListeners();
+    if (notify) notifyListeners();
   }
 
   Future<void> refresh({bool reschedule = false}) async {
