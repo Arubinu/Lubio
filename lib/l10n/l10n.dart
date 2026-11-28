@@ -57,7 +57,7 @@ const languageNames = {
 
 /// Languages that have a translation (an ARB file). Kept in sync with
 /// lib/l10n/app_*.arb by test/l10n_test.dart.
-const translatedLanguages = ['fr', 'en', 'cs', 'da', 'de', 'es', 'fi', 'hu', 'it', 'nb', 'nl', 'pl', 'pt', 'ro', 'sk', 'sv'];
+const translatedLanguages = ['fr', 'en', 'bg', 'cs', 'da', 'de', 'es', 'fi', 'hu', 'it', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sv', 'uk'];
 
 final supportedLocales = [for (final code in translatedLanguages) Locale(code)];
 
