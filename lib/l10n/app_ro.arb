@@ -561,5 +561,10 @@
 "deleteProtocolText":"Dispare din aplicație, împreună cu mementourile sale.",
 "languageAuto":"Limba telefonului ({name})",
 "translationNote":"Traducerile în afară de franceză și engleză au fost făcute automat: corecturile sunt binevenite.",
-"pdfInEnglish":"În această limbă, rezumatul PDF este în engleză."
+"pdfInEnglish":"În această limbă, rezumatul PDF este în engleză.",
+"quickTileTitle": "Dală în Setări rapide",
+"quickTileHint": "O dală din panoul pe care îl tragi din partea de sus a ecranului confirmă următoarea doză a zilei fără a deschide Lubio. Dacă așteaptă mai multe tratamente, prima vine doza planificată cel mai devreme.",
+"quickTileAdd": "Adaugă dala",
+"quickTileManual": "Deschide Setările rapide, atinge creionul, apoi trage dala Lubio la locul ei.",
+"tileNothing": "Nu mai e nicio doză de confirmat azi."
 }

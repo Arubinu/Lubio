@@ -561,5 +561,10 @@
 "deleteProtocolText":"Den forsvinder fra appen sammen med sine påmindelser.",
 "languageAuto":"Telefonens sprog ({name})",
 "translationNote":"Andre oversættelser end fransk og engelsk er maskinoversat: rettelser er velkomne.",
-"pdfInEnglish":"På dette sprog er PDF-oversigten på engelsk."
+"pdfInEnglish":"På dette sprog er PDF-oversigten på engelsk.",
+"quickTileTitle": "Felt i Kvikindstillinger",
+"quickTileHint": "Et felt i panelet, du trækker ned fra toppen af skærmen, bekræfter dagens næste dosis uden at åbne Lubio. Venter flere behandlinger, kommer den tidligst planlagte dosis først.",
+"quickTileAdd": "Tilføj feltet",
+"quickTileManual": "Åbn Kvikindstillinger, tryk på blyanten, og træk Lubio-feltet på plads.",
+"tileNothing": "Ingen flere doser at bekræfte i dag."
 }

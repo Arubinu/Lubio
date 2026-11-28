@@ -68,6 +68,29 @@ class SystemBridge {
     }
   }
 
+  /// "Taken ✓" tile of the Quick Settings (Android only).
+  static bool get hasQuickTile => _android;
+
+  /// Translated label and icon of the tile (neutral: disguised or discreet).
+  static Future<void> setQuickTile(String label, {required bool neutral}) async {
+    if (!_android) return;
+    try {
+      await _channel.invokeMethod<bool>('setQuickTile', {'label': label, 'neutral': neutral});
+    } on Exception {
+      // Old build of the native side: the default label stays.
+    }
+  }
+
+  /// Asks the system to add the tile (Android 13+). False: add it by hand.
+  static Future<bool> addQuickTile(String label) async {
+    if (!_android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('addQuickTile', {'label': label}) ?? false;
+    } on Exception {
+      return false;
+    }
+  }
+
   /// Whether a saved file can be opened in another app (Android only).
   static bool get canOpenDocuments => _android;
 

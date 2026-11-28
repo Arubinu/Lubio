@@ -561,5 +561,10 @@
 "deleteProtocolText":"Den forsvinner fra appen sammen med påminnelsene sine.",
 "languageAuto":"Telefonens språk ({name})",
 "translationNote":"Andre oversettelser enn fransk og engelsk er maskinoversatt: rettelser er velkomne.",
-"pdfInEnglish":"På dette språket er PDF-oversikten på engelsk."
+"pdfInEnglish":"På dette språket er PDF-oversikten på engelsk.",
+"quickTileTitle": "Hurtiginnstillinger-brikke",
+"quickTileHint": "En brikke i panelet du drar ned fra toppen av skjermen, bekrefter dagens neste dose uten å åpne Lubio. Venter flere behandlinger, kommer den tidligst planlagte dosen først.",
+"quickTileAdd": "Legg til brikken",
+"quickTileManual": "Åpne hurtiginnstillingene, trykk på blyanten og dra Lubio-brikken på plass.",
+"tileNothing": "Ingen flere doser å bekrefte i dag."
 }

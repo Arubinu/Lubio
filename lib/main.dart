@@ -41,6 +41,21 @@ Future<void> timezoneChanged() async {
   await ReminderNotifications.rescheduleWindow();
 }
 
+/// Run by QuickTileService.kt when the "Taken ✓" tile of the Quick Settings
+/// is tapped: confirms the next dose of today, app closed or not.
+@pragma('vm:entry-point')
+Future<void> quickTileTapped() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await setupTimezone();
+    await ReminderNotifications.init();
+    await ReminderNotifications.takeFromTile();
+  } finally {
+    // Lets the service release this short-lived engine.
+    await const MethodChannel('app.lubio/tile').invokeMethod<void>('done').catchError((_) {});
+  }
+}
+
 class LubioApp extends StatelessWidget {
   const LubioApp({super.key});
 

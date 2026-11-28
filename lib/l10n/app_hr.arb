@@ -561,5 +561,10 @@
 "deleteProtocolText": "Nestaje iz aplikacije zajedno sa svojim podsjetnicima.",
 "languageAuto": "Jezik telefona ({name})",
 "translationNote": "Prijevodi osim francuskog i engleskog izrađeni su automatski: ispravci su dobrodošli.",
-"pdfInEnglish": "Na ovom jeziku PDF sažetak je na engleskom."
+"pdfInEnglish": "Na ovom jeziku PDF sažetak je na engleskom.",
+"quickTileTitle": "Pločica brzih postavki",
+"quickTileHint": "Pločica na ploči koju povlačite s vrha zaslona potvrđuje sljedeću dozu dana bez otvaranja Lubija. Ako čeka više terapija, prva dolazi najranije planirana doza.",
+"quickTileAdd": "Dodaj pločicu",
+"quickTileManual": "Otvorite brze postavke, dodirnite olovku i povucite pločicu Lubija na mjesto.",
+"tileNothing": "Danas više nema doza za potvrdu."
 }

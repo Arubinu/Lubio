@@ -452,24 +452,50 @@ class ReminderNotifications {
     await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test, dose: dose));
     if (added && source == IntakeSource.notification) {
       final t = await _texts();
-      await _plugin.show(
-        id: _confirmId,
-        title: 'Lubio',
-        body: '${test ? '[Test] ' : ''}${t.notifConfirmation(hhmm(now))}',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _channelConfirm,
-            t.notifChannelConfirmations,
-            icon: await _icon(),
-            importance: Importance.low,
-            priority: Priority.low,
-            playSound: false,
-            enableVibration: false,
-            timeoutAfter: 8000,
-          ),
-        ),
-      );
+      await _confirm('${test ? '[Test] ' : ''}${t.notifConfirmation(hhmm(now))}');
     }
+  }
+
+  /// Quick Settings tile ("Taken ✓"): confirms the earliest dose of today
+  /// still pending, then says which one in a short notification.
+  static Future<void> takeFromTile() async {
+    final now = DateTime.now();
+    final t = await _texts();
+    final pending = pendingDoseToday(await _store.treatments(), await _store.intakes(), now);
+    if (pending == null) {
+      if (supported) await _confirm(t.tileNothing);
+      return;
+    }
+    final (treatment, dose) = pending;
+    await markTaken(dayKey(now), IntakeSource.app, treatmentId: treatment.id, dose: dose);
+    if (!supported) return;
+    final name = await _store.stealth() ? treatment.alias : treatment.name;
+    final total = treatment.dosesPerDay;
+    await _confirm(
+      '${t.doseRecordedFor(name)}${total > 1 ? ' (${dose + 1}/$total)' : ''} • ${hhmm(now)}',
+    );
+  }
+
+  /// Quiet, short-lived notification of the "Confirmations" channel.
+  static Future<void> _confirm(String body) async {
+    final t = await _texts();
+    await _plugin.show(
+      id: _confirmId,
+      title: 'Lubio',
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channelConfirm,
+          t.notifChannelConfirmations,
+          icon: await _icon(),
+          importance: Importance.low,
+          priority: Priority.low,
+          playSound: false,
+          enableVibration: false,
+          timeoutAfter: 8000,
+        ),
+      ),
+    );
   }
 
   /// "Annuler" from the app: removes the intake and restores reminders.

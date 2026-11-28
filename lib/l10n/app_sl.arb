@@ -561,5 +561,10 @@
 "deleteProtocolText":"Izgine iz aplikacije skupaj s svojimi opomniki.",
 "languageAuto":"Jezik telefona ({name})",
 "translationNote":"Prevodi razen francoščine in angleščine so bili narejeni samodejno: popravki so dobrodošli.",
-"pdfInEnglish":"V tem jeziku je povzetek PDF v angleščini."
+"pdfInEnglish":"V tem jeziku je povzetek PDF v angleščini.",
+"quickTileTitle": "Ploščica hitrih nastavitev",
+"quickTileHint": "Ploščica na plošči, ki jo povlečete z vrha zaslona, potrdi naslednji odmerek dneva, ne da bi odprli Lubio. Če čaka več zdravljenj, je prvi najprej načrtovani odmerek.",
+"quickTileAdd": "Dodaj ploščico",
+"quickTileManual": "Odprite hitre nastavitve, tapnite svinčnik in povlecite ploščico Lubio na mesto.",
+"tileNothing": "Danes ni več odmerkov za potrditev."
 }

@@ -561,5 +561,10 @@
 "deleteProtocolText":"Zmizne z aplikácie spolu so svojimi pripomienkami.",
 "languageAuto":"Jazyk telefónu ({name})",
 "translationNote":"Preklady okrem francúzštiny a angličtiny boli vytvorené automaticky: opravy sú vítané.",
-"pdfInEnglish":"V tomto jazyku je prehľad PDF v angličtine."
+"pdfInEnglish":"V tomto jazyku je prehľad PDF v angličtine.",
+"quickTileTitle": "Dlaždica rýchlych nastavení",
+"quickTileHint": "Dlaždica na paneli, ktorý stiahnete z horného okraja obrazovky, potvrdí ďalšiu dávku dňa bez otvorenia Lubio. Ak čaká viac liečob, ako prvá príde najskôr plánovaná dávka.",
+"quickTileAdd": "Pridať dlaždicu",
+"quickTileManual": "Otvorte rýchle nastavenia, ťuknite na ceruzku a presuňte dlaždicu Lubio na miesto.",
+"tileNothing": "Dnes už nie je čo potvrdiť."
 }

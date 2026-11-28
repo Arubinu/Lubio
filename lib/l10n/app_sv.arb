@@ -561,5 +561,10 @@
 "deleteProtocolText":"Den försvinner ur appen tillsammans med sina påminnelser.",
 "languageAuto":"Telefonens språk ({name})",
 "translationNote":"Andra översättningar än franska och engelska är maskinöversatta: rättelser är välkomna.",
-"pdfInEnglish":"På det här språket är PDF-sammanställningen på engelska."
+"pdfInEnglish":"På det här språket är PDF-sammanställningen på engelska.",
+"quickTileTitle": "Ruta i snabbinställningar",
+"quickTileHint": "En ruta i panelen du drar ner från skärmens överkant bekräftar dagens nästa dos utan att öppna Lubio. Väntar flera behandlingar kommer den tidigast planerade dosen först.",
+"quickTileAdd": "Lägg till rutan",
+"quickTileManual": "Öppna snabbinställningarna, tryck på pennan och dra Lubio-rutan på plats.",
+"tileNothing": "Inga fler doser att bekräfta i dag."
 }

@@ -561,5 +561,10 @@
 "deleteProtocolText":"Scompare dall'app, insieme ai suoi promemoria.",
 "languageAuto":"Lingua del telefono ({name})",
 "translationNote":"Le traduzioni diverse dal francese e dall'inglese sono state fatte automaticamente: le correzioni sono benvenute.",
-"pdfInEnglish":"In questa lingua il riepilogo PDF è in inglese."
+"pdfInEnglish":"In questa lingua il riepilogo PDF è in inglese.",
+"quickTileTitle": "Riquadro delle impostazioni rapide",
+"quickTileHint": "Un riquadro nel pannello che si tira giù dall'alto dello schermo conferma la prossima assunzione del giorno senza aprire Lubio. Se più trattamenti sono in attesa, viene prima l'assunzione prevista più presto.",
+"quickTileAdd": "Aggiungi il riquadro",
+"quickTileManual": "Apri le impostazioni rapide, tocca la matita, poi trascina il riquadro di Lubio al suo posto.",
+"tileNothing": "Nessuna assunzione da confermare oggi."
 }

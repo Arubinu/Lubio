@@ -561,5 +561,10 @@
 "deleteProtocolText":"See kaob rakendusest koos oma meeldetuletustega.",
 "languageAuto":"Telefoni keel ({name})",
 "translationNote":"Tõlked peale prantsuse ja inglise keele on tehtud automaatselt: parandused on teretulnud.",
-"pdfInEnglish":"Selles keeles on PDF-kokkuvõte inglise keeles."
+"pdfInEnglish":"Selles keeles on PDF-kokkuvõte inglise keeles.",
+"quickTileTitle": "Kiirseadete paan",
+"quickTileHint": "Paan ekraani ülaservast alla tõmmatavas paneelis kinnitab päeva järgmise annuse ilma Lubiot avamata. Kui ootab mitu ravi, tuleb esimesena kõige varem planeeritud annus.",
+"quickTileAdd": "Lisa paan",
+"quickTileManual": "Avage kiirseaded, puudutage pliiatsit ja lohistage Lubio paan oma kohale.",
+"tileNothing": "Täna pole enam ühtki annust kinnitada."
 }

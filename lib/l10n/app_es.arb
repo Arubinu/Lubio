@@ -561,5 +561,10 @@
 "deleteProtocolText":"Desaparece de la app, junto con sus recordatorios.",
 "languageAuto":"Idioma del teléfono ({name})",
 "translationNote":"Las traducciones distintas del francés y del inglés se han hecho automáticamente: las correcciones son bienvenidas.",
-"pdfInEnglish":"El resumen PDF está en inglés en este idioma."
+"pdfInEnglish":"El resumen PDF está en inglés en este idioma.",
+"quickTileTitle": "Icono de ajustes rápidos",
+"quickTileHint": "Un icono en el panel que se desliza desde la parte superior de la pantalla confirma la siguiente toma del día sin abrir Lubio. Si hay varios tratamientos pendientes, primero va la toma prevista más temprano.",
+"quickTileAdd": "Añadir el icono",
+"quickTileManual": "Abre los ajustes rápidos, toca el lápiz y arrastra el icono de Lubio a su sitio.",
+"tileNothing": "No quedan tomas por confirmar hoy."
 }

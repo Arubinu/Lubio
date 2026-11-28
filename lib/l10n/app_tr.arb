@@ -561,5 +561,10 @@
 "deleteProtocolText":"Hatırlatıcılarıyla birlikte uygulamadan kaybolur.",
 "languageAuto":"Telefon dili ({name})",
 "translationNote":"Fransızca ve İngilizce dışındaki çeviriler otomatik yapıldı: düzeltmelere açığız.",
-"pdfInEnglish":"Bu dilde PDF özeti İngilizcedir."
+"pdfInEnglish":"Bu dilde PDF özeti İngilizcedir.",
+"quickTileTitle": "Hızlı Ayarlar kutucuğu",
+"quickTileHint": "Ekranın üstünden aşağı çektiğiniz paneldeki bir kutucuk, Lubio'yu açmadan günün sonraki dozunu onaylar. Birden fazla tedavi bekliyorsa en erken planlanan doz önce gelir.",
+"quickTileAdd": "Kutucuğu ekle",
+"quickTileManual": "Hızlı Ayarlar'ı açın, kaleme dokunun ve Lubio kutucuğunu yerine sürükleyin.",
+"tileNothing": "Bugün onaylanacak doz kalmadı."
 }

@@ -4,4 +4,6 @@
     <string name="launcher_notes">Notes</string>
     <string name="launcher_weather">Météo</string>
     <string name="launcher_calc">Calculatrice</string>
+    <!-- Quick Settings tile (QuickTileService.kt), until the app sets its own. -->
+    <string name="quick_tile_label">Pris ✓</string>
 </resources>

@@ -561,5 +561,10 @@
   "deleteProtocolText": "Pengobatan ini hilang dari aplikasi, beserta pengingatnya.",
   "languageAuto": "Bahasa ponsel ({name})",
   "translationNote": "Terjemahan selain bahasa Prancis dan Inggris dibuat oleh mesin: koreksi sangat diterima.",
-  "pdfInEnglish": "Ringkasan PDF dalam bahasa Inggris untuk bahasa ini."
+  "pdfInEnglish": "Ringkasan PDF dalam bahasa Inggris untuk bahasa ini.",
+  "quickTileTitle": "Ubin Setelan Cepat",
+  "quickTileHint": "Ubin di panel yang Anda tarik dari atas layar mengonfirmasi dosis berikutnya hari ini tanpa membuka Lubio. Jika beberapa pengobatan menunggu, dosis yang direncanakan paling awal didahulukan.",
+  "quickTileAdd": "Tambahkan ubin",
+  "quickTileManual": "Buka Setelan Cepat, ketuk pensil, lalu seret ubin Lubio ke tempatnya.",
+  "tileNothing": "Tidak ada lagi dosis untuk dikonfirmasi hari ini."
 }

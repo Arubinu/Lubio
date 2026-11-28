@@ -189,6 +189,14 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     now = DateTime.now();
     loaded = true;
     notifyListeners();
+    await _syncQuickTile();
+  }
+
+  /// Label in the app language, neutral icon when disguised or discreet.
+  Future<void> _syncQuickTile() async {
+    if (!SystemBridge.hasQuickTile) return;
+    final l = lookupL10n(locale);
+    await SystemBridge.setQuickTile(l.notifActionTaken, neutral: stealth || launcherIcon != 'lubio');
   }
 
   // ---------------------------------------------------------------------------

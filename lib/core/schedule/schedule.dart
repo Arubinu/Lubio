@@ -75,6 +75,28 @@ DateTime plannedAt(Treatment t, DateTime date, [int dose = 0]) {
   return DateTime(date.year, date.month, date.day, m ~/ 60, m % 60).add(plannedShift);
 }
 
+/// Dose of today to confirm from outside the app (Quick Settings tile): the
+/// earliest planned one with no entry yet, all treatments together.
+(Treatment, int)? pendingDoseToday(List<Treatment> treatments, List<IntakeRecord> intakes, DateTime now) {
+  final day = dayKey(now);
+  (Treatment, int)? best;
+  DateTime? bestAt;
+  for (final t in treatments) {
+    if (!isDoseDay(t, now)) continue;
+    for (var dose = 0; dose < t.dosesPerDay; dose++) {
+      final done = intakes.any((r) => r.day == day && r.treatmentId == t.id && r.dose == dose && !r.test);
+      if (done) continue;
+      final at = plannedAt(t, now, dose);
+      if (bestAt == null || at.isBefore(bestAt)) {
+        best = (t, dose);
+        bestAt = at;
+      }
+      break; // Doses of a treatment are confirmed in order.
+    }
+  }
+  return best;
+}
+
 /// Next dose day on or after [from] (null for on-demand treatments).
 DateTime? nextDoseDay(Treatment t, DateTime from) {
   if (t.kind == RhythmKind.prn) return null;

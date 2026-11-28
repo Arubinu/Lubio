@@ -561,5 +561,10 @@
   "deleteProtocolText": "リマインダーとともにアプリから削除されます。",
   "languageAuto": "端末の言語（{name}）",
   "translationNote": "フランス語と英語以外の翻訳は機械翻訳です：修正を歓迎します。",
-  "pdfInEnglish": "この言語では PDF サマリーは英語です。"
+  "pdfInEnglish": "この言語では PDF サマリーは英語です。",
+  "quickTileTitle": "クイック設定タイル",
+  "quickTileHint": "画面上部から引き下ろすパネルのタイルで、Lubio を開かずにその日の次の服用を確認できます。複数の治療が待っている場合は、予定時刻が最も早いものが先になります。",
+  "quickTileAdd": "タイルを追加",
+  "quickTileManual": "クイック設定を開き、鉛筆をタップして、Lubio のタイルを配置してください。",
+  "tileNothing": "今日確認する服用はもうありません。"
 }

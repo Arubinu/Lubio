@@ -561,5 +561,10 @@
   "deleteProtocolText": "Điều trị sẽ biến mất khỏi ứng dụng, cùng với các lời nhắc.",
   "languageAuto": "Ngôn ngữ điện thoại ({name})",
   "translationNote": "Các bản dịch ngoài tiếng Pháp và tiếng Anh được dịch máy: rất hoan nghênh góp ý sửa.",
-  "pdfInEnglish": "Bản tóm tắt PDF bằng tiếng Anh cho ngôn ngữ này."
+  "pdfInEnglish": "Bản tóm tắt PDF bằng tiếng Anh cho ngôn ngữ này.",
+  "quickTileTitle": "Ô Cài đặt nhanh",
+  "quickTileHint": "Một ô trong bảng kéo xuống từ đầu màn hình xác nhận liều tiếp theo trong ngày mà không cần mở Lubio. Nếu có nhiều điều trị đang chờ, liều dự kiến sớm nhất sẽ được xác nhận trước.",
+  "quickTileAdd": "Thêm ô",
+  "quickTileManual": "Mở Cài đặt nhanh, chạm vào bút chì rồi kéo ô Lubio vào vị trí.",
+  "tileNothing": "Hôm nay không còn liều nào cần xác nhận."
 }

@@ -561,5 +561,10 @@
 "deleteProtocolText":"Desapareix de l'aplicació, juntament amb els seus recordatoris.",
 "languageAuto":"Llengua del telèfon ({name})",
 "translationNote":"Les traduccions diferents del francès i de l'anglès s'han fet automàticament: les correccions són benvingudes.",
-"pdfInEnglish":"En aquesta llengua, el resum PDF és en anglès."
+"pdfInEnglish":"En aquesta llengua, el resum PDF és en anglès.",
+"quickTileTitle": "Rajola de la configuració ràpida",
+"quickTileHint": "Una rajola al tauler que s'estira des de dalt de la pantalla confirma la propera presa del dia sense obrir Lubio. Si hi ha diversos tractaments pendents, primer va la presa prevista més aviat.",
+"quickTileAdd": "Afegeix la rajola",
+"quickTileManual": "Obre la configuració ràpida, toca el llapis i arrossega la rajola de Lubio al seu lloc.",
+"tileNothing": "Ja no queda cap presa per confirmar avui."
 }

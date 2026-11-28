@@ -561,5 +561,10 @@
 "deleteProtocolText":"Eltűnik az alkalmazásból az emlékeztetőivel együtt.",
 "languageAuto":"Telefon nyelve ({name})",
 "translationNote":"A francián és az angolon kívüli fordítások automatikusan készültek: a javításokat szívesen fogadjuk.",
-"pdfInEnglish":"Ezen a nyelven a PDF-összesítő angol nyelvű."
+"pdfInEnglish":"Ezen a nyelven a PDF-összesítő angol nyelvű.",
+"quickTileTitle": "Gyorsbeállítások csempe",
+"quickTileHint": "A képernyő tetejéről lehúzható panel egyik csempéje Lubio megnyitása nélkül igazolja a nap következő adagját. Ha több kezelés vár, a legkorábbra tervezett adag jön először.",
+"quickTileAdd": "Csempe hozzáadása",
+"quickTileManual": "Nyissa meg a gyorsbeállításokat, koppintson a ceruzára, majd húzza a helyére a Lubio csempét.",
+"tileNothing": "Ma már nincs igazolandó adag."
 }

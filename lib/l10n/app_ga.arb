@@ -561,5 +561,10 @@
   "deleteProtocolText": "Imíonn sí ón aip, mar aon lena meabhrúcháin.",
   "languageAuto": "Teanga an fhóin ({name})",
   "translationNote": "Is aistriúcháin mheaisín iad na haistriúcháin seachas Fraincis agus Béarla: is fáilte roimh cheartuithe.",
-  "pdfInEnglish": "Tá an achoimre PDF i mBéarla sa teanga seo."
+  "pdfInEnglish": "Tá an achoimre PDF i mBéarla sa teanga seo.",
+  "quickTileTitle": "Tíl na Socruithe Tapa",
+  "quickTileHint": "Deimhníonn tíl sa phainéal a tharraingíonn tú anuas ó bharr an scáileáin an chéad dáileog eile den lá gan Lubio a oscailt. Má tá roinnt cóireálacha ag fanacht, tagann an dáileog is luaithe atá pleanáilte ar dtús.",
+  "quickTileAdd": "Cuir an tíl leis",
+  "quickTileManual": "Oscail na Socruithe Tapa, tapáil an peann luaidhe, ansin tarraing tíl Lubio ina háit.",
+  "tileNothing": "Níl aon dáileog eile le deimhniú inniu."
 }

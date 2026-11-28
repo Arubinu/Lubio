@@ -561,5 +561,10 @@
 "deleteProtocolText":"Sie verschwindet aus der App, ebenso wie ihre Erinnerungen.",
 "languageAuto":"Telefonsprache ({name})",
 "translationNote":"Übersetzungen außer Französisch und Englisch wurden maschinell erstellt: Korrekturen sind willkommen.",
-"pdfInEnglish":"Die PDF-Übersicht ist in dieser Sprache auf Englisch."
+"pdfInEnglish":"Die PDF-Übersicht ist in dieser Sprache auf Englisch.",
+"quickTileTitle": "Kachel in den Schnelleinstellungen",
+"quickTileHint": "Eine Kachel im Bereich, den Sie vom oberen Bildschirmrand herunterziehen, bestätigt die nächste Einnahme des Tages, ohne Lubio zu öffnen. Warten mehrere Behandlungen, kommt die am frühesten geplante zuerst.",
+"quickTileAdd": "Kachel hinzufügen",
+"quickTileManual": "Öffnen Sie die Schnelleinstellungen, tippen Sie auf den Stift und ziehen Sie die Lubio-Kachel an ihren Platz.",
+"tileNothing": "Heute ist keine Einnahme mehr zu bestätigen."
 }

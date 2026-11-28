@@ -561,5 +561,10 @@
   "deleteProtocolText": "它及其提醒将从应用中消失。",
   "languageAuto": "手机语言（{name}）",
   "translationNote": "除法语和英语外，其他语言均为机器翻译：欢迎指正。",
-  "pdfInEnglish": "此语言下 PDF 摘要为英文。"
+  "pdfInEnglish": "此语言下 PDF 摘要为英文。",
+  "quickTileTitle": "快捷设置图块",
+  "quickTileHint": "在从屏幕顶部下拉的面板中，有一个图块可以不打开 Lubio 就确认今天的下一次服药。若有多项用药在等待，最早计划的一次优先。",
+  "quickTileAdd": "添加图块",
+  "quickTileManual": "打开快捷设置，点按铅笔图标，然后将 Lubio 图块拖到合适位置。",
+  "tileNothing": "今天已没有需要确认的服药。"
 }

@@ -1417,5 +1417,10 @@
     }
   },
   "translationNote": "Les traductions autres que le français et l’anglais ont été produites automatiquement : corrections bienvenues.",
-  "pdfInEnglish": "La synthèse PDF est en anglais dans cette langue."
+  "pdfInEnglish": "La synthèse PDF est en anglais dans cette langue.",
+  "quickTileTitle": "Tuile des réglages rapides",
+  "quickTileHint": "Une tuile dans le volet que l'on tire du haut de l'écran confirme la prochaine prise du jour sans ouvrir Lubio. Si plusieurs traitements attendent, la prise prévue le plus tôt passe en premier.",
+  "quickTileAdd": "Ajouter la tuile",
+  "quickTileManual": "Ouvrez les réglages rapides, touchez le crayon, puis glissez la tuile de Lubio à sa place.",
+  "tileNothing": "Plus aucune prise à confirmer aujourd'hui."
 }

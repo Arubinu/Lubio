@@ -4,6 +4,7 @@
 <ul>
 <li>Rappel puis relances à +15, +30 et +60 min tant que la prise n'est pas validée.</li>
 <li>Bouton « Pris ✓ » directement sur la notification, même app fermée.</li>
+<li>Tuile « Pris ✓ » dans les réglages rapides, sans ouvrir l'app.</li>
 <li>Une ou plusieurs prises par jour, chacune avec son rappel.</li>
 <li>En voyage : rappels à l'heure locale ou à l'heure de chez vous, au choix.</li>
 </ul>

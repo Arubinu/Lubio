@@ -561,5 +561,10 @@
 "deleteProtocolText":"Tā pazūd no lietotnes kopā ar saviem atgādinājumiem.",
 "languageAuto":"Tālruņa valoda ({name})",
 "translationNote":"Tulkojumi, izņemot franču un angļu, veikti automātiski: labojumi ir laipni gaidīti.",
-"pdfInEnglish":"Šajā valodā PDF kopsavilkums ir angļu valodā."
+"pdfInEnglish":"Šajā valodā PDF kopsavilkums ir angļu valodā.",
+"quickTileTitle": "Ātro iestatījumu flīze",
+"quickTileHint": "Flīze panelī, ko velkat lejup no ekrāna augšas, apstiprina nākamo dienas devu, neatverot Lubio. Ja gaida vairākas terapijas, vispirms nāk agrāk ieplānotā deva.",
+"quickTileAdd": "Pievienot flīzi",
+"quickTileManual": "Atveriet ātros iestatījumus, pieskarieties zīmulim un velciet Lubio flīzi vietā.",
+"tileNothing": "Šodien vairs nav devu, ko apstiprināt."
 }

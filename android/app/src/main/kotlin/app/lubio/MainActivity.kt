@@ -2,9 +2,11 @@
 package app.lubio
 
 import android.annotation.SuppressLint
+import android.app.StatusBarManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -38,6 +40,16 @@ class MainActivity : FlutterFragmentActivity() {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                         result.success(start(intent))
                     }
+                    "setQuickTile" -> {
+                        QuickTileService.save(
+                            this,
+                            call.argument<String>("label") ?: getString(R.string.quick_tile_label),
+                            call.argument<Boolean>("neutral") ?: false,
+                        )
+                        result.success(true)
+                    }
+                    // Android 13+: the system offers to add the tile.
+                    "addQuickTile" -> result.success(addQuickTile(call.argument<String>("label")))
                     "launcherIcon" -> result.success(currentLauncherIcon())
                     "setLauncherIcon" -> result.success(setLauncherIcon(call.arguments as String))
                     // Open a file saved by the user (PDF summary) in another app.
@@ -93,6 +105,18 @@ class MainActivity : FlutterFragmentActivity() {
                 pm.setComponentEnabledSetting(alias(other), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, flags)
             }
         }
+        return true
+    }
+
+    private fun addQuickTile(label: String?): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val manager = getSystemService(StatusBarManager::class.java) ?: return false
+        manager.requestAddTileService(
+            ComponentName(this, QuickTileService::class.java),
+            label ?: getString(R.string.quick_tile_label),
+            Icon.createWithResource(this, R.drawable.ic_stat_lubio),
+            mainExecutor,
+        ) { }
         return true
     }
 

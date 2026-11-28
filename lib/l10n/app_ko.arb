@@ -561,5 +561,10 @@
   "deleteProtocolText": "알림과 함께 앱에서 사라집니다.",
   "languageAuto": "휴대폰 언어 ({name})",
   "translationNote": "프랑스어와 영어 외의 번역은 기계 번역입니다: 수정 제안을 환영합니다.",
-  "pdfInEnglish": "이 언어에서는 PDF 요약이 영어로 제공됩니다."
+  "pdfInEnglish": "이 언어에서는 PDF 요약이 영어로 제공됩니다.",
+  "quickTileTitle": "빠른 설정 타일",
+  "quickTileHint": "화면 위에서 끌어내리는 패널의 타일로 Lubio를 열지 않고 오늘의 다음 복용을 확인합니다. 여러 치료가 대기 중이면 가장 이른 예정 복용이 먼저입니다.",
+  "quickTileAdd": "타일 추가",
+  "quickTileManual": "빠른 설정을 열고 연필을 탭한 다음 Lubio 타일을 원하는 위치로 끌어 놓으세요.",
+  "tileNothing": "오늘 확인할 복용이 더 없습니다."
 }

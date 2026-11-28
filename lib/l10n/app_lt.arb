@@ -561,5 +561,10 @@
 "deleteProtocolText":"Jis dings iš programėlės kartu su savo priminimais.",
 "languageAuto":"Telefono kalba ({name})",
 "translationNote":"Vertimai, išskyrus prancūzų ir anglų, atlikti automatiškai: pataisymai laukiami.",
-"pdfInEnglish":"Šia kalba PDF santrauka pateikiama anglų kalba."
+"pdfInEnglish":"Šia kalba PDF santrauka pateikiama anglų kalba.",
+"quickTileTitle": "Sparčiųjų nustatymų plytelė",
+"quickTileHint": "Plytelė skydelyje, kurį nutempiate nuo ekrano viršaus, patvirtina kitą dienos dozę neatidarius Lubio. Jei laukia keli gydymai, pirmiausia eina anksčiausiai suplanuota dozė.",
+"quickTileAdd": "Pridėti plytelę",
+"quickTileManual": "Atidarykite sparčiuosius nustatymus, palieskite pieštuką ir nutempkite Lubio plytelę į vietą.",
+"tileNothing": "Šiandien nebeliko dozių patvirtinti."
 }

@@ -561,5 +561,10 @@
 "deleteProtocolText":"Desaparece da app, assim como os seus lembretes.",
 "languageAuto":"Idioma do telefone ({name})",
 "translationNote":"As traduções que não são francês nem inglês foram feitas automaticamente: as correções são bem-vindas.",
-"pdfInEnglish":"Neste idioma, o resumo PDF é em inglês."
+"pdfInEnglish":"Neste idioma, o resumo PDF é em inglês.",
+"quickTileTitle": "Bloco das definições rápidas",
+"quickTileHint": "Um bloco no painel que se puxa do topo do ecrã confirma a próxima toma do dia sem abrir o Lubio. Se vários tratamentos estiverem à espera, a toma prevista mais cedo vem primeiro.",
+"quickTileAdd": "Adicionar o bloco",
+"quickTileManual": "Abra as definições rápidas, toque no lápis e arraste o bloco do Lubio para o lugar.",
+"tileNothing": "Já não há tomas para confirmar hoje."
 }

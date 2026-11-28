@@ -561,5 +561,10 @@
   "deleteProtocolText": "It disappears from the app, along with its reminders.",
   "languageAuto": "Phone language ({name})",
   "translationNote": "Translations other than French and English were machine-made: corrections are welcome.",
-  "pdfInEnglish": "The PDF summary is in English in this language."
+  "pdfInEnglish": "The PDF summary is in English in this language.",
+  "quickTileTitle": "Quick Settings tile",
+  "quickTileHint": "A tile in the panel you pull down from the top of the screen confirms the next dose of the day without opening Lubio. If several treatments are waiting, the earliest planned dose comes first.",
+  "quickTileAdd": "Add the tile",
+  "quickTileManual": "Open the Quick Settings, tap the pencil, then drag the Lubio tile into place.",
+  "tileNothing": "No dose left to confirm today."
 }

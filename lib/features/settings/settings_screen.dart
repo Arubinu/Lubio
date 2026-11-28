@@ -11,6 +11,7 @@ import '../../app/theme.dart';
 import '../../core/format/format.dart';
 import '../../core/lock/app_lock.dart';
 import '../../core/notifications/reminder_notifications.dart';
+import '../../core/platform/system_bridge.dart';
 import '../../shared/widgets.dart';
 import '../backup/backup_screens.dart';
 import '../lock/lock_screen.dart';
@@ -443,6 +444,25 @@ class RemindersSettingsPage extends StatelessWidget {
             ),
           ),
         if (s.scheduled.isNotEmpty) const _ZoneSection(),
+        if (SystemBridge.hasQuickTile)
+          SettingsSection(
+            title: context.l10n.quickTileTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(context.l10n.quickTileHint, style: body),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () async {
+                    // Android 13+ asks; older versions: by hand.
+                    final asked = await SystemBridge.addQuickTile(context.l10n.notifActionTaken);
+                    if (!asked && context.mounted) showToast(context, context.l10n.quickTileManual);
+                  },
+                  child: Text(context.l10n.quickTileAdd),
+                ),
+              ],
+            ),
+          ),
         SettingsSection(
           title: context.l10n.test,
           child: Column(

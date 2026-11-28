@@ -561,5 +561,10 @@
 "deleteProtocolText":"Ze verdwijnt uit de app, samen met haar herinneringen.",
 "languageAuto":"Taal van de telefoon ({name})",
 "translationNote":"Vertalingen behalve Frans en Engels zijn automatisch gemaakt: verbeteringen zijn welkom.",
-"pdfInEnglish":"In deze taal is het PDF-overzicht in het Engels."
+"pdfInEnglish":"In deze taal is het PDF-overzicht in het Engels.",
+"quickTileTitle": "Tegel in Snelle instellingen",
+"quickTileHint": "Een tegel in het paneel dat u van de bovenkant van het scherm omlaag trekt, bevestigt de volgende inname van de dag zonder Lubio te openen. Wachten meerdere behandelingen, dan komt de vroegst geplande inname eerst.",
+"quickTileAdd": "Tegel toevoegen",
+"quickTileManual": "Open Snelle instellingen, tik op het potlood en sleep de Lubio-tegel op zijn plaats.",
+"tileNothing": "Vandaag niets meer te bevestigen."
 }

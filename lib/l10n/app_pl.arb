@@ -561,5 +561,10 @@
 "deleteProtocolText":"Zniknie z aplikacji razem ze swoimi przypomnieniami.",
 "languageAuto":"Język telefonu ({name})",
 "translationNote":"Tłumaczenia inne niż francuskie i angielskie zostały wykonane automatycznie: poprawki są mile widziane.",
-"pdfInEnglish":"W tym języku podsumowanie PDF jest po angielsku."
+"pdfInEnglish":"W tym języku podsumowanie PDF jest po angielsku.",
+"quickTileTitle": "Kafelek szybkich ustawień",
+"quickTileHint": "Kafelek w panelu ściąganym z górnej krawędzi ekranu potwierdza kolejną dawkę dnia bez otwierania Lubio. Jeśli czeka kilka terapii, najpierw idzie dawka zaplanowana najwcześniej.",
+"quickTileAdd": "Dodaj kafelek",
+"quickTileManual": "Otwórz szybkie ustawienia, dotknij ołówka i przeciągnij kafelek Lubio na miejsce.",
+"tileNothing": "Dziś nie ma już dawek do potwierdzenia."
 }

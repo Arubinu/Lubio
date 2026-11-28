@@ -93,7 +93,8 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   *Fait :* zones de toucher de 48 dp, libellés, police ×2 sans débordement, contrastes ≥ 4,5 (tests automatiques).
 - [x] **Langues** : langues européennes et langues les plus parlées dans le monde.
   *Fait :* 38 langues, dont l'arabe, le persan et l'ourdou (de droite à gauche). Traductions automatiques, à faire relire. Le PDF reste en anglais pour l'arabe, le persan, l'ourdou, le hindi, le bengali, le chinois, le japonais et le coréen (sa police n'a pas ces écritures).
-- [ ] *À confirmer* : tuile « Pris ✓ » dans les réglages rapides d'Android.
+- [x] **Tuile « Pris ✓ »** dans les réglages rapides d'Android.
+  *Fait :* confirme la prochaine prise du jour (la plus tôt prévue, tous traitements confondus) et l'annonce par une courte notification. Icône neutre si l'app est déguisée ou en mode discret. Réglages › Rappels › « Ajouter la tuile » (Android 13+, sinon à la main).
 
 ## Reste à faire
 
@@ -101,6 +102,7 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - le changement d'icône ;
   - plusieurs prises par jour avec les notifications ;
   - « Ouvrir » sur le PDF ;
-  - « Pris ✓ » app fermée.
+  - « Pris ✓ » app fermée ;
+  - la tuile des réglages rapides.
 - [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

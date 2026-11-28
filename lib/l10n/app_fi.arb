@@ -561,5 +561,10 @@
 "deleteProtocolText":"Se katoaa sovelluksesta muistutuksineen.",
 "languageAuto":"Puhelimen kieli ({name})",
 "translationNote":"Muut käännökset kuin ranska ja englanti on tehty konekäännöksenä: korjaukset ovat tervetulleita.",
-"pdfInEnglish":"Tällä kielellä PDF-yhteenveto on englanniksi."
+"pdfInEnglish":"Tällä kielellä PDF-yhteenveto on englanniksi.",
+"quickTileTitle": "Pika-asetusten ruutu",
+"quickTileHint": "Näytön yläreunasta alas vedettävän paneelin ruutu vahvistaa päivän seuraavan annoksen avaamatta Lubiota. Jos useampi hoito odottaa, aikaisimmaksi suunniteltu annos tulee ensin.",
+"quickTileAdd": "Lisää ruutu",
+"quickTileManual": "Avaa pika-asetukset, napauta kynää ja vedä Lubion ruutu paikalleen.",
+"tileNothing": "Tänään ei ole enää vahvistettavia annoksia."
 }
