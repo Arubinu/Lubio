@@ -31,6 +31,16 @@ Future<void> main() async {
   runApp(AppScope(state: state, child: const LubioApp()));
 }
 
+/// Run by TimezoneReceiver.kt when the time zone or the clock changes, app
+/// closed or not: rebuilds the reminders at the right instants.
+@pragma('vm:entry-point')
+Future<void> timezoneChanged() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await setupTimezone();
+  await ReminderNotifications.init();
+  await ReminderNotifications.rescheduleWindow();
+}
+
 class LubioApp extends StatelessWidget {
   const LubioApp({super.key});
 

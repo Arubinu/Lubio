@@ -25,6 +25,8 @@ import 'package:lubio/features/backup/backup_screens.dart';
 import 'package:lubio/features/journal/journal_view.dart';
 import 'package:lubio/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -174,6 +176,12 @@ void main() {
     await tester.tap(find.byIcon(Icons.history_rounded));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  shot('dark_reminders_zone', height: 1700, home: () => const RemindersSettingsPage(), prepare: (store) async {
+    tzdata.initializeTimeZones();
+    tz.setLocalLocation(tz.getLocation('America/New_York'));
+    await store.setHomeZone('Europe/Paris');
   });
 
   shot('dark_data_settings', height: 1400, home: () => const DataSettingsPage());

@@ -256,7 +256,9 @@ class ReminderNotifications {
     if (!await _store.reminderEnabled()) return;
 
     final mode = await _mode();
-    final now = tz.TZDateTime.now(tz.local);
+    // Phone time, or the home time zone (travel option).
+    final zone = scheduleLocation(await _store.homeZone());
+    final now = tz.TZDateTime.now(zone);
 
     for (var i = 0; i < list.length && i < maxTreatments; i++) {
       final treatment = list[i];
@@ -271,7 +273,7 @@ class ReminderNotifications {
         for (var dose = 0; dose < treatment.dosesPerDay; dose++) {
           if (intakes.any((r) => r.treatmentId == treatment.id && r.day == day && r.dose == dose && !r.test)) continue;
           final m = treatment.times[dose];
-          final planned = tz.TZDateTime(tz.local, date.year, date.month, date.day, m ~/ 60, m % 60);
+          final planned = tz.TZDateTime(zone, date.year, date.month, date.day, m ~/ 60, m % 60);
           final times = [planned, for (final delay in followUpDelays) planned.add(delay)];
           for (var slot = 0; slot < times.length; slot++) {
             if (!times[slot].isAfter(now)) continue;

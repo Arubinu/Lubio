@@ -356,6 +356,13 @@ class IntakeStore {
     ]);
   }
 
+  /// Home time zone when reminders keep the home time (travel option), null
+  /// when they follow the phone.
+  Future<String?> homeZone() => _prefs.getString('reminders.homeZone');
+
+  Future<void> setHomeZone(String? zone) =>
+      zone == null ? _prefs.remove('reminders.homeZone') : _prefs.setString('reminders.homeZone', zone);
+
   Future<bool> stealth() async => await _prefs.getBool(_kStealth) ?? false;
 
   Future<void> setStealth(bool value) => _prefs.setBool(_kStealth, value);

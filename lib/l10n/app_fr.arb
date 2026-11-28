@@ -1311,5 +1311,40 @@
     }
   },
   "csvSaved": "Historique enregistré. Ce fichier n’est pas chiffré : gardez-le en lieu sûr.",
-  "reportCardCsv": "Ou tout l’historique en CSV, pour un tableur."
+  "reportCardCsv": "Ou tout l’historique en CSV, pour un tableur.",
+  "zoneTitle": "Voyage et fuseau horaire",
+  "zoneLocal": "Heure locale",
+  "zoneHome": "Heure de chez moi",
+  "zoneLocalExplain": "Le rappel suit l'heure du téléphone : 20:00 reste 20:00 où que vous soyez.",
+  "zoneHomeExplain": "Le rappel garde l'heure de {zone}. En voyage, il arrive à l'heure locale correspondante.",
+  "@zoneHomeExplain": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "zoneHereNow": "Ici, {home} à {zone} correspond à {local}.",
+  "@zoneHereNow": {
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      },
+      "local": {
+        "type": "String"
+      }
+    }
+  },
+  "zoneUseCurrent": "Prendre le fuseau actuel ({zone}) comme référence",
+  "@zoneUseCurrent": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "zoneAdvice": "Lubio ne recommande ni l'un ni l'autre. En cas de doute pour votre traitement, demandez à votre médecin ou à votre pharmacien."
 }

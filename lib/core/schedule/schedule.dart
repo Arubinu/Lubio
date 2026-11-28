@@ -55,10 +55,14 @@ int periodIndex(Treatment t, DateTime date) {
 DateTime periodStart(Treatment t, DateTime date) =>
     dateOnly(date).subtract(Duration(days: periodIndex(t, date)));
 
-/// Planned time of [dose] (0 = first of the day) on [date].
+/// Phone time zone minus the "home" time zone when reminders keep the home
+/// time (travel option), zero otherwise. Set by AppState.
+Duration plannedShift = Duration.zero;
+
+/// Planned time of [dose] (0 = first of the day) on [date], in phone time.
 DateTime plannedAt(Treatment t, DateTime date, [int dose = 0]) {
   final m = t.times[dose.clamp(0, t.dosesPerDay - 1)];
-  return DateTime(date.year, date.month, date.day, m ~/ 60, m % 60);
+  return DateTime(date.year, date.month, date.day, m ~/ 60, m % 60).add(plannedShift);
 }
 
 /// Next dose day on or after [from] (null for on-demand treatments).

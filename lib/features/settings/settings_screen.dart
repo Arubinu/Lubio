@@ -19,6 +19,7 @@ import 'permission_checklist.dart';
 import '../../l10n/l10n.dart';
 import '../../core/model/treatment.dart';
 import 'launcher_icon_picker.dart';
+import '../../core/time/timezone_setup.dart';
 
 String _themeLabel(L10n l, ThemeMode m) => switch (m) {
   ThemeMode.light => l.themeLight,
@@ -441,6 +442,7 @@ class RemindersSettingsPage extends StatelessWidget {
               ],
             ),
           ),
+        if (s.scheduled.isNotEmpty) const _ZoneSection(),
         SettingsSection(
           title: context.l10n.test,
           child: Column(
@@ -468,6 +470,53 @@ class RemindersSettingsPage extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Travel option: phone time, or the time of a home time zone.
+class _ZoneSection extends StatelessWidget {
+  const _ZoneSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    final home = s.homeZone;
+    final here = localZoneName;
+    final shift = zoneShift(home);
+    final sample = s.scheduled.first.minutes;
+    final localSample = DateTime(2000, 1, 1, sample ~/ 60, sample % 60).add(shift);
+    final small = lubioText(12, color: k.textSecondary, height: 1.4);
+    return SettingsSection(
+      title: l.zoneTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SegmentedChoice<bool>(
+            choices: [SegmentOption(false, l.zoneLocal), SegmentOption(true, l.zoneHome)],
+            selected: home != null,
+            onChanged: (h) => s.setHomeZone(h ? here : null),
+          ),
+          const SizedBox(height: 10),
+          Text(home == null ? l.zoneLocalExplain : l.zoneHomeExplain(zoneLabel(home)), style: small),
+          if (home != null && shift != Duration.zero) ...[
+            const SizedBox(height: 6),
+            Text(
+              l.zoneHereNow(minutesLabel(sample), zoneLabel(home), hhmm(localSample)),
+              style: lubioText(12, weight: FontWeight.w600, color: k.text, tabular: true),
+            ),
+          ],
+          if (home != null && home != here)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(onPressed: () => s.setHomeZone(here), child: Text(l.zoneUseCurrent(zoneLabel(here)))),
+            ),
+          const SizedBox(height: 6),
+          Text(l.zoneAdvice, style: lubioText(11, color: k.textMuted, height: 1.4)),
+        ],
+      ),
     );
   }
 }

@@ -6,6 +6,28 @@ import 'package:timezone/timezone.dart' as tz;
 
 bool _initialized = false;
 
+/// Name of the phone time zone ("Europe/Paris").
+String get localZoneName => tz.local.name;
+
+/// Where reminders are computed: the phone zone, or [home] (travel option).
+tz.Location scheduleLocation(String? home) {
+  if (home == null) return tz.local;
+  try {
+    return tz.getLocation(home);
+  } catch (_) {
+    return tz.local;
+  }
+}
+
+/// Phone zone offset minus the offset of [home], now (zero without [home]).
+Duration zoneShift(String? home) {
+  if (home == null) return Duration.zero;
+  return tz.TZDateTime.now(tz.local).timeZoneOffset - tz.TZDateTime.now(scheduleLocation(home)).timeZoneOffset;
+}
+
+/// "Paris", "New York": last part of the IANA name, readable.
+String zoneLabel(String name) => name.split('/').last.replaceAll('_', ' ');
+
 /// Loads the IANA database and sets `tz.local` to the device time zone.
 /// Safe to call several times and from the background isolate.
 Future<void> setupTimezone() async {

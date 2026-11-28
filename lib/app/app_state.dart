@@ -20,6 +20,7 @@ import '../core/notifications/reminder_notifications.dart';
 import '../core/platform/system_bridge.dart';
 import '../core/schedule/schedule.dart';
 import 'theme.dart';
+import '../core/time/timezone_setup.dart';
 
 /// What the reminders need from the system, checked on every resume.
 class Permissions {
@@ -81,6 +82,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   bool locked = false;
   bool deviceLockAvailable = false;
 
+  /// Home time zone when reminders keep the home time, null: phone time.
+  String? homeZone;
+
   /// Icon of the app on the home screen (see LauncherIconPicker).
   String launcherIcon = 'lubio';
   DateTime? _backgroundAt;
@@ -125,6 +129,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> _loadSystem() async {
+    // Back from a trip: the phone time zone may have changed.
+    await setupTimezone();
     final colors = await SystemBridge.accentColors();
     systemAccent = colors == null ? null : Accent(Color(colors.$1), Color(colors.$2));
     deviceLockAvailable = await AppLock.deviceLockAvailable();
@@ -178,6 +184,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     lockMode = mode;
     lockDelay = await _store.lockDelay();
+    homeZone = await _store.homeZone();
+    plannedShift = zoneShift(homeZone);
     now = DateTime.now();
     loaded = true;
     notifyListeners();
@@ -431,6 +439,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> removeTreatment(Treatment t) async {
     await _store.saveTreatments(treatments.where((x) => x.id != t.id).toList());
+    await refresh(reschedule: true);
+  }
+
+  /// Reminders follow the phone (null) or keep the time of [zone].
+  Future<void> setHomeZone(String? zone) async {
+    await _store.setHomeZone(zone);
     await refresh(reschedule: true);
   }
 
