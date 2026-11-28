@@ -588,5 +588,8 @@
   "profileDeleteText": "A személy kezelései, előzményei és naplója törlődnek erről a telefonról. Előtte érdemes biztonsági mentést készíteni.",
   "profileAdded": "{name} profilja létrejött. A kezeléseket a(z) {tab} lapon adhatja hozzá.",
   "profileDeleted": "{name} profilja törölve",
-  "profileTreatments": "{n, plural, =0{Nincs kezelés} =1{1 kezelés} other{{n} kezelés}}"
+  "profileTreatments": "{n, plural, =0{Nincs kezelés} =1{1 kezelés} other{{n} kezelés}}",
+  "backupWhoTitle": "Kiről készüljön mentés",
+  "backupWhoAll": "Mindenki",
+  "backupWhoHint": "Csak erről a személyről: kezelései, előzményei és naplója. Másik telefonra importálva felülírják annak a telefonnak az adatait."
 }

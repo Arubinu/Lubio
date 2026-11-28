@@ -588,5 +588,8 @@
   "profileDeleteText": "Pengobatan, riwayat, dan jurnalnya akan dihapus dari ponsel ini. Sebaiknya buat cadangan dulu.",
   "profileAdded": "Profil {name} dibuat. Tambahkan pengobatannya di tab {tab}.",
   "profileDeleted": "Profil {name} dihapus",
-  "profileTreatments": "{n, plural, =0{Tidak ada pengobatan} =1{1 pengobatan} other{{n} pengobatan}}"
+  "profileTreatments": "{n, plural, =0{Tidak ada pengobatan} =1{1 pengobatan} other{{n} pengobatan}}",
+  "backupWhoTitle": "Siapa yang dicadangkan",
+  "backupWhoAll": "Semua orang",
+  "backupWhoHint": "Hanya orang ini: pengobatan, riwayat, dan jurnalnya. Jika diimpor di ponsel lain, data itu menggantikan data ponsel tersebut."
 }

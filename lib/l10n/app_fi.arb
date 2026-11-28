@@ -588,5 +588,8 @@
   "profileDeleteText": "Henkilön hoidot, historia ja päiväkirja poistetaan tästä puhelimesta. Tee varmuuskopio ensin.",
   "profileAdded": "Profiili {name} luotu. Lisää hoidot välilehdellä {tab}.",
   "profileDeleted": "Profiili {name} poistettu",
-  "profileTreatments": "{n, plural, =0{Ei hoitoja} =1{1 hoito} other{{n} hoitoa}}"
+  "profileTreatments": "{n, plural, =0{Ei hoitoja} =1{1 hoito} other{{n} hoitoa}}",
+  "backupWhoTitle": "Keneltä varmuuskopioidaan",
+  "backupWhoAll": "Kaikki",
+  "backupWhoHint": "Vain tämä henkilö: hoidot, historia ja päiväkirja. Toiseen puhelimeen tuotuina ne korvaavat sen puhelimen tiedot."
 }

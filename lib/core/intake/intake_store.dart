@@ -457,6 +457,21 @@ class IntakeStore {
     await _prefs.setInt('lock.pinLength', length);
   }
 
+  /// Wrong codes in a row, and the end of the current pause (kept on disk so
+  /// that closing the app does not reset them).
+  Future<int> pinFailures() async => await _prefs.getInt('lock.failures') ?? 0;
+
+  Future<void> setPinFailures(int n) => _prefs.setInt('lock.failures', n);
+
+  Future<DateTime?> pinBlockedUntil() async {
+    final ms = await _prefs.getInt('lock.blockedUntil');
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  Future<void> setPinBlockedUntil(DateTime? until) => until == null
+      ? _prefs.remove('lock.blockedUntil')
+      : _prefs.setInt('lock.blockedUntil', until.millisecondsSinceEpoch);
+
   Future<void> clearPin() async {
     await _prefs.remove('lock.pinHash');
     await _prefs.remove('lock.pinSalt');

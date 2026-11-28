@@ -25,6 +25,11 @@ import '../model/treatment.dart';
 const backupFormat = 'lubio-backup';
 const backupVersion = 1;
 const backupIterations = 150000;
+
+/// Accepted at import: a crafted file cannot freeze the app with a huge
+/// count, nor weaken a file with a tiny one.
+const _minIterations = 100000;
+const _maxIterations = 5000000;
 const minBackupCodeLength = 8;
 const _aad = 'lubio-backup:1';
 
@@ -79,13 +84,31 @@ class BackupContent {
     settings: Map<String, Object?>.from(j['settings'] as Map? ?? const {}),
   );
 
-  static Future<BackupContent> collect(IntakeStore store) async => BackupContent(
-    exportedAt: DateTime.now(),
-    treatments: await store.treatments(),
-    intakes: [for (final r in await store.intakes()) if (!r.test) r],
-    journal: await store.journal(),
-    profiles: await store.profiles(),
-    settings: {
+  /// Everything, or only the person [profileId]: their treatments, history
+  /// and journal, as the data of a single person (no profile list).
+  static Future<BackupContent> collect(IntakeStore store, {String? profileId}) async {
+    var treatments = await store.treatments();
+    var intakes = [for (final r in await store.intakes()) if (!r.test) r];
+    var journal = await store.journal();
+    var profiles = await store.profiles();
+    if (profileId != null) {
+      treatments = [for (final t in treatments) if (t.profile == profileId) t.copyWith(profile: defaultProfileId)];
+      final ids = {for (final t in treatments) t.id};
+      intakes = [for (final r in intakes) if (ids.contains(r.treatmentId)) r];
+      journal = [for (final e in journal) if (e.profile == profileId) e.withProfile(defaultProfileId)];
+      profiles = const [];
+    }
+    return BackupContent(
+      exportedAt: DateTime.now(),
+      treatments: treatments,
+      intakes: intakes,
+      journal: journal,
+      profiles: profiles,
+      settings: await _settings(store),
+    );
+  }
+
+  static Future<Map<String, Object?>> _settings(IntakeStore store) async => {
       'reminders': await store.reminderEnabled(),
       'reminderMinutes': await store.reminderMinutes(),
       'stealth': await store.stealth(),
@@ -93,8 +116,7 @@ class BackupContent {
       'accent': await store.accent(),
       'supplyAlerts': await store.supplyAlerts(),
       'yesterdayCheck': await store.yesterdayCheck(),
-    },
-  );
+  };
 
   /// Replaces the data of this device with the backup.
   Future<void> restore(IntakeStore store) async {
@@ -162,13 +184,20 @@ Future<Uint8List> _encryptJob(List<Object> args) async {
 
 /// Throws [BackupException] for a file that is not a Lubio backup, a newer
 /// format, or a wrong code.
-Future<BackupContent> decryptBackup(Uint8List bytes, String code) async {
-  final json = await compute(_decryptJob, [bytes, code]);
-  return BackupContent.fromJson(jsonDecode(json) as Map<String, Object?>);
+///
+/// [minIterations] is only lowered by tests (fast files).
+Future<BackupContent> decryptBackup(Uint8List bytes, String code, {@visibleForTesting int minIterations = _minIterations}) async {
+  final json = await compute(_decryptJob, [bytes, code, minIterations]);
+  try {
+    return BackupContent.fromJson(jsonDecode(json) as Map<String, Object?>);
+  } on Object {
+    // Readable but not the expected content.
+    throw const BackupException(BackupError.notABackup);
+  }
 }
 
 Future<String> _decryptJob(List<Object> args) async {
-  final bytes = args[0] as Uint8List, code = args[1] as String;
+  final bytes = args[0] as Uint8List, code = args[1] as String, minIterations = args[2] as int;
   final Map<String, Object?> env;
   try {
     env = jsonDecode(utf8.decode(bytes)) as Map<String, Object?>;
@@ -184,7 +213,11 @@ Future<String> _decryptJob(List<Object> args) async {
   try {
     final kdf = env['kdf']! as Map<String, Object?>;
     final cipher = env['cipher']! as Map<String, Object?>;
-    final key = await _derive(code, base64Decode(kdf['salt']! as String), kdf['iterations']! as int);
+    final iterations = kdf['iterations']! as int;
+    if (iterations < minIterations || iterations > _maxIterations) {
+      throw const BackupException(BackupError.notABackup);
+    }
+    final key = await _derive(code, base64Decode(kdf['salt']! as String), iterations);
     final clear = await AesGcm.with256bits().decrypt(
       SecretBox(
         base64Decode(env['data']! as String),

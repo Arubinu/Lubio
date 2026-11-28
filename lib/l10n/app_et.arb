@@ -588,5 +588,8 @@
   "profileDeleteText": "Selle inimese ravi, ajalugu ja päevik kustutatakse sellest telefonist. Tee enne parem varukoopia.",
   "profileAdded": "Profiil {name} loodud. Lisa ravi vahekaardil {tab}.",
   "profileDeleted": "Profiil {name} kustutatud",
-  "profileTreatments": "{n, plural, =0{Ravi pole} =1{1 ravi} other{{n} ravi}}"
+  "profileTreatments": "{n, plural, =0{Ravi pole} =1{1 ravi} other{{n} ravi}}",
+  "backupWhoTitle": "Kelle andmed varundada",
+  "backupWhoAll": "Kõik",
+  "backupWhoHint": "Ainult see inimene: tema ravi, ajalugu ja päevik. Teise telefoni importimisel asendavad need selle telefoni andmed."
 }

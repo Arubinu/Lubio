@@ -608,6 +608,7 @@ class ReminderNotifications {
           playSound: false,
           enableVibration: false,
           timeoutAfter: 8000,
+          visibility: NotificationVisibility.private,
         ),
       ),
     );

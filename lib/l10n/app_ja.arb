@@ -588,5 +588,8 @@
   "profileDeleteText": "この人の治療、履歴、日記がこのスマートフォンから消去されます。先にバックアップをおすすめします。",
   "profileAdded": "{name}のプロフィールを作成しました。{tab}タブで治療を追加してください。",
   "profileDeleted": "{name}のプロフィールを削除しました",
-  "profileTreatments": "{n, plural, =0{治療なし} =1{治療 1件} other{治療 {n}件}}"
+  "profileTreatments": "{n, plural, =0{治療なし} =1{治療 1件} other{治療 {n}件}}",
+  "backupWhoTitle": "バックアップする人",
+  "backupWhoAll": "全員",
+  "backupWhoHint": "この人のみ：治療、履歴、日記。別のスマートフォンに読み込むと、そのスマートフォンのデータを置き換えます。"
 }

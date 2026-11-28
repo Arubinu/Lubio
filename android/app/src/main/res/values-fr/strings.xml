@@ -8,5 +8,6 @@
     <string name="quick_tile_label">Pris ✓</string>
     <!-- Home screen widget (HomeWidgetProvider.kt), until the app sends its texts. -->
     <string name="widget_label">Prochaine prise</string>
+    <string name="widget_open_app">Ouvrez Lubio pour afficher la prochaine prise.</string>
     <string name="widget_description">Prochaine prise, un bouton Pris ✓ et le stock restant.</string>
 </resources>

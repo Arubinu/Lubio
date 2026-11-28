@@ -588,5 +588,8 @@
   "profileDeleteText": "Liệu trình, lịch sử và nhật ký của người này sẽ bị xóa khỏi điện thoại. Nên sao lưu trước.",
   "profileAdded": "Đã tạo hồ sơ của {name}. Thêm liệu trình trong thẻ {tab}.",
   "profileDeleted": "Đã xóa hồ sơ của {name}",
-  "profileTreatments": "{n, plural, =0{Chưa có liệu trình} =1{1 liệu trình} other{{n} liệu trình}}"
+  "profileTreatments": "{n, plural, =0{Chưa có liệu trình} =1{1 liệu trình} other{{n} liệu trình}}",
+  "backupWhoTitle": "Sao lưu cho ai",
+  "backupWhoAll": "Mọi người",
+  "backupWhoHint": "Chỉ người này: liệu trình, lịch sử và nhật ký. Khi nhập vào điện thoại khác, chúng sẽ thay thế dữ liệu của điện thoại đó."
 }

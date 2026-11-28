@@ -588,5 +588,8 @@
   "profileDeleteText": "Le sue terapie, la cronologia e il diario verranno cancellati da questo telefono. Meglio fare prima un backup.",
   "profileAdded": "Profilo di {name} creato. Aggiungi le sue terapie nella scheda {tab}.",
   "profileDeleted": "Profilo di {name} eliminato",
-  "profileTreatments": "{n, plural, =0{Nessuna terapia} =1{1 terapia} other{{n} terapie}}"
+  "profileTreatments": "{n, plural, =0{Nessuna terapia} =1{1 terapia} other{{n} terapie}}",
+  "backupWhoTitle": "Di chi fare il backup",
+  "backupWhoAll": "Tutti",
+  "backupWhoHint": "Solo questa persona: le sue terapie, la cronologia e il diario. Importati su un altro telefono, sostituiscono i dati di quel telefono."
 }

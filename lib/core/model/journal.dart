@@ -49,6 +49,9 @@ class JournalEntry {
     profile: profile,
   );
 
+  JournalEntry withProfile(String id) =>
+      JournalEntry(id: this.id, day: day, at: at, tags: tags, note: note, profile: id);
+
   Map<String, Object?> toJson() => {
     'id': id,
     'day': day,

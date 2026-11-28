@@ -1506,5 +1506,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "backupWhoTitle": "Qui sauvegarder",
+  "backupWhoAll": "Tout le monde",
+  "backupWhoHint": "Seulement cette personne : ses traitements, son historique et son journal. À l'import sur un autre téléphone, ils remplacent les données de celui-ci."
 }

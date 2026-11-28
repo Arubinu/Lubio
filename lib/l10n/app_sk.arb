@@ -588,5 +588,8 @@
   "profileDeleteText": "Liečba, história a denník tejto osoby budú z telefónu vymazané. Najprv radšej vytvorte zálohu.",
   "profileAdded": "Profil {name} bol vytvorený. Liečbu pridajte na karte {tab}.",
   "profileDeleted": "Profil {name} bol odstránený",
-  "profileTreatments": "{n, plural, =0{Žiadna liečba} =1{1 liečba} few{{n} liečby} other{{n} liečob}}"
+  "profileTreatments": "{n, plural, =0{Žiadna liečba} =1{1 liečba} few{{n} liečby} other{{n} liečob}}",
+  "backupWhoTitle": "Koho zálohovať",
+  "backupWhoAll": "Všetkých",
+  "backupWhoHint": "Len túto osobu: jej liečbu, históriu a denník. Po importe do iného telefónu nahradia údaje v tom telefóne."
 }

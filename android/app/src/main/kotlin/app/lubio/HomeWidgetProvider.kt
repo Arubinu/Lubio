@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.lubio
 
+import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -32,7 +33,11 @@ class HomeWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         when (intent.action) {
             LubioWidgetPlugin.ACTION_REFRESH -> refreshAll(context)
-            ACTION_TAKE -> QuickTileService.take(context.applicationContext)
+            ACTION_TAKE -> {
+                // Widgets on the lock screen (some tablets): only once unlocked.
+                val keyguard = context.getSystemService(KeyguardManager::class.java)
+                if (keyguard?.isKeyguardLocked != true) QuickTileService.take(context.applicationContext)
+            }
         }
     }
 
@@ -56,7 +61,7 @@ class HomeWidgetProvider : AppWidgetProvider() {
             val raw = context.getSharedPreferences(LubioWidgetPlugin.PREFS, Context.MODE_PRIVATE)
                 .getString(LubioWidgetPlugin.KEY, null)
             var title = context.getString(R.string.widget_label)
-            var detail = ""
+            var detail = if (raw == null) context.getString(R.string.widget_open_app) else ""
             var canTake = false
             if (raw != null) {
                 try {

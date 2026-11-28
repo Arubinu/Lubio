@@ -588,5 +588,8 @@
   "profileDeleteText": "Personens behandlinger, historik og dagbog slettes fra denne telefon. Tag gerne en sikkerhedskopi først.",
   "profileAdded": "Profil for {name} oprettet. Tilføj behandlinger på fanen {tab}.",
   "profileDeleted": "Profil for {name} slettet",
-  "profileTreatments": "{n, plural, =0{Ingen behandling} =1{1 behandling} other{{n} behandlinger}}"
+  "profileTreatments": "{n, plural, =0{Ingen behandling} =1{1 behandling} other{{n} behandlinger}}",
+  "backupWhoTitle": "Hvem skal sikkerhedskopieres",
+  "backupWhoAll": "Alle",
+  "backupWhoHint": "Kun denne person: behandlinger, historik og dagbog. Importeret på en anden telefon erstatter de dataene på den telefon."
 }

@@ -10,6 +10,7 @@ import '../../app/app_state.dart';
 import '../../app/theme.dart';
 import '../../core/backup/backup.dart';
 import '../../core/format/format.dart';
+import '../../core/platform/system_bridge.dart';
 import '../../shared/widgets.dart';
 import '../settings/settings_screen.dart';
 import '../../l10n/l10n.dart';
@@ -31,6 +32,9 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
   bool _own = false;
   bool _noted = false;
   bool _busy = false;
+
+  /// Only this person (several people followed), null: everyone.
+  String? _person;
   final _ownCtrl = TextEditingController();
 
   @override
@@ -46,7 +50,7 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
     final title = context.l10n.saveBackupDialog;
     setState(() => _busy = true);
     try {
-      final bytes = await s.exportBackup(_effectiveCode);
+      final bytes = await s.exportBackup(_effectiveCode, profileId: _person);
       final uri = await FilePicker.saveFile(
         fileName: backupFileName(DateTime.now()),
         bytes: bytes,
@@ -79,6 +83,36 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
           style: body,
         ),
         const SizedBox(height: 14),
+        if (AppScope.of(context).multiProfile)
+          SettingsSection(
+            title: context.l10n.backupWhoTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: Text(context.l10n.backupWhoAll),
+                      selected: _person == null,
+                      onSelected: (_) => setState(() => _person = null),
+                    ),
+                    for (final p in AppScope.of(context).profiles)
+                      ChoiceChip(
+                        label: Text(p.name),
+                        selected: _person == p.id,
+                        onSelected: (_) => setState(() => _person = p.id),
+                      ),
+                  ],
+                ),
+                if (_person != null) ...[
+                  const SizedBox(height: 10),
+                  Text(context.l10n.backupWhoHint, style: body),
+                ],
+              ],
+            ),
+          ),
         SettingsSection(
           title: context.l10n.backupCode,
           child: Column(
@@ -133,7 +167,7 @@ class _ExportBackupScreenState extends State<ExportBackupScreen> {
                     Expanded(
                       child: TextButton.icon(
                         onPressed: () async {
-                          await Clipboard.setData(ClipboardData(text: _code));
+                          await SystemBridge.copySecret(_code);
                           if (context.mounted) showToast(context, context.l10n.codeCopied);
                         },
                         icon: const Icon(Icons.copy_rounded, size: 18),

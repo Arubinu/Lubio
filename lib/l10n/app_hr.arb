@@ -588,5 +588,8 @@
   "profileDeleteText": "Liječenje, povijest i dnevnik te osobe bit će izbrisani s ovog telefona. Prije toga napravite sigurnosnu kopiju.",
   "profileAdded": "Profil {name} izrađen. Liječenje dodajte na kartici {tab}.",
   "profileDeleted": "Profil {name} izbrisan",
-  "profileTreatments": "{n, plural, =0{Nema liječenja} =1{1 liječenje} few{{n} liječenja} other{{n} liječenja}}"
+  "profileTreatments": "{n, plural, =0{Nema liječenja} =1{1 liječenje} few{{n} liječenja} other{{n} liječenja}}",
+  "backupWhoTitle": "Koga sigurnosno kopirati",
+  "backupWhoAll": "Sve",
+  "backupWhoHint": "Samo ovu osobu: njezino liječenje, povijest i dnevnik. Pri uvozu na drugi telefon zamjenjuju podatke tog telefona."
 }

@@ -588,5 +588,8 @@
   "profileDeleteText": "Bu kişinin tedavileri, geçmişi ve günlüğü bu telefondan silinir. Önce bir yedek almanız önerilir.",
   "profileAdded": "{name} profili oluşturuldu. Tedavileri {tab} sekmesinden ekleyin.",
   "profileDeleted": "{name} profili silindi",
-  "profileTreatments": "{n, plural, =0{Tedavi yok} =1{1 tedavi} other{{n} tedavi}}"
+  "profileTreatments": "{n, plural, =0{Tedavi yok} =1{1 tedavi} other{{n} tedavi}}",
+  "backupWhoTitle": "Kimin yedeği alınsın",
+  "backupWhoAll": "Herkes",
+  "backupWhoHint": "Yalnızca bu kişi: tedavileri, geçmişi ve günlüğü. Başka bir telefona aktarıldığında o telefonun verilerinin yerini alır."
 }

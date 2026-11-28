@@ -188,7 +188,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         : profiles.isEmpty
         ? defaultProfileId
         : profiles.first.id;
-    bool mine(String id) => !multiProfile || id == profileId;
+    final known = {for (final p in profiles) p.id};
+    bool mine(String id) =>
+        !multiProfile || id == profileId || (!known.contains(id) && profileId == profiles.first.id);
     treatments = [for (final t in allTreatments) if (mine(t.profile)) t];
     final ids = {for (final t in treatments) t.id};
     intakes = multiProfile ? [for (final r in allIntakes) if (ids.contains(r.treatmentId)) r] : allIntakes;
@@ -223,13 +225,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     }
     lockMode = mode;
     lockDelay = await _store.lockDelay();
+    pinBlockedUntil = await _store.pinBlockedUntil();
     homeZone = await _store.homeZone();
     plannedShift = zoneShift(homeZone);
     now = DateTime.now();
     loaded = true;
     notifyListeners();
     await _syncQuickTile();
-    await HomeWidget.push(allTreatments, allIntakes, profiles, lookupL10n(locale), stealth: stealth);
+    // On the home screen: the alias when discreet or when the app is locked.
+    await HomeWidget.push(allTreatments, allIntakes, profiles, lookupL10n(locale), stealth: stealth || lockMode != LockMode.none);
   }
 
   /// Label in the app language, neutral icon when disguised or discreet.
@@ -668,8 +672,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   // ---------------------------------------------------------------------------
   // Backup
 
-  Future<Uint8List> exportBackup(String code) async =>
-      encryptBackup(await BackupContent.collect(_store), code);
+  /// Everyone, or only the person [profileId].
+  Future<Uint8List> exportBackup(String code, {String? profileId}) async =>
+      encryptBackup(await BackupContent.collect(_store, profileId: profileId), code);
 
   /// Replaces the data of this device with [content].
   /// The app lock of this device is kept (it is not part of backups).
@@ -709,20 +714,33 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return ok;
   }
 
-  /// Wrong codes in a row; after 5, a 30 s pause per further attempt.
-  int _pinFailures = 0;
+  /// After 5 wrong codes in a row, a pause before each new attempt: 30 s,
+  /// then doubled each time, up to 15 min. Kept across restarts.
   DateTime? pinBlockedUntil;
 
   Future<bool> unlockWithPin(String pin) async {
     final stored = await _store.pin();
     if (stored == null) return false;
+    final until = await _store.pinBlockedUntil();
+    if (until != null && DateTime.now().isBefore(until)) {
+      pinBlockedUntil = until;
+      notifyListeners();
+      return false;
+    }
     final ok = AppLock.hashPin(pin, stored.$2) == stored.$1;
     if (ok) {
-      _pinFailures = 0;
+      await _store.setPinFailures(0);
+      await _store.setPinBlockedUntil(null);
       pinBlockedUntil = null;
       locked = false;
-    } else if (++_pinFailures >= 5) {
-      pinBlockedUntil = DateTime.now().add(const Duration(seconds: 30));
+    } else {
+      final n = await _store.pinFailures() + 1;
+      await _store.setPinFailures(n);
+      if (n >= 5) {
+        final seconds = 30 * (1 << (n - 5).clamp(0, 5));
+        pinBlockedUntil = DateTime.now().add(Duration(seconds: seconds.clamp(30, 900)));
+        await _store.setPinBlockedUntil(pinBlockedUntil);
+      }
     }
     notifyListeners();
     return ok;

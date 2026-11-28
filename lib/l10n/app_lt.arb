@@ -588,5 +588,8 @@
   "profileDeleteText": "Šio žmogaus gydymas, istorija ir dienoraštis bus ištrinti iš šio telefono. Pirmiausia padarykite atsarginę kopiją.",
   "profileAdded": "Sukurtas profilis: {name}. Gydymą pridėkite skiltyje {tab}.",
   "profileDeleted": "Ištrintas profilis: {name}",
-  "profileTreatments": "{n, plural, =0{Gydymo nėra} =1{1 gydymas} few{{n} gydymai} other{{n} gydymų}}"
+  "profileTreatments": "{n, plural, =0{Gydymo nėra} =1{1 gydymas} few{{n} gydymai} other{{n} gydymų}}",
+  "backupWhoTitle": "Ką kopijuoti",
+  "backupWhoAll": "Visus",
+  "backupWhoHint": "Tik šį žmogų: jo gydymą, istoriją ir dienoraštį. Importuoti kitame telefone, jie pakeičia to telefono duomenis."
 }

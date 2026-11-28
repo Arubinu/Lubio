@@ -588,5 +588,8 @@
   "profileDeleteText": "Os tratamentos, o histórico e o diário desta pessoa serão apagados deste telemóvel. Faça primeiro uma cópia de segurança.",
   "profileAdded": "Perfil de {name} criado. Adicione os tratamentos no separador {tab}.",
   "profileDeleted": "Perfil de {name} eliminado",
-  "profileTreatments": "{n, plural, =0{Nenhum tratamento} =1{1 tratamento} other{{n} tratamentos}}"
+  "profileTreatments": "{n, plural, =0{Nenhum tratamento} =1{1 tratamento} other{{n} tratamentos}}",
+  "backupWhoTitle": "De quem fazer cópia",
+  "backupWhoAll": "Todos",
+  "backupWhoHint": "Só esta pessoa: os seus tratamentos, histórico e diário. Importados noutro telemóvel, substituem os dados desse telemóvel."
 }

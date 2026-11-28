@@ -588,5 +588,8 @@
   "profileDeleteText": "De behandelingen, geschiedenis en het dagboek van deze persoon worden van deze telefoon gewist. Maak eerst een back-up.",
   "profileAdded": "Profiel van {name} aangemaakt. Voeg behandelingen toe op het tabblad {tab}.",
   "profileDeleted": "Profiel van {name} verwijderd",
-  "profileTreatments": "{n, plural, =0{Geen behandeling} =1{1 behandeling} other{{n} behandelingen}}"
+  "profileTreatments": "{n, plural, =0{Geen behandeling} =1{1 behandeling} other{{n} behandelingen}}",
+  "backupWhoTitle": "Wie back-uppen",
+  "backupWhoAll": "Iedereen",
+  "backupWhoHint": "Alleen deze persoon: behandelingen, geschiedenis en dagboek. Geïmporteerd op een andere telefoon vervangen ze de gegevens van die telefoon."
 }

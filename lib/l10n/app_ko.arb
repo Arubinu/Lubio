@@ -588,5 +588,8 @@
   "profileDeleteText": "이 사람의 치료, 기록, 일지가 이 휴대전화에서 지워집니다. 먼저 백업해 두세요.",
   "profileAdded": "{name} 프로필을 만들었습니다. {tab} 탭에서 치료를 추가하세요.",
   "profileDeleted": "{name} 프로필을 삭제했습니다",
-  "profileTreatments": "{n, plural, =0{치료 없음} =1{치료 1개} other{치료 {n}개}}"
+  "profileTreatments": "{n, plural, =0{치료 없음} =1{치료 1개} other{치료 {n}개}}",
+  "backupWhoTitle": "백업할 사람",
+  "backupWhoAll": "모두",
+  "backupWhoHint": "이 사람만: 치료, 기록, 일지. 다른 휴대전화에서 가져오면 그 휴대전화의 데이터를 대체합니다."
 }

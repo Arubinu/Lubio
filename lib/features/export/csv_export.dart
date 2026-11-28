@@ -32,8 +32,11 @@ Uint8List buildCsv(L10n l, ReportInput input) {
     return fr ? s.replaceAll('.', ',') : s;
   }
 
-  String cell(String v) =>
-      v.contains(sep) || v.contains('"') || v.contains('\n') ? '"${v.replaceAll('"', '""')}"' : v;
+  String cell(String v) {
+    // Text starting like a formula ("=HYPERLINK(…)") is kept as text.
+    if (RegExp(r'^[=+\-@\t\r]').hasMatch(v) && double.tryParse(v.replaceAll(',', '.')) == null) v = "'$v";
+    return v.contains(sep) || v.contains('"') || v.contains('\n') || v.contains('\r') ? '"${v.replaceAll('"', '""')}"' : v;
+  }
   final rows = <List<String>>[
     [
       l.csvType,

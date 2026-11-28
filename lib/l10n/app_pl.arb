@@ -588,5 +588,8 @@
   "profileDeleteText": "Leczenie, historia i dziennik tej osoby zostaną usunięte z tego telefonu. Najpierw zrób kopię zapasową.",
   "profileAdded": "Utworzono profil: {name}. Dodaj leczenie w zakładce {tab}.",
   "profileDeleted": "Usunięto profil: {name}",
-  "profileTreatments": "{n, plural, =0{Brak leczenia} =1{1 leczenie} few{{n} leczenia} many{{n} leczeń} other{{n} leczenia}}"
+  "profileTreatments": "{n, plural, =0{Brak leczenia} =1{1 leczenie} few{{n} leczenia} many{{n} leczeń} other{{n} leczenia}}",
+  "backupWhoTitle": "Kogo zapisać w kopii",
+  "backupWhoAll": "Wszystkich",
+  "backupWhoHint": "Tylko tę osobę: jej leczenie, historię i dziennik. Po imporcie na innym telefonie zastąpią dane tego telefonu."
 }

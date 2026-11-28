@@ -95,6 +95,31 @@ void main() {
     expect(s.treatments.length, mine);
   });
 
+  test('backup of one person: their data only, as a single person', () async {
+    final s = await _state();
+    await s.addProfile('Léa', meName: 'Me');
+    final lea = s.profileId;
+    await s.addTreatment(_vitamin('lea1'));
+    // Through AppState's store (the notification code keeps its own).
+    await s.setCell(s.byId('lea1')!, DateTime.now(), takenAt: DateTime.now());
+    await s.putJournalEntry(JournalEntry(id: 'j1', day: '2026-11-28', at: DateTime(2026, 11, 28), note: 'x', profile: lea));
+
+    final only = await BackupContent.collect(IntakeStore(), profileId: lea);
+    expect(only.treatments.map((t) => t.id), ['lea1']);
+    expect(only.treatments.single.profile, defaultProfileId);
+    expect(only.intakes.map((r) => r.treatmentId).toSet(), {'lea1'});
+    expect(only.journal.single.profile, defaultProfileId);
+    expect(only.profiles, isEmpty);
+  });
+
+  test('data of a person missing from the list is shown, not lost', () async {
+    final s = await _state();
+    await s.addProfile('Léa', meName: 'Me');
+    await IntakeStore().saveTreatments([...s.allTreatments, _vitamin('orphan').copyWith(profile: 'gone')]);
+    await s.setProfile(defaultProfileId);
+    expect(s.treatments.map((t) => t.id), contains('orphan'));
+  });
+
   testWidgets('names above the tabs only from two people on', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     late AppState s;

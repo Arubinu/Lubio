@@ -36,7 +36,8 @@ class QuickTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        take(applicationContext)
+        // The tile is reachable on the lock screen: ask to unlock first.
+        if (isLocked) unlockAndRun { take(applicationContext) } else take(applicationContext)
     }
 
     companion object {

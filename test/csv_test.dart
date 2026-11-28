@@ -3,6 +3,7 @@
 // CSV export: one line per planned dose, on-demand dose and journal entry.
 
 import 'dart:convert';
+import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lubio/core/intake/intake_store.dart';
@@ -13,6 +14,26 @@ import 'package:lubio/features/export/pdf_report.dart';
 import 'package:lubio/l10n/l10n.dart';
 
 void main() {
+  test('a name or a note written like a formula stays text', () {
+    final l = lookupL10n(const Locale('en'));
+    final t = Treatment(id: 'x', name: '=HYPERLINK("http://x","y")', alias: 'a', kind: RhythmKind.daily, startDate: '2026-11-01');
+    final csv = utf8.decode(
+      buildCsv(
+        l,
+        ReportInput(
+          now: DateTime(2026, 11, 3),
+          treatments: [t],
+          intakes: const [],
+          journal: [JournalEntry(id: 'j', day: '2026-11-02', at: DateTime(2026, 11, 2), note: '+cmd|calc')],
+          tagLabel: (s) => s,
+        ),
+      ),
+    );
+    expect(csv, isNot(contains(',=HYPERLINK')));
+    expect(csv, contains("'=HYPERLINK"));
+    expect(csv, contains("'+cmd|calc"));
+  });
+
   Future<List<String>> lines(String lang) async {
     final l = await l10nFor(lang);
     final bytes = buildCsv(

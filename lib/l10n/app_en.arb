@@ -588,5 +588,8 @@
   "profileDeleteText": "Their treatments, history and journal will be erased from this phone. Consider making a backup first.",
   "profileAdded": "Profile of {name} created. Add their treatments in the {tab} tab.",
   "profileDeleted": "Profile of {name} deleted",
-  "profileTreatments": "{n, plural, =0{No treatment} =1{1 treatment} other{{n} treatments}}"
+  "profileTreatments": "{n, plural, =0{No treatment} =1{1 treatment} other{{n} treatments}}",
+  "backupWhoTitle": "Who to back up",
+  "backupWhoAll": "Everyone",
+  "backupWhoHint": "Only this person: their treatments, history and journal. Imported on another phone, they replace the data of that phone."
 }

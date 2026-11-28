@@ -79,8 +79,8 @@ class HomeWidget {
       homeWidgetSnapshot(treatments, intakes, DateTime.now(), l, stealth: stealth, profiles: profiles),
     );
     if (json == _last) return;
-    _last = json;
-    await updateHomeWidget(json);
+    // Not kept while no widget is on the home screen: sent again later.
+    if (await updateHomeWidget(json)) _last = json;
   }
 
   /// Same, from the stored data (background isolates).
@@ -91,7 +91,7 @@ class HomeWidget {
       await store.intakes(),
       await store.profiles(),
       await l10nFor(await store.language()),
-      stealth: await store.stealth(),
+      stealth: await store.stealth() || await store.lockMode() != 'none',
     );
   }
 }

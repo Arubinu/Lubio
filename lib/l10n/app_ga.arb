@@ -588,5 +588,8 @@
   "profileDeleteText": "Scriosfar a c(h)óireálacha, a s(h)tair agus a d(h)ialann ón bhfón seo. Déan cúltaca ar dtús.",
   "profileAdded": "Cruthaíodh próifíl {name}. Cuir a c(h)óireálacha leis sa chluaisín {tab}.",
   "profileDeleted": "Scriosadh próifíl {name}",
-  "profileTreatments": "{n, plural, =0{Gan chóireáil} =1{1 chóireáil} other{{n} cóireáil}}"
+  "profileTreatments": "{n, plural, =0{Gan chóireáil} =1{1 chóireáil} other{{n} cóireáil}}",
+  "backupWhoTitle": "Cé leis an gcúltaca",
+  "backupWhoAll": "Gach duine",
+  "backupWhoHint": "An duine seo amháin: a c(h)óireálacha, a s(h)tair agus a d(h)ialann. Nuair a iompórtáiltear iad ar fhón eile, cuirfidh siad in ionad shonraí an fhóin sin."
 }

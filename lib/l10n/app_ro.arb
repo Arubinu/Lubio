@@ -588,5 +588,8 @@
   "profileDeleteText": "Tratamentele, istoricul și jurnalul acestei persoane vor fi șterse de pe telefon. Faceți mai întâi o copie de rezervă.",
   "profileAdded": "Profilul {name} a fost creat. Adăugați tratamentele în fila {tab}.",
   "profileDeleted": "Profilul {name} a fost șters",
-  "profileTreatments": "{n, plural, =0{Niciun tratament} =1{1 tratament} few{{n} tratamente} other{{n} de tratamente}}"
+  "profileTreatments": "{n, plural, =0{Niciun tratament} =1{1 tratament} few{{n} tratamente} other{{n} de tratamente}}",
+  "backupWhoTitle": "Pe cine salvați",
+  "backupWhoAll": "Toată lumea",
+  "backupWhoHint": "Doar această persoană: tratamentele, istoricul și jurnalul ei. Importate pe alt telefon, înlocuiesc datele acelui telefon."
 }

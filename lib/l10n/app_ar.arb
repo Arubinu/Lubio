@@ -588,5 +588,8 @@
   "profileDeleteText": "ستُمحى علاجاته وسجله ومذكراته من هذا الهاتف. يُستحسن عمل نسخة احتياطية أولًا.",
   "profileAdded": "تم إنشاء ملف {name}. أضف علاجاته في تبويب {tab}.",
   "profileDeleted": "تم حذف ملف {name}",
-  "profileTreatments": "{n, plural, =0{لا علاج} =1{علاج واحد} other{{n} علاجات}}"
+  "profileTreatments": "{n, plural, =0{لا علاج} =1{علاج واحد} other{{n} علاجات}}",
+  "backupWhoTitle": "من تريد نسخه احتياطيًا",
+  "backupWhoAll": "الجميع",
+  "backupWhoHint": "هذا الشخص فقط: علاجاته وسجله ومذكراته. عند استيرادها على هاتف آخر، تحل محل بيانات ذلك الهاتف."
 }

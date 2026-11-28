@@ -3,12 +3,15 @@ package app.lubio
 
 import android.annotation.SuppressLint
 import android.app.StatusBarManager
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
+import android.os.PersistableBundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
@@ -52,6 +55,14 @@ class MainActivity : FlutterFragmentActivity() {
                     "addQuickTile" -> result.success(addQuickTile(call.argument<String>("label")))
                     // Android 8+: the launcher offers to place the widget.
                     "addHomeWidget" -> result.success(HomeWidgetProvider.requestPin(this))
+                    "copySecret" -> {
+                        val clip = ClipData.newPlainText("Lubio", call.arguments as String)
+                        clip.description.extras = PersistableBundle().apply {
+                            putBoolean("android.content.extra.IS_SENSITIVE", true)
+                        }
+                        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
+                        result.success(true)
+                    }
                     "launcherIcon" -> result.success(currentLauncherIcon())
                     "setLauncherIcon" -> result.success(setLauncherIcon(call.arguments as String))
                     // Open a file saved by the user (PDF summary) in another app.

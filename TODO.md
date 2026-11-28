@@ -103,6 +103,18 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
 - [x] **Plusieurs personnes**, très simple, invisible avec une seule.
   *Fait :* Réglages › Personnes suivies › « Ajouter une personne » (juste un prénom). Dès deux personnes, leurs prénoms s'affichent en haut des onglets : un appui pour passer de l'une à l'autre. Chacune a ses traitements, sa plaquette, son journal et sa synthèse PDF (avec son prénom). Les rappels de tout le monde restent actifs et commencent par le prénom (« Léa · Vitamine D »). Verrouillage, mode discret et réglages communs. Supprimer une personne efface ses données ; la sauvegarde contient tout le monde.
 
+- [x] **Exporter une seule personne.**
+  *Fait :* avec plusieurs personnes, l'écran de sauvegarde propose « Tout le monde » ou un prénom. Une personne seule est exportée comme les données d'une personne unique : importée sur son téléphone, elle remplace ce qu'il contient.
+- [x] **Revue de sécurité** (voir le message de revue) :
+  - sauvegarde : nombre d'itérations borné à l'import (fichier piégé), contenu mal formé refusé proprement ;
+  - code de l'app : les essais ratés et la pause comptent même si l'app est fermée, pause qui double jusqu'à 15 min ;
+  - tuile depuis l'écran verrouillé : déverrouillage demandé d'abord ; bouton du widget ignoré sur un écran verrouillé ;
+  - widget : ses données ne sont gardées que s'il est posé, et il montre l'alias quand l'app est verrouillée ;
+  - notification de confirmation masquée sur l'écran de verrouillage, comme les autres ;
+  - export CSV : un texte qui commence comme une formule reste du texte dans le tableur ;
+  - code de sauvegarde copié : marqué sensible (Android 13+) ;
+  - version web : moteur de rendu servi avec l'app, plus depuis le CDN de Google.
+
 ## Reste à faire
 
 - [ ] Tester sur un vrai téléphone, notamment :
@@ -115,4 +127,6 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - la question du lendemain à 9 h ;
   - deux personnes avec des rappels à la même heure.
 - [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
+- [ ] Version web : les polices de secours (symboles comme ✓, écritures non latines) viennent encore de fonts.gstatic.com. À décider : les embarquer (plus lourd) ou s'en passer.
+- [ ] Épingler les actions GitHub par leur empreinte (SHA) plutôt que par version, surtout dans `release.yml`, qui a accès à la clé de signature.
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

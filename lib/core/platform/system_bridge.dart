@@ -91,6 +91,19 @@ class SystemBridge {
     }
   }
 
+  /// Copies a secret (backup code): hidden from the clipboard preview and
+  /// from keyboard suggestions on Android 13+.
+  static Future<void> copySecret(String text) async {
+    if (_android) {
+      try {
+        if (await _channel.invokeMethod<bool>('copySecret', text) ?? false) return;
+      } on Exception {
+        // Old build of the native side.
+      }
+    }
+    await Clipboard.setData(ClipboardData(text: text));
+  }
+
   /// Asks the launcher to place the home screen widget (Android 8+).
   /// False: add it by hand.
   static Future<bool> addHomeWidget() async {

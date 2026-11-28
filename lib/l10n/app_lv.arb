@@ -588,5 +588,8 @@
   "profileDeleteText": "Šīs personas ārstēšana, vēsture un dienasgrāmata tiks izdzēsta no šī tālruņa. Vispirms izveidojiet dublējumu.",
   "profileAdded": "Profils {name} izveidots. Pievienojiet ārstēšanu cilnē {tab}.",
   "profileDeleted": "Profils {name} izdzēsts",
-  "profileTreatments": "{n, plural, =0{Nav ārstēšanas} =1{1 ārstēšana} other{{n} ārstēšanas}}"
+  "profileTreatments": "{n, plural, =0{Nav ārstēšanas} =1{1 ārstēšana} other{{n} ārstēšanas}}",
+  "backupWhoTitle": "Kuru dublēt",
+  "backupWhoAll": "Visus",
+  "backupWhoHint": "Tikai šo personu: viņas ārstēšanu, vēsturi un dienasgrāmatu. Importējot citā tālrunī, tie aizstāj tā tālruņa datus."
 }

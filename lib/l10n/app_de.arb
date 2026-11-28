@@ -588,5 +588,8 @@
   "profileDeleteText": "Behandlungen, Verlauf und Tagebuch dieser Person werden von diesem Telefon gelöscht. Erstellen Sie vorher am besten eine Sicherung.",
   "profileAdded": "Profil von {name} erstellt. Behandlungen im Tab {tab} hinzufügen.",
   "profileDeleted": "Profil von {name} gelöscht",
-  "profileTreatments": "{n, plural, =0{Keine Behandlung} =1{1 Behandlung} other{{n} Behandlungen}}"
+  "profileTreatments": "{n, plural, =0{Keine Behandlung} =1{1 Behandlung} other{{n} Behandlungen}}",
+  "backupWhoTitle": "Wen sichern",
+  "backupWhoAll": "Alle",
+  "backupWhoHint": "Nur diese Person: ihre Behandlungen, ihr Verlauf und ihr Tagebuch. Beim Import auf einem anderen Telefon ersetzen sie dessen Daten."
 }

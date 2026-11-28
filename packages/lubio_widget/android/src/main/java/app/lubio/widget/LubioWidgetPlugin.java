@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package app.lubio.widget;
 
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
 import android.content.Intent;
 
@@ -43,10 +45,29 @@ public final class LubioWidgetPlugin implements FlutterPlugin, MethodChannel.Met
         }
         final String json = (String) call.arguments;
         final android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (!hasWidget()) {
+            // Names of treatments are only kept outside the encrypted
+            // storage while the user shows them on the home screen.
+            prefs.edit().remove(KEY).apply();
+            result.success(false);
+            return;
+        }
         if (!json.equals(prefs.getString(KEY, null))) {
             prefs.edit().putString(KEY, json).apply();
             context.sendBroadcast(new Intent(ACTION_REFRESH).setPackage(context.getPackageName()));
         }
         result.success(true);
+    }
+
+    private boolean hasWidget() {
+        final AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        if (manager == null) return false;
+        for (AppWidgetProviderInfo info : manager.getInstalledProviders()) {
+            if (context.getPackageName().equals(info.provider.getPackageName())
+                    && manager.getAppWidgetIds(info.provider).length > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 }

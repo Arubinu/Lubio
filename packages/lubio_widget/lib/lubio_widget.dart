@@ -7,8 +7,10 @@ import 'package:flutter/services.dart';
 
 const _channel = MethodChannel('app.lubio/widget');
 
-/// Stores [json] for the widget and redraws it. Returns false where there is
-/// no widget support (web, tests, old build).
+/// Stores [json] for the widget and redraws it. Returns false when nothing
+/// was stored: no widget on the home screen (the data is then erased, so no
+/// treatment name lies outside the encrypted storage), or no widget support
+/// (web, tests, old build).
 Future<bool> updateHomeWidget(String json) async {
   try {
     return await _channel.invokeMethod<bool>('update', json) ?? false;

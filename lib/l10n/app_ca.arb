@@ -588,5 +588,8 @@
   "profileDeleteText": "Els seus tractaments, historial i diari s'esborraran d'aquest telèfon. Feu una còpia de seguretat abans.",
   "profileAdded": "S'ha creat el perfil de {name}. Afegiu els seus tractaments a la pestanya {tab}.",
   "profileDeleted": "S'ha suprimit el perfil de {name}",
-  "profileTreatments": "{n, plural, =0{Cap tractament} =1{1 tractament} other{{n} tractaments}}"
+  "profileTreatments": "{n, plural, =0{Cap tractament} =1{1 tractament} other{{n} tractaments}}",
+  "backupWhoTitle": "Qui cal desar",
+  "backupWhoAll": "Tothom",
+  "backupWhoHint": "Només aquesta persona: els seus tractaments, historial i diari. En importar-los en un altre telèfon, substitueixen les dades d'aquell telèfon."
 }

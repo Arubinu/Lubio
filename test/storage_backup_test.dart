@@ -125,7 +125,7 @@ void main() {
       // "Other device": empty storage, another data key.
       SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
       final other = IntakeStore(null, Vault(MemoryKeyProvider(List.filled(32, 9))));
-      final restored = await decryptBackup(file, 'k7qf 2mxp 9rta wc3n');
+      final restored = await decryptBackup(file, 'k7qf 2mxp 9rta wc3n', minIterations: 1000);
       await restored.restore(other);
       expect((await other.treatments()).single.name, 'Pilule secrète');
       expect((await other.intakes()).single.day, '2026-11-05');
@@ -145,7 +145,7 @@ void main() {
       );
       final file = await encryptBackup(content, 'BONCODE1', iterations: 1000);
       await expectLater(
-        decryptBackup(file, 'MAUVAIS1'),
+        decryptBackup(file, 'MAUVAIS1', minIterations: 1000),
         throwsA(isA<BackupException>().having((e) => e.error, 'error', BackupError.wrongCode)),
       );
       await expectLater(
@@ -157,6 +157,28 @@ void main() {
       await expectLater(
         decryptBackup(Uint8List.fromList(utf8.encode(jsonEncode(env))), 'BONCODE1'),
         throwsA(isA<BackupException>().having((e) => e.error, 'error', BackupError.unsupportedVersion)),
+      );
+    });
+
+    test('a crafted file cannot freeze the app or weaken the key', () async {
+      final content = BackupContent(
+        exportedAt: DateTime(2026, 11, 27),
+        treatments: const [],
+        intakes: const [],
+        journal: const [],
+        settings: const {},
+      );
+      final file = await encryptBackup(content, 'BONCODE1', iterations: 1000);
+      // Real minimum: a file with few iterations is refused.
+      await expectLater(
+        decryptBackup(file, 'BONCODE1'),
+        throwsA(isA<BackupException>().having((e) => e.error, 'error', BackupError.notABackup)),
+      );
+      final env = jsonDecode(utf8.decode(file)) as Map<String, Object?>;
+      (env['kdf']! as Map<String, Object?>)['iterations'] = 2000000000;
+      await expectLater(
+        decryptBackup(Uint8List.fromList(utf8.encode(jsonEncode(env))), 'BONCODE1'),
+        throwsA(isA<BackupException>().having((e) => e.error, 'error', BackupError.notABackup)),
       );
     });
 

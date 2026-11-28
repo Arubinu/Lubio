@@ -588,5 +588,8 @@
   "profileDeleteText": "此人的治疗、记录和日记将从这台手机上清除。建议先备份。",
   "profileAdded": "已创建{name}的资料。请在“{tab}”标签页添加其治疗。",
   "profileDeleted": "已删除{name}的资料",
-  "profileTreatments": "{n, plural, =0{没有治疗} =1{1 项治疗} other{{n} 项治疗}}"
+  "profileTreatments": "{n, plural, =0{没有治疗} =1{1 项治疗} other{{n} 项治疗}}",
+  "backupWhoTitle": "备份谁的数据",
+  "backupWhoAll": "所有人",
+  "backupWhoHint": "仅此人：其治疗、记录和日记。导入到另一台手机后，将替换那台手机上的数据。"
 }

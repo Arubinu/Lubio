@@ -27,7 +27,9 @@ jobs:
           flutter-version: 3.50.1
           cache: true
       - run: flutter pub get
-      - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/app/"
+      # --no-web-resources-cdn: the rendering engine is served with the app
+      # (works offline, no request to Google).
+      - run: flutter build web --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/app/"
       - name: Assemble the site
         run: |
           mkdir -p public/app
