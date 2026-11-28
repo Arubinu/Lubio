@@ -77,15 +77,15 @@ Les textes sont dans [lib/l10n/app_fr.arb](lib/l10n/app_fr.arb) (source) et [lib
 
 ### Clé de signature (une seule fois)
 
-La clé ne doit **jamais** être dans le dépôt, et doit être **sauvegardée** : sans elle, impossible de publier une mise à jour installable par-dessus la version existante.
+La clé se range dans `keys/` : ce dossier est ignoré par git et se sauvegarde avec le projet. Elle ne doit **jamais** être dans le dépôt (ni dans une image Docker), et doit être **sauvegardée** avec ses mots de passe : sans elle, impossible de publier une mise à jour installable par-dessus la version existante.
 
 ```sh
-keytool -genkeypair -v -keystore ~/lubio-release.jks -alias lubio -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore keys/lubio-release.jks -alias lubio -keyalg RSA -keysize 4096 -validity 10000
 ```
 
-- **En local** : créer `android/key.properties` (ignoré par git) :
+- **En local** : créer `android/key.properties` (ignoré par git ; chemin relatif au dossier `android/`) :
   ```properties
-  storeFile=C:/chemin/vers/lubio-release.jks
+  storeFile=../keys/lubio-release.jks
   storePassword=...
   keyAlias=lubio
   keyPassword=...
