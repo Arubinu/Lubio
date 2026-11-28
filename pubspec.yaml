@@ -48,6 +48,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
+  # Home screen widget (local plugin, see packages/lubio_widget).
+  lubio_widget:
+    path: packages/lubio_widget
 
 dev_dependencies:
   flutter_test:

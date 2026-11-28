@@ -36,7 +36,7 @@ class QuickTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        run(applicationContext)
+        take(applicationContext)
     }
 
     companion object {
@@ -60,7 +60,8 @@ class QuickTileService : TileService() {
             }
         }
 
-        private fun run(app: Context) {
+        /** Confirms the next dose of today (tile and home screen widget). */
+        fun take(app: Context) {
             val main = Handler(Looper.getMainLooper())
             main.post {
                 if (engine != null) return@post

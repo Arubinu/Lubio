@@ -473,6 +473,24 @@ class RemindersSettingsPage extends StatelessWidget {
               ],
             ),
           ),
+        if (SystemBridge.hasQuickTile)
+          SettingsSection(
+            title: context.l10n.homeWidgetTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(context.l10n.homeWidgetHint, style: body),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () async {
+                    final asked = await SystemBridge.addHomeWidget();
+                    if (!asked && context.mounted) showToast(context, context.l10n.homeWidgetManual);
+                  },
+                  child: Text(context.l10n.homeWidgetAdd),
+                ),
+              ],
+            ),
+          ),
         SettingsSection(
           title: context.l10n.test,
           child: Column(

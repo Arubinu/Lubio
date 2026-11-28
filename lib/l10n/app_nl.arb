@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Als een inname van de vorige dag niet is bevestigd, vraagt een banner op het tabblad Vandaag ernaar.",
   "yesterdayBannerTitle": "Inname van gisteren te bevestigen: {name}",
   "yesterdayBannerText": "Gisteren gepland om {time}. Ingenomen of niet?",
-  "notifYesterdayBody": "{n, plural, =1{Inname van gisteren niet bevestigd: {what}} other{Innames van gisteren niet bevestigd: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Inname van gisteren niet bevestigd: {what}} other{Innames van gisteren niet bevestigd: {what}}}",
+  "homeWidgetTitle": "Widget voor het startscherm",
+  "homeWidgetHint": "Toont de volgende inname en de resterende voorraad, met een knop 'Ingenomen ✓'. In discrete modus toont hij de schuilnaam.",
+  "homeWidgetAdd": "Widget toevoegen",
+  "homeWidgetManual": "Houd het startscherm ingedrukt, dan Widgets, dan Lubio."
 }

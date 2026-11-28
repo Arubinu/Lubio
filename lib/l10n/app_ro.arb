@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Dacă o doză din ziua precedentă nu a fost confirmată, un banner întreabă în fila Azi.",
   "yesterdayBannerTitle": "Doza de ieri de confirmat: {name}",
   "yesterdayBannerText": "Planificată ieri la {time}. Luată sau nu?",
-  "notifYesterdayBody": "{n, plural, =1{Doza de ieri neconfirmată: {what}} other{Dozele de ieri neconfirmate: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Doza de ieri neconfirmată: {what}} other{Dozele de ieri neconfirmate: {what}}}",
+  "homeWidgetTitle": "Widget pentru ecranul de pornire",
+  "homeWidgetHint": "Arată următoarea doză și stocul rămas, cu un buton „Luat ✓”. În modul discret, arată pseudonimul.",
+  "homeWidgetAdd": "Adaugă widgetul",
+  "homeWidgetManual": "Apăsați lung pe ecranul de pornire, apoi Widgeturi, apoi Lubio."
 }

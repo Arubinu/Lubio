@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Pokud dávka z předchozího dne nebyla potvrzena, zeptá se na ni pruh na kartě Dnes.",
   "yesterdayBannerTitle": "Včerejší dávka k potvrzení: {name}",
   "yesterdayBannerText": "Plánováno včera v {time}. Užito, nebo ne?",
-  "notifYesterdayBody": "{n, plural, =1{Včerejší dávka nepotvrzena: {what}} other{Včerejší dávky nepotvrzeny: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Včerejší dávka nepotvrzena: {what}} other{Včerejší dávky nepotvrzeny: {what}}}",
+  "homeWidgetTitle": "Widget na plochu",
+  "homeWidgetHint": "Zobrazuje další dávku a zbývající zásobu s tlačítkem „Užito ✓“. V diskrétním režimu ukazuje přezdívku.",
+  "homeWidgetAdd": "Přidat widget",
+  "homeWidgetManual": "Podržte prst na ploše, pak Widgety, pak Lubio."
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "اگر پچھلے دن کی کوئی خوراک تصدیق نہیں ہوئی تو توجہ ٹیب میں ایک بینر پوچھتا ہے۔",
   "yesterdayBannerTitle": "کل کی خوراک کی تصدیق کریں: {name}",
   "yesterdayBannerText": "کل {time} پر طے تھی۔ لی گئی یا نہیں؟",
-  "notifYesterdayBody": "{n, plural, =1{کل کی خوراک کی تصدیق نہیں ہوئی: {what}} other{کل کی خوراکوں کی تصدیق نہیں ہوئی: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{کل کی خوراک کی تصدیق نہیں ہوئی: {what}} other{کل کی خوراکوں کی تصدیق نہیں ہوئی: {what}}}",
+  "homeWidgetTitle": "ہوم اسکرین وجیٹ",
+  "homeWidgetHint": "اگلی خوراک اور باقی اسٹاک دکھاتا ہے، \"لے لی ✓\" بٹن کے ساتھ۔ محتاط موڈ میں یہ متبادل نام دکھاتا ہے۔",
+  "homeWidgetAdd": "وجیٹ شامل کریں",
+  "homeWidgetManual": "ہوم اسکرین کو دیر تک دبائیں، پھر وجیٹس، پھر Lubio۔"
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "전날 복용이 확인되지 않았으면 포커스 탭의 배너가 물어봅니다.",
   "yesterdayBannerTitle": "확인할 어제 복용: {name}",
   "yesterdayBannerText": "어제 {time} 예정이었습니다. 복용했나요?",
-  "notifYesterdayBody": "{n, plural, =1{어제 복용 미확인: {what}} other{어제 복용 미확인: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{어제 복용 미확인: {what}} other{어제 복용 미확인: {what}}}",
+  "homeWidgetTitle": "홈 화면 위젯",
+  "homeWidgetHint": "다음 복용과 남은 재고를 \"복용함 ✓\" 버튼과 함께 보여 줍니다. 비공개 모드에서는 별칭을 표시합니다.",
+  "homeWidgetAdd": "위젯 추가",
+  "homeWidgetManual": "홈 화면을 길게 누른 다음 위젯, Lubio를 차례로 선택하세요."
 }

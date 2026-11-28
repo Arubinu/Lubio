@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Önceki günün bir dozu onaylanmadıysa, Bugün sekmesindeki bir şerit bunu sorar.",
   "yesterdayBannerTitle": "Onaylanacak dünkü doz: {name}",
   "yesterdayBannerText": "Dün saat {time} için planlanmıştı. Alındı mı?",
-  "notifYesterdayBody": "{n, plural, =1{Dünkü doz onaylanmadı: {what}} other{Dünkü dozlar onaylanmadı: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Dünkü doz onaylanmadı: {what}} other{Dünkü dozlar onaylanmadı: {what}}}",
+  "homeWidgetTitle": "Ana ekran widget'ı",
+  "homeWidgetHint": "Sonraki dozu ve kalan stoğu \"Alındı ✓\" düğmesiyle gösterir. Gizli modda takma adı gösterir.",
+  "homeWidgetAdd": "Widget'ı ekle",
+  "homeWidgetManual": "Ana ekrana uzun basın, sonra Widget'lar, sonra Lubio."
 }

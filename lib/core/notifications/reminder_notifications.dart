@@ -22,6 +22,7 @@ import '../../l10n/l10n.dart';
 import '../format/format.dart';
 import '../intake/intake_store.dart';
 import '../model/treatment.dart';
+import '../platform/home_widget.dart';
 import '../schedule/schedule.dart';
 import '../time/timezone_setup.dart';
 
@@ -302,6 +303,7 @@ class ReminderNotifications {
       }
     }
     await _scheduleChecks();
+    await HomeWidget.pushFromStore(_store);
   }
 
   /// Next morning question about the doses of yesterday and of today still
@@ -387,6 +389,7 @@ class ReminderNotifications {
       ),
     );
     if (supported) await _scheduleChecks();
+    await HomeWidget.pushFromStore(_store);
   }
 
   /// Name, with the quantity / strength when it is not simply one unit.
@@ -553,7 +556,10 @@ class ReminderNotifications {
     );
     if (!supported) return;
     await _cancelDay(_Payload(day, treatmentId: treatmentId, test: test, dose: dose));
-    if (!test) await _scheduleChecks();
+    if (!test) {
+      await _scheduleChecks();
+      await HomeWidget.pushFromStore(_store);
+    }
     if (added && source == IntakeSource.notification) {
       final t = await _texts();
       await _confirm('${test ? '[Test] ' : ''}${t.notifConfirmation(hhmm(now))}');

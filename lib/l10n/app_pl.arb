@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Jeśli dawka z poprzedniego dnia nie została potwierdzona, baner w zakładce Dziś o nią zapyta.",
   "yesterdayBannerTitle": "Wczorajsza dawka do potwierdzenia: {name}",
   "yesterdayBannerText": "Zaplanowana wczoraj na {time}. Wzięta czy nie?",
-  "notifYesterdayBody": "{n, plural, =1{Wczorajsza dawka niepotwierdzona: {what}} other{Wczorajsze dawki niepotwierdzone: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Wczorajsza dawka niepotwierdzona: {what}} other{Wczorajsze dawki niepotwierdzone: {what}}}",
+  "homeWidgetTitle": "Widżet ekranu głównego",
+  "homeWidgetHint": "Pokazuje następną dawkę i pozostały zapas, z przyciskiem „Wzięte ✓”. W trybie dyskretnym pokazuje alias.",
+  "homeWidgetAdd": "Dodaj widżet",
+  "homeWidgetManual": "Przytrzymaj ekran główny, potem Widżety, potem Lubio."
 }

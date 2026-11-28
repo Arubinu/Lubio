@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Ha az előző napi adagot nem erősítették meg, egy sáv rákérdez a Ma lapon.",
   "yesterdayBannerTitle": "Megerősítendő tegnapi adag: {name}",
   "yesterdayBannerText": "Tegnap {time}-ra tervezve. Bevetted vagy sem?",
-  "notifYesterdayBody": "{n, plural, =1{Nem megerősített tegnapi adag: {what}} other{Nem megerősített tegnapi adagok: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Nem megerősített tegnapi adag: {what}} other{Nem megerősített tegnapi adagok: {what}}}",
+  "homeWidgetTitle": "Kezdőképernyő-modul",
+  "homeWidgetHint": "Megmutatja a következő adagot és a maradék készletet, „Bevettem ✓” gombbal. Diszkrét módban az álnevet mutatja.",
+  "homeWidgetAdd": "Modul hozzáadása",
+  "homeWidgetManual": "Nyomja hosszan a kezdőképernyőt, majd Modulok, majd Lubio."
 }

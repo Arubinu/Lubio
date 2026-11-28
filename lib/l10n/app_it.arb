@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Se una presa del giorno prima non è stata confermata, un banner lo chiede nella scheda Oggi.",
   "yesterdayBannerTitle": "Presa di ieri da confermare: {name}",
   "yesterdayBannerText": "Prevista ieri alle {time}. Presa o no?",
-  "notifYesterdayBody": "{n, plural, =1{Presa di ieri non confermata: {what}} other{Prese di ieri non confermate: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Presa di ieri non confermata: {what}} other{Prese di ieri non confermate: {what}}}",
+  "homeWidgetTitle": "Widget della schermata Home",
+  "homeWidgetHint": "Mostra la prossima presa e le scorte rimaste, con un pulsante «Presa ✓». In modalità discreta mostra l'alias.",
+  "homeWidgetAdd": "Aggiungi il widget",
+  "homeWidgetManual": "Tieni premuto sulla schermata Home, poi Widget, poi Lubio."
 }

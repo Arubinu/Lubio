@@ -1459,5 +1459,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeWidgetTitle": "Widget d'écran d'accueil",
+  "homeWidgetHint": "Affiche la prochaine prise et le stock restant, avec un bouton « Pris ✓ ». En mode discret, il montre l'alias.",
+  "homeWidgetAdd": "Ajouter le widget",
+  "homeWidgetManual": "Appui long sur l'écran d'accueil, puis Widgets, puis Lubio."
 }

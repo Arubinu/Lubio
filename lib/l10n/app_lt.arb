@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Jei ankstesnės dienos dozė nepatvirtinta, juosta skiltyje „Šiandien“ apie ją paklaus.",
   "yesterdayBannerTitle": "Vakarykštė dozė patvirtinti: {name}",
   "yesterdayBannerText": "Suplanuota vakar {time}. Išgerta ar ne?",
-  "notifYesterdayBody": "{n, plural, =1{Vakarykštė dozė nepatvirtinta: {what}} other{Vakarykštės dozės nepatvirtintos: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Vakarykštė dozė nepatvirtinta: {what}} other{Vakarykštės dozės nepatvirtintos: {what}}}",
+  "homeWidgetTitle": "Pradžios ekrano valdiklis",
+  "homeWidgetHint": "Rodo kitą dozę ir likusias atsargas su mygtuku „Išgerta ✓“. Diskrečiame režime rodo slapyvardį.",
+  "homeWidgetAdd": "Pridėti valdiklį",
+  "homeWidgetManual": "Ilgai paspauskite pradžios ekraną, tada Valdikliai, tada Lubio."
 }

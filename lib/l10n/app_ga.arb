@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Mura ndearbhaíodh dáileog ón lá roimhe, fiafraíonn meirge sa chluaisín Fócas faoi.",
   "yesterdayBannerTitle": "Dáileog inné le dearbhú: {name}",
   "yesterdayBannerText": "Beartaithe inné ag {time}. Glactha nó nach ea?",
-  "notifYesterdayBody": "{n, plural, =1{Dáileog inné gan dearbhú: {what}} other{Dáileoga inné gan dearbhú: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Dáileog inné gan dearbhú: {what}} other{Dáileoga inné gan dearbhú: {what}}}",
+  "homeWidgetTitle": "Giuirléid an scáileáin bhaile",
+  "homeWidgetHint": "Taispeánann sé an chéad dáileog eile agus an stoc atá fágtha, le cnaipe \"Glactha ✓\". I mód discréideach, taispeánann sé an t-ailias.",
+  "homeWidgetAdd": "Cuir an ghiuirléid leis",
+  "homeWidgetManual": "Brúigh go fada ar an scáileán baile, ansin Giuirléidí, ansin Lubio."
 }

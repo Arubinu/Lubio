@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "如果前一天的服药未确认，“焦点”标签页会显示横幅询问。",
   "yesterdayBannerTitle": "昨天的服药待确认：{name}",
   "yesterdayBannerText": "原定昨天 {time}。服了没有？",
-  "notifYesterdayBody": "{n, plural, =1{昨天的服药未确认：{what}} other{昨天的服药未确认：{what}}}"
+  "notifYesterdayBody": "{n, plural, =1{昨天的服药未确认：{what}} other{昨天的服药未确认：{what}}}",
+  "homeWidgetTitle": "主屏幕小部件",
+  "homeWidgetHint": "显示下一次服药和剩余库存，并带有“已服 ✓”按钮。在隐私模式下显示别名。",
+  "homeWidgetAdd": "添加小部件",
+  "homeWidgetManual": "长按主屏幕，然后选择“小部件”，再选择 Lubio。"
 }

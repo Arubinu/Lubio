@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Ako doza od prethodnog dana nije potvrđena, natpis na kartici Danas pita za nju.",
   "yesterdayBannerTitle": "Jučerašnja doza za potvrdu: {name}",
   "yesterdayBannerText": "Planirano jučer u {time}. Uzeto ili ne?",
-  "notifYesterdayBody": "{n, plural, =1{Jučerašnja doza nije potvrđena: {what}} other{Jučerašnje doze nisu potvrđene: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Jučerašnja doza nije potvrđena: {what}} other{Jučerašnje doze nisu potvrđene: {what}}}",
+  "homeWidgetTitle": "Widget početnog zaslona",
+  "homeWidgetHint": "Prikazuje sljedeću dozu i preostalu zalihu, s gumbom „Uzeto ✓”. U diskretnom načinu prikazuje nadimak.",
+  "homeWidgetAdd": "Dodaj widget",
+  "homeWidgetManual": "Dugo pritisnite početni zaslon, zatim Widgeti, zatim Lubio."
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "前日の服用が確認されていない場合、フォーカスタブのバナーで確認します。",
   "yesterdayBannerTitle": "昨日の服用を確認：{name}",
   "yesterdayBannerText": "昨日{time}の予定でした。服用しましたか？",
-  "notifYesterdayBody": "{n, plural, =1{昨日の服用が未確認です：{what}} other{昨日の服用が未確認です：{what}}}"
+  "notifYesterdayBody": "{n, plural, =1{昨日の服用が未確認です：{what}} other{昨日の服用が未確認です：{what}}}",
+  "homeWidgetTitle": "ホーム画面ウィジェット",
+  "homeWidgetHint": "次の服用と残りの在庫を「服用済み ✓」ボタン付きで表示します。目立たないモードでは別名を表示します。",
+  "homeWidgetAdd": "ウィジェットを追加",
+  "homeWidgetManual": "ホーム画面を長押しし、ウィジェット、Lubio の順に選びます。"
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Si una presa del dia anterior no s'ha confirmat, un avís ho pregunta a la pestanya Avui.",
   "yesterdayBannerTitle": "Presa d'ahir per confirmar: {name}",
   "yesterdayBannerText": "Prevista ahir a les {time}. Presa o no?",
-  "notifYesterdayBody": "{n, plural, =1{Presa d'ahir no confirmada: {what}} other{Preses d'ahir no confirmades: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Presa d'ahir no confirmada: {what}} other{Preses d'ahir no confirmades: {what}}}",
+  "homeWidgetTitle": "Giny de la pantalla d'inici",
+  "homeWidgetHint": "Mostra la propera presa i l'estoc restant, amb un botó «Presa ✓». En mode discret, mostra l'àlies.",
+  "homeWidgetAdd": "Afegir el giny",
+  "homeWidgetManual": "Manteniu premuda la pantalla d'inici, després Ginys, després Lubio."
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Wenn eine Einnahme des Vortags nicht bestätigt wurde, fragt ein Banner im Tab Fokus danach.",
   "yesterdayBannerTitle": "Gestrige Einnahme bestätigen: {name}",
   "yesterdayBannerText": "Gestern um {time} geplant. Genommen oder nicht?",
-  "notifYesterdayBody": "{n, plural, =1{Gestrige Einnahme nicht bestätigt: {what}} other{Gestrige Einnahmen nicht bestätigt: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Gestrige Einnahme nicht bestätigt: {what}} other{Gestrige Einnahmen nicht bestätigt: {what}}}",
+  "homeWidgetTitle": "Startbildschirm-Widget",
+  "homeWidgetHint": "Zeigt die nächste Einnahme und den Restvorrat, mit einer Schaltfläche „Genommen ✓“. Im diskreten Modus zeigt es den Decknamen.",
+  "homeWidgetAdd": "Widget hinzufügen",
+  "homeWidgetManual": "Lange auf den Startbildschirm drücken, dann Widgets, dann Lubio."
 }

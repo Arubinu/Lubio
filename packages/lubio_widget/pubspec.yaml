@@ -1,0 +1,21 @@
+name: lubio_widget
+description: "Lubio: data of the home screen widget, written from any Dart isolate."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# A plugin (and not code of the app) so that it is registered in every
+# engine, including the background ones of the notification actions.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: app.lubio.widget
+        pluginClass: LubioWidgetPlugin

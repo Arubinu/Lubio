@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Jos edellisen päivän annosta ei vahvistettu, banneri kysyy sitä Tänään-välilehdellä.",
   "yesterdayBannerTitle": "Eilinen annos vahvistettavana: {name}",
   "yesterdayBannerText": "Suunniteltu eilen klo {time}. Otettu vai ei?",
-  "notifYesterdayBody": "{n, plural, =1{Eilistä annosta ei vahvistettu: {what}} other{Eilisiä annoksia ei vahvistettu: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Eilistä annosta ei vahvistettu: {what}} other{Eilisiä annoksia ei vahvistettu: {what}}}",
+  "homeWidgetTitle": "Aloitusnäytön widget",
+  "homeWidgetHint": "Näyttää seuraavan annoksen ja jäljellä olevan varaston sekä Otettu ✓ -painikkeen. Hienovaraisessa tilassa se näyttää peitenimen.",
+  "homeWidgetAdd": "Lisää widget",
+  "homeWidgetManual": "Paina pitkään aloitusnäyttöä, sitten Widgetit, sitten Lubio."
 }

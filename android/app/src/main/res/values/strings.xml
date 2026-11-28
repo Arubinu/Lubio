@@ -8,4 +8,7 @@
     <string name="launcher_calc">Calculator</string>
     <!-- Quick Settings tile (QuickTileService.kt), until the app sets its own. -->
     <string name="quick_tile_label">Taken ✓</string>
+    <!-- Home screen widget (HomeWidgetProvider.kt), until the app sends its texts. -->
+    <string name="widget_label">Next dose</string>
+    <string name="widget_description">Next dose, a Taken ✓ button and the stock left.</string>
 </resources>

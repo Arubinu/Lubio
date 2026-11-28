@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "আগের দিনের কোনো ডোজ নিশ্চিত না হলে, ফোকাস ট্যাবে একটি ব্যানার জিজ্ঞাসা করে।",
   "yesterdayBannerTitle": "গতকালের ডোজ নিশ্চিত করুন: {name}",
   "yesterdayBannerText": "গতকাল {time}-এ নির্ধারিত ছিল। নেওয়া হয়েছে কি?",
-  "notifYesterdayBody": "{n, plural, =1{গতকালের ডোজ নিশ্চিত হয়নি: {what}} other{গতকালের ডোজগুলো নিশ্চিত হয়নি: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{গতকালের ডোজ নিশ্চিত হয়নি: {what}} other{গতকালের ডোজগুলো নিশ্চিত হয়নি: {what}}}",
+  "homeWidgetTitle": "হোম স্ক্রিন উইজেট",
+  "homeWidgetHint": "পরের ডোজ ও বাকি স্টক দেখায়, সাথে একটি \"নেওয়া হয়েছে ✓\" বোতাম। গোপন মোডে এটি ছদ্মনাম দেখায়।",
+  "homeWidgetAdd": "উইজেট যোগ করুন",
+  "homeWidgetManual": "হোম স্ক্রিনে দীর্ঘক্ষণ চাপুন, তারপর উইজেট, তারপর Lubio।"
 }

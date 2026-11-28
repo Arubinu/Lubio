@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Kui eelmise päeva annust ei kinnitatud, küsib selle kohta riba vahekaardil Täna.",
   "yesterdayBannerTitle": "Eilne annus vajab kinnitust: {name}",
   "yesterdayBannerText": "Plaanitud eile kell {time}. Võetud või mitte?",
-  "notifYesterdayBody": "{n, plural, =1{Eilne annus kinnitamata: {what}} other{Eilsed annused kinnitamata: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Eilne annus kinnitamata: {what}} other{Eilsed annused kinnitamata: {what}}}",
+  "homeWidgetTitle": "Avakuva vidin",
+  "homeWidgetHint": "Näitab järgmist annust ja järelejäänud varu ning nuppu „Võetud ✓“. Diskreetses režiimis näitab see varjunime.",
+  "homeWidgetAdd": "Lisa vidin",
+  "homeWidgetManual": "Vajuta pikalt avakuval, siis Vidinad, siis Lubio."
 }

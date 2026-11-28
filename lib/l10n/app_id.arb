@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Jika dosis hari sebelumnya belum dikonfirmasi, spanduk di tab Fokus akan menanyakannya.",
   "yesterdayBannerTitle": "Dosis kemarin perlu dikonfirmasi: {name}",
   "yesterdayBannerText": "Dijadwalkan kemarin pukul {time}. Diminum atau tidak?",
-  "notifYesterdayBody": "{n, plural, =1{Dosis kemarin belum dikonfirmasi: {what}} other{Dosis kemarin belum dikonfirmasi: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Dosis kemarin belum dikonfirmasi: {what}} other{Dosis kemarin belum dikonfirmasi: {what}}}",
+  "homeWidgetTitle": "Widget layar utama",
+  "homeWidgetHint": "Menampilkan dosis berikutnya dan sisa stok, dengan tombol \"Diminum ✓\". Dalam mode samar, widget menampilkan alias.",
+  "homeWidgetAdd": "Tambahkan widget",
+  "homeWidgetManual": "Tekan lama layar utama, lalu Widget, lalu Lubio."
 }

@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "If a dose of the day before was not confirmed, a banner asks about it in the Focus tab.",
   "yesterdayBannerTitle": "Yesterday's dose to confirm: {name}",
   "yesterdayBannerText": "Planned yesterday at {time}. Taken or not?",
-  "notifYesterdayBody": "{n, plural, =1{Yesterday's dose not confirmed: {what}} other{Yesterday's doses not confirmed: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Yesterday's dose not confirmed: {what}} other{Yesterday's doses not confirmed: {what}}}",
+  "homeWidgetTitle": "Home screen widget",
+  "homeWidgetHint": "Shows the next dose and the stock left, with a \"Taken ✓\" button. In discreet mode, it shows the alias.",
+  "homeWidgetAdd": "Add the widget",
+  "homeWidgetManual": "Long-press the home screen, then Widgets, then Lubio."
 }

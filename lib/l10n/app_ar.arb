@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "إذا لم تُؤكَّد جرعة من اليوم السابق، يسأل عنها شريط في تبويب التركيز.",
   "yesterdayBannerTitle": "جرعة الأمس بحاجة إلى تأكيد: {name}",
   "yesterdayBannerText": "كانت مقررة أمس في {time}. هل أُخذت أم لا؟",
-  "notifYesterdayBody": "{n, plural, =1{جرعة الأمس غير مؤكدة: {what}} other{جرعات الأمس غير مؤكدة: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{جرعة الأمس غير مؤكدة: {what}} other{جرعات الأمس غير مؤكدة: {what}}}",
+  "homeWidgetTitle": "أداة الشاشة الرئيسية",
+  "homeWidgetHint": "تعرض الجرعة التالية والمخزون المتبقي، مع زر «تم ✓». في الوضع الخفي، تعرض الاسم البديل.",
+  "homeWidgetAdd": "إضافة الأداة",
+  "homeWidgetManual": "اضغط مطولًا على الشاشة الرئيسية، ثم الأدوات، ثم Lubio."
 }

@@ -17,6 +17,7 @@ import '../l10n/l10n.dart';
 import '../core/lock/app_lock.dart';
 import '../core/model/treatment.dart';
 import '../core/notifications/reminder_notifications.dart';
+import '../core/platform/home_widget.dart';
 import '../core/platform/system_bridge.dart';
 import '../core/schedule/schedule.dart';
 import 'theme.dart';
@@ -201,6 +202,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     loaded = true;
     notifyListeners();
     await _syncQuickTile();
+    await HomeWidget.push(treatments, intakes, lookupL10n(locale), stealth: stealth);
   }
 
   /// Label in the app language, neutral icon when disguised or discreet.

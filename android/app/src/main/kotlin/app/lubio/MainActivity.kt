@@ -50,6 +50,8 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     // Android 13+: the system offers to add the tile.
                     "addQuickTile" -> result.success(addQuickTile(call.argument<String>("label")))
+                    // Android 8+: the launcher offers to place the widget.
+                    "addHomeWidget" -> result.success(HomeWidgetProvider.requestPin(this))
                     "launcherIcon" -> result.success(currentLauncherIcon())
                     "setLauncherIcon" -> result.success(setLauncherIcon(call.arguments as String))
                     // Open a file saved by the user (PDF summary) in another app.

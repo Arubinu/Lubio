@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Če odmerek prejšnjega dne ni bil potrjen, pasica na zavihku Danes vpraša zanj.",
   "yesterdayBannerTitle": "Včerajšnji odmerek za potrditev: {name}",
   "yesterdayBannerText": "Načrtovano včeraj ob {time}. Vzeto ali ne?",
-  "notifYesterdayBody": "{n, plural, =1{Včerajšnji odmerek ni potrjen: {what}} other{Včerajšnji odmerki niso potrjeni: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Včerajšnji odmerek ni potrjen: {what}} other{Včerajšnji odmerki niso potrjeni: {what}}}",
+  "homeWidgetTitle": "Gradnik za začetni zaslon",
+  "homeWidgetHint": "Prikaže naslednji odmerek in preostalo zalogo z gumbom »Vzeto ✓«. V diskretnem načinu prikaže vzdevek.",
+  "homeWidgetAdd": "Dodaj gradnik",
+  "homeWidgetManual": "Dolgo pritisnite začetni zaslon, nato Gradniki, nato Lubio."
 }

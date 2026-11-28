@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Si una toma del día anterior no se confirmó, un aviso lo pregunta en la pestaña Hoy.",
   "yesterdayBannerTitle": "Toma de ayer por confirmar: {name}",
   "yesterdayBannerText": "Prevista ayer a las {time}. ¿Tomada o no?",
-  "notifYesterdayBody": "{n, plural, =1{Toma de ayer sin confirmar: {what}} other{Tomas de ayer sin confirmar: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Toma de ayer sin confirmar: {what}} other{Tomas de ayer sin confirmar: {what}}}",
+  "homeWidgetTitle": "Widget de la pantalla de inicio",
+  "homeWidgetHint": "Muestra la próxima toma y el stock restante, con un botón «Tomada ✓». En modo discreto, muestra el alias.",
+  "homeWidgetAdd": "Añadir el widget",
+  "homeWidgetManual": "Mantén pulsada la pantalla de inicio, luego Widgets y luego Lubio."
 }

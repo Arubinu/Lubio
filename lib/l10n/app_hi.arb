@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "अगर पिछले दिन की कोई खुराक पक्की नहीं की गई, तो फ़ोकस टैब में एक बैनर पूछता है।",
   "yesterdayBannerTitle": "कल की खुराक पक्की करें: {name}",
   "yesterdayBannerText": "कल {time} पर तय थी। ली गई या नहीं?",
-  "notifYesterdayBody": "{n, plural, =1{कल की खुराक पक्की नहीं हुई: {what}} other{कल की खुराकें पक्की नहीं हुईं: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{कल की खुराक पक्की नहीं हुई: {what}} other{कल की खुराकें पक्की नहीं हुईं: {what}}}",
+  "homeWidgetTitle": "होम स्क्रीन विजेट",
+  "homeWidgetHint": "अगली खुराक और बचा स्टॉक दिखाता है, \"ले ली ✓\" बटन के साथ। गोपनीय मोड में यह उपनाम दिखाता है।",
+  "homeWidgetAdd": "विजेट जोड़ें",
+  "homeWidgetManual": "होम स्क्रीन पर देर तक दबाएँ, फिर विजेट, फिर Lubio।"
 }

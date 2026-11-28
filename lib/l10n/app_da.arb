@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "Hvis en dosis fra dagen før ikke blev bekræftet, spørger et banner på fanen I dag.",
   "yesterdayBannerTitle": "Gårsdagens dosis skal bekræftes: {name}",
   "yesterdayBannerText": "Planlagt i går kl. {time}. Taget eller ej?",
-  "notifYesterdayBody": "{n, plural, =1{Gårsdagens dosis ikke bekræftet: {what}} other{Gårsdagens doser ikke bekræftet: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{Gårsdagens dosis ikke bekræftet: {what}} other{Gårsdagens doser ikke bekræftet: {what}}}",
+  "homeWidgetTitle": "Widget til startskærmen",
+  "homeWidgetHint": "Viser næste dosis og den resterende beholdning med en knap \"Taget ✓\". I diskret tilstand vises aliasset.",
+  "homeWidgetAdd": "Tilføj widgetten",
+  "homeWidgetManual": "Tryk længe på startskærmen, derefter Widgets, derefter Lubio."
 }

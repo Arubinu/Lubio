@@ -572,5 +572,9 @@
   "yesterdayCheckSubtitleWeb": "اگر دوزی از روز قبل تأیید نشده باشد، یک نوار در زبانهٔ تمرکز دربارهٔ آن می‌پرسد.",
   "yesterdayBannerTitle": "دوز دیروز برای تأیید: {name}",
   "yesterdayBannerText": "دیروز برای ساعت {time} برنامه‌ریزی شده بود. مصرف شد یا نه؟",
-  "notifYesterdayBody": "{n, plural, =1{دوز دیروز تأیید نشده: {what}} other{دوزهای دیروز تأیید نشده: {what}}}"
+  "notifYesterdayBody": "{n, plural, =1{دوز دیروز تأیید نشده: {what}} other{دوزهای دیروز تأیید نشده: {what}}}",
+  "homeWidgetTitle": "ابزارک صفحهٔ اصلی",
+  "homeWidgetHint": "دوز بعدی و موجودی باقی‌مانده را با دکمهٔ «مصرف شد ✓» نشان می‌دهد. در حالت محتاط، نام مستعار را نشان می‌دهد.",
+  "homeWidgetAdd": "افزودن ابزارک",
+  "homeWidgetManual": "روی صفحهٔ اصلی انگشت را نگه دارید، سپس ابزارک‌ها، سپس Lubio."
 }

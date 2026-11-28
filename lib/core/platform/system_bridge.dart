@@ -91,6 +91,17 @@ class SystemBridge {
     }
   }
 
+  /// Asks the launcher to place the home screen widget (Android 8+).
+  /// False: add it by hand.
+  static Future<bool> addHomeWidget() async {
+    if (!_android) return false;
+    try {
+      return await _channel.invokeMethod<bool>('addHomeWidget') ?? false;
+    } on Exception {
+      return false;
+    }
+  }
+
   /// Whether a saved file can be opened in another app (Android only).
   static bool get canOpenDocuments => _android;
 
