@@ -62,6 +62,20 @@ void main() {
       bytes[bytes.length - 1] ^= 1;
       await expectLater(v.open('enc1:${base64Encode(bytes)}'), throwsA(isA<VaultException>()));
     });
+
+    test('change of key: everything encrypted again, the old key opens nothing', () async {
+      final oldKey = Vault(MemoryKeyProvider());
+      final newKey = Vault(MemoryKeyProvider(List.filled(32, 5)));
+      final before = IntakeStore(null, oldKey);
+      await before.saveTreatments([_pill()]);
+      await before.addIntake(_intake(5));
+
+      await IntakeStore(null, newKey).sealAll(await before.openAll());
+      final after = IntakeStore(null, newKey);
+      expect((await after.treatments()).single.name, 'Pilule secrète');
+      expect(await after.intakes(), hasLength(1));
+      await expectLater(before.treatments(), throwsA(isA<VaultException>()));
+    });
   });
 
   group('store', () {

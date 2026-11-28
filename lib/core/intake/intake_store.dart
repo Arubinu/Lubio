@@ -115,6 +115,20 @@ class IntakeStore {
   Future<void> _writeSealed(String key, String clear) async =>
       _prefs.setString(key, await _vault.seal(clear));
 
+  static const _sealedKeys = [_kIntakesSealed, _kTreatmentsSealed, _kJournalSealed, _kProfilesSealed];
+
+  /// Every encrypted value, decrypted (to encrypt it again with a new key).
+  Future<Map<String, String>> openAll() async => {
+    for (final k in _sealedKeys) k: ?await _readSealed(k),
+  };
+
+  /// Writes back what [openAll] returned, encrypted with this store's vault.
+  Future<void> sealAll(Map<String, String> clear) async {
+    for (final e in clear.entries) {
+      await _writeSealed(e.key, e.value);
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Intakes
 

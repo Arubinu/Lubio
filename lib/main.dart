@@ -15,9 +15,12 @@ import 'app/app_state.dart';
 import 'app/home_shell.dart';
 import 'app/theme.dart';
 import 'core/notifications/reminder_notifications.dart';
+import 'core/storage/vault.dart';
+import 'core/storage/web_protection.dart';
 import 'core/time/timezone_setup.dart';
 import 'features/backup/backup_screens.dart';
 import 'features/lock/lock_screen.dart';
+import 'features/lock/web_unlock_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'l10n/l10n.dart';
 
@@ -25,6 +28,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   await setupTimezone();
+  // Web: the key of this browser (before anything reads the data).
+  Vault.platform = await initWebVault();
   final state = AppState();
   await ReminderNotifications.init(onChanged: state.refresh);
   await state.start();
@@ -83,6 +88,8 @@ class LubioApp extends StatelessWidget {
       ),
       home: !s.loaded
           ? const SizedBox()
+          : s.vaultLocked
+          ? const WebUnlockScreen()
           : s.dataError
           ? const DataErrorScreen()
           : s.onboarded

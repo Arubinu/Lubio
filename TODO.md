@@ -116,6 +116,14 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - version web : moteur de rendu servi avec l'app, plus depuis le CDN de Google ;
   - actions GitHub fixées par leur commit, mises à jour par Dependabot, et attestation de provenance signée pour chaque fichier publié.
 
+- [x] **Polices compactes** pour les écritures non latines.
+  *Fait :* polices Noto réduites par `tool/make_fonts.py` à ce que Lubio affiche (1,3 Mo en tout). Aucun texte de l'app ne dépend plus des polices du système ni, sur le web, de Google. Un test échoue si une traduction ajoute un caractère non couvert.
+- [x] **Protection des données sur le web**, au choix (Réglages › Confidentialité) :
+  - *Ce navigateur* (par défaut) : clé non exportable, ni lisible ni copiable ;
+  - *Clé d'accès (passkey)* : empreinte, visage ou code de l'appareil à chaque ouverture ;
+  - *Phrase secrète* : demandée à chaque ouverture (12 caractères minimum).
+  Changer de choix rechiffre tout avec une nouvelle clé. Les anciennes données passent automatiquement à la nouvelle clé.
+
 ## Reste à faire
 
 - [ ] Tester sur un vrai téléphone, notamment :
@@ -128,6 +136,9 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - la question du lendemain à 9 h ;
   - deux personnes avec des rappels à la même heure.
 - [ ] Créer la clé de signature, puis renseigner les secrets GitHub (voir le README).
-- [ ] Version web : les écritures non latines (arabe, persan, ourdou, hindi, bengali, chinois, japonais, coréen) viennent encore de fonts.gstatic.com. Les symboles (✓…) viennent désormais d'Inter. À décider : héberger ces polices avec le site.
-- [ ] Version web : la clé de chiffrement est rangée à côté des données dans le navigateur. Choisir une protection (clé non exportable, passkey, phrase secrète).
+- [ ] Version web, à tester dans de vrais navigateurs (Chrome, Firefox, Safari, Edge ; ordinateur et téléphone) :
+  - mise à jour depuis l'ancienne version : les données doivent passer à la nouvelle clé sans perte ;
+  - clé d'accès (passkey) : création, déverrouillage à la réouverture, refus, puis « Accès perdu ? » ;
+  - phrase secrète : changement, déverrouillage, mauvaise phrase.
+  (Déjà vérifié dans Edge sans interface : clé non exportable, verrouillage par phrase, chargement sans aucune requête vers Google.)
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

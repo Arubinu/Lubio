@@ -1509,5 +1509,42 @@
   },
   "backupWhoTitle": "Qui sauvegarder",
   "backupWhoAll": "Tout le monde",
-  "backupWhoHint": "Seulement cette personne : ses traitements, son historique et son journal. À l'import sur un autre téléphone, ils remplacent les données de celui-ci."
+  "backupWhoHint": "Seulement cette personne : ses traitements, son historique et son journal. À l'import sur un autre téléphone, ils remplacent les données de celui-ci.",
+  "webProtectionTitle": "Protection des données de ce navigateur",
+  "webProtectionIntro": "Les données sont toujours chiffrées. Choisissez ce qui ouvre la clé.",
+  "webProtectionDevice": "Ce navigateur",
+  "webProtectionDeviceText": "Rien à faire. La clé ne peut être ni lue ni copiée, mais toute personne qui ouvre ce navigateur voit les données.",
+  "webProtectionPasskey": "Clé d'accès (passkey)",
+  "webProtectionPasskeyText": "Empreinte, visage ou code de l'appareil à chaque ouverture. Des données copiées restent illisibles.",
+  "webProtectionPasskeyUnavailable": "Ce navigateur ne permet pas encore de chiffrer avec une clé d'accès.",
+  "webProtectionPassphrase": "Phrase secrète",
+  "webProtectionPassphraseText": "Demandée à chaque ouverture. Fonctionne partout.",
+  "webProtectionWarning": "Sans la clé d'accès ou la phrase, personne ne peut récupérer les données, pas même Lubio : gardez une sauvegarde à jour.",
+  "webPassphraseLabel": "Phrase secrète ({n} caractères ou plus)",
+  "@webPassphraseLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "webPassphraseConfirm": "Confirmer la phrase",
+  "webPassphraseMismatch": "Les deux phrases ne sont pas identiques.",
+  "webPassphraseTooShort": "Au moins {n} caractères.",
+  "@webPassphraseTooShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "webProtectionChanged": "Protection changée",
+  "webProtectionFailed": "Protection inchangée : rien n'a été modifié.",
+  "webUnlockTitle": "Lubio est protégé",
+  "webUnlockPasskey": "Déverrouiller avec la clé d'accès",
+  "webUnlockPassphrase": "Déverrouiller",
+  "webUnlockFailed": "Déverrouillage refusé.",
+  "webUnlockLost": "Accès perdu ?",
+  "webUnlockLostText": "Sans la clé d'accès ou la phrase, les données de ce navigateur ne peuvent pas être lues. Vous pouvez tout effacer, puis importer une sauvegarde.",
+  "webUnlockErase": "Tout effacer"
 }

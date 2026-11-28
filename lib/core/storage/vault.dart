@@ -30,6 +30,11 @@ class VaultException implements Exception {
   String toString() => 'VaultException: $message';
 }
 
+/// Web app protected by a passkey or a passphrase, not unlocked yet.
+class VaultLockedException extends VaultException {
+  const VaultLockedException() : super('locked');
+}
+
 abstract class KeyProvider {
   Future<List<int>> loadOrCreate();
 }
@@ -48,6 +53,9 @@ class SecureStorageKeyProvider implements KeyProvider {
     await _storage.write(key: _name, value: base64Encode(key));
     return key;
   }
+
+  /// Erases the key (web: once the data has moved to the browser vault).
+  static Future<void> forget() => _storage.delete(key: _name);
 }
 
 /// Fixed key, for tests.

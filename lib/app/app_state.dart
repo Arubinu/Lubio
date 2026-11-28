@@ -14,6 +14,7 @@ import '../core/intake/intake_store.dart';
 import '../core/model/journal.dart';
 import '../core/model/profile.dart';
 import '../core/storage/vault.dart';
+import '../core/storage/web_protection.dart';
 import '../l10n/l10n.dart';
 import '../core/lock/app_lock.dart';
 import '../core/model/treatment.dart';
@@ -80,6 +81,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The encrypted data cannot be read on this device (key lost).
   bool dataError = false;
+
+  /// Web app protected by a passkey or a passphrase, not unlocked yet.
+  bool vaultLocked = false;
   bool stealth = false;
   ThemeMode themeMode = ThemeMode.system;
 
@@ -176,6 +180,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       allJournal = await _store.journal();
       profiles = await _store.profiles();
       dataError = false;
+      vaultLocked = false;
+    } on VaultLockedException {
+      vaultLocked = true;
+      loaded = true;
+      notifyListeners();
+      return;
     } on VaultException {
       dataError = true;
       loaded = true;
@@ -691,6 +701,51 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     dataError = false;
     locked = false;
     await refresh(reschedule: true);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Web: protection of the data in the browser
+
+  WebVault? get webVault => Vault.platform is WebVault ? Vault.platform as WebVault : null;
+
+  WebProtection? get webProtection => webVault?.protection;
+
+  /// With the passkey, or with [passphrase].
+  Future<bool> unlockWebVault({String? passphrase}) async {
+    final v = webVault;
+    if (v == null) return false;
+    final ok = passphrase != null ? await v.unlockPassphrase(passphrase) : await v.unlockPasskey();
+    if (ok) await refresh();
+    return ok;
+  }
+
+  /// Encrypts everything again with a new key, opened the chosen way.
+  /// False: cancelled or not possible, nothing changed.
+  Future<bool> setWebProtection(WebProtection mode, {String? passphrase}) async {
+    final v = webVault;
+    if (v == null) return false;
+    final clear = await _store.openAll();
+    try {
+      await v.setup(mode, passphrase: passphrase);
+    } on Object {
+      return false;
+    }
+    await _store.sealAll(clear);
+    await refresh();
+    return true;
+  }
+
+  /// Passkey or passphrase lost: forgets the key and every data of this
+  /// browser, then starts again (first-run tour, or import of a backup).
+  Future<void> resetWebVault() async {
+    final v = webVault;
+    if (v == null) return;
+    await v.reset();
+    await _store.clearAll();
+    await v.setup(WebProtection.device);
+    dataError = false;
+    locked = false;
+    await refresh();
   }
 
   Future<void> startOver() async {

@@ -12,6 +12,7 @@ import '../../core/format/format.dart';
 import '../../core/lock/app_lock.dart';
 import '../../core/notifications/reminder_notifications.dart';
 import '../../core/platform/system_bridge.dart';
+import '../../core/storage/web_protection.dart';
 import '../../shared/widgets.dart';
 import '../backup/backup_screens.dart';
 import '../lock/lock_screen.dart';
@@ -619,6 +620,7 @@ class PrivacySettingsPage extends StatelessWidget {
     return SettingsPage(
       title: context.l10n.privacy,
       children: [
+        if (s.webVault != null) const _WebProtectionSection(),
         SettingsSection(
           title: context.l10n.lockTitle,
           child: Column(
@@ -692,6 +694,138 @@ class PrivacySettingsPage extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Web app: what opens the key of the data in this browser. Every choice
+/// stays offered; the passkey only when the browser can encrypt with it.
+class _WebProtectionSection extends StatefulWidget {
+  const _WebProtectionSection();
+
+  @override
+  State<_WebProtectionSection> createState() => _WebProtectionSectionState();
+}
+
+class _WebProtectionSectionState extends State<_WebProtectionSection> {
+  bool? _passkey;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final s = context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+    s.webVault?.passkeySupported().then((v) {
+      if (mounted) setState(() => _passkey = v);
+    });
+  }
+
+  Future<void> _choose(AppState s, WebProtection mode) async {
+    final l = context.l10n;
+    // Choosing the passphrase again changes it.
+    if (_busy || (mode == s.webProtection && mode != WebProtection.passphrase)) return;
+    String? phrase;
+    if (mode == WebProtection.passphrase) {
+      phrase = await _askPassphrase(context);
+      if (phrase == null) return;
+    }
+    setState(() => _busy = true);
+    final ok = await s.setWebProtection(mode, passphrase: phrase);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    showToast(context, ok ? l.webProtectionChanged : l.webProtectionFailed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final k = context.tokens;
+    final l = context.l10n;
+    final current = s.webProtection;
+    return SettingsSection(
+      title: l.webProtectionTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.webProtectionIntro, style: lubioText(12, color: k.textSecondary, height: 1.4)),
+          const SizedBox(height: 10),
+          _LockOption(
+            icon: Icons.web_rounded,
+            title: l.webProtectionDevice,
+            subtitle: l.webProtectionDeviceText,
+            selected: current == WebProtection.device,
+            onTap: () => _choose(s, WebProtection.device),
+          ),
+          _LockOption(
+            icon: Icons.fingerprint_rounded,
+            title: l.webProtectionPasskey,
+            subtitle: _passkey == false ? l.webProtectionPasskeyUnavailable : l.webProtectionPasskeyText,
+            selected: current == WebProtection.passkey,
+            onTap: _passkey == true ? () => _choose(s, WebProtection.passkey) : null,
+          ),
+          _LockOption(
+            icon: Icons.key_rounded,
+            title: l.webProtectionPassphrase,
+            subtitle: l.webProtectionPassphraseText,
+            selected: current == WebProtection.passphrase,
+            onTap: () => _choose(s, WebProtection.passphrase),
+          ),
+          const SizedBox(height: 4),
+          Text(l.webProtectionWarning, style: lubioText(11, color: k.textMuted, height: 1.4)),
+        ],
+      ),
+    );
+  }
+}
+
+/// New passphrase, typed twice. Null: cancelled.
+Future<String?> _askPassphrase(BuildContext context) {
+  final first = TextEditingController();
+  final second = TextEditingController();
+  String? error;
+  return showDialog<String>(
+    context: context,
+    builder: (c) => StatefulBuilder(
+      builder: (c, setState) {
+        final l = c.l10n;
+        void submit() {
+          if (first.text.length < minPassphraseLength) {
+            setState(() => error = l.webPassphraseTooShort(minPassphraseLength));
+          } else if (first.text != second.text) {
+            setState(() => error = l.webPassphraseMismatch);
+          } else {
+            Navigator.pop(c, first.text);
+          }
+        }
+
+        return AlertDialog(
+          title: Text(l.webProtectionPassphrase),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: first,
+                obscureText: true,
+                autofocus: true,
+                decoration: InputDecoration(labelText: l.webPassphraseLabel(minPassphraseLength)),
+              ),
+              TextField(
+                controller: second,
+                obscureText: true,
+                decoration: InputDecoration(labelText: l.webPassphraseConfirm, errorText: error),
+                onSubmitted: (_) => submit(),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(l.cancel)),
+            TextButton(onPressed: submit, child: Text(l.save)),
+          ],
+        );
+      },
+    ),
+  ).whenComplete(() {
+    first.dispose();
+    second.dispose();
+  });
 }
 
 class _LockOption extends StatelessWidget {
