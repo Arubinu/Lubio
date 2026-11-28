@@ -369,7 +369,7 @@ class _PendingActions extends StatelessWidget {
                   showToast(context, context.l10n.snoozed(hhmm(at)));
                 }
               },
-              child: Text('+15 min', style: lubioText(12, weight: FontWeight.w700, color: k.mandarin)),
+              child: Text(context.l10n.notifActionSnooze, style: lubioText(12, weight: FontWeight.w700, color: k.mandarin)),
             ),
           ],
         ),

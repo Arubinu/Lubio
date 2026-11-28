@@ -269,4 +269,10 @@ void main() {
   shot('en_light_focus', language: 'en', dark: false, home: () => const HomeShell());
   shot('en_dark_protocols', language: 'en', home: () => const HomeShell(), then: _tab('Treatments'));
   shot('en_dark_journal', language: 'en', home: () => const HomeShell(), then: _tab('Journal'));
+
+  // A long-word language and a right-to-left one.
+  shot('de_dark_focus', language: 'de', home: () => const HomeShell());
+  shot('de_dark_protocols', language: 'de', home: () => const HomeShell(), then: _tab('Behandlungen'));
+  shot('ar_dark_focus', language: 'ar', home: () => const HomeShell());
+  shot('ar_dark_blister', language: 'ar', home: () => const HomeShell(), then: _tab('الشريط'));
 }

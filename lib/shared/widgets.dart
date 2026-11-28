@@ -291,6 +291,8 @@ class _SlideToConfirmState extends State<SlideToConfirm> {
     return LayoutBuilder(
       builder: (context, c) {
         final max = c.maxWidth - _thumb - _pad * 2;
+        // Right to left: the thumb starts on the right and slides left.
+        final sign = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
         return Semantics(
           button: true,
           label: widget.label,
@@ -304,7 +306,7 @@ class _SlideToConfirmState extends State<SlideToConfirm> {
               border: Border.all(color: k.border),
             ),
             child: Stack(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               children: [
                 AnimatedContainer(
                   duration: _dragging ? Duration.zero : const Duration(milliseconds: 250),
@@ -316,21 +318,21 @@ class _SlideToConfirmState extends State<SlideToConfirm> {
                 ),
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 24),
+                    padding: const EdgeInsetsDirectional.only(start: 24),
                     child: Text(
                       widget.label,
                       style: lubioText(12, weight: FontWeight.w600, color: k.textSecondary, letterSpacing: 0.3),
                     ),
                   ),
                 ),
-                AnimatedPositioned(
+                AnimatedPositionedDirectional(
                   duration: _dragging ? Duration.zero : const Duration(milliseconds: 250),
                   curve: Curves.easeOutCubic,
-                  left: _pad + _dx,
+                  start: _pad + _dx,
                   top: _pad,
                   child: GestureDetector(
                     onHorizontalDragStart: (_) => setState(() => _dragging = true),
-                    onHorizontalDragUpdate: (d) => setState(() => _dx = (_dx + d.delta.dx).clamp(0, max)),
+                    onHorizontalDragUpdate: (d) => setState(() => _dx = (_dx + sign * d.delta.dx).clamp(0, max)),
                     onHorizontalDragEnd: (_) {
                       final done = _dx >= max * 0.88;
                       setState(() {
