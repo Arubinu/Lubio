@@ -16,11 +16,26 @@ on:
 permissions:
   contents: write
 
+# Reproducible builds: the Dart code embeds the path of the project, so the
+# APKs are built where F-Droid builds them (/home/vagrant/build/<app id>).
+# F-Droid can then check that its build is identical and ship our signature.
+env:
+  BUILD_DIR: /home/vagrant/build/app.lubio
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: /home/vagrant/build/app.lubio
     steps:
       - uses: actions/checkout@v4
+      - name: Move to the F-Droid build folder
+        working-directory: ${{ github.workspace }}
+        run: |
+          sudo mkdir -p "$(dirname "$BUILD_DIR")"
+          sudo chown "$USER" "$(dirname "$BUILD_DIR")"
+          cp -r "$GITHUB_WORKSPACE" "$BUILD_DIR"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

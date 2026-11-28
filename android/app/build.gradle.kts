@@ -58,6 +58,8 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Reproducible builds (F-Droid): no git metadata in the APK.
+            vcsInfo.include = false
         }
     }
 
@@ -83,4 +85,10 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // AppCompat themes, required by the biometric prompt (local_auth).
     implementation("androidx.appcompat:appcompat:1.7.0")
+}
+
+// Reproducible builds (F-Droid): the ART baseline profile is not
+// deterministic across machines; Lubio ships without it.
+tasks.configureEach {
+    if (name.contains("ArtProfile")) enabled = false
 }

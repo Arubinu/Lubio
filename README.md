@@ -84,6 +84,12 @@ keytool -genkeypair -v -keystore ~/lubio-release.jks -alias lubio -keyalg RSA -k
 
 Sans clé, les builds *release* locaux sont signés avec la clé de débogage.
 
+### F-Droid et builds reproductibles
+
+Deux builds des mêmes sources, avec la même version de Flutter, **dans le même dossier** et avec **la même commande**, donnent des APK identiques à la signature près (vérifiable avec `python tool/compare_apks.py a.apk b.apk`). Le code Dart compilé contient en effet le chemin du projet.
+
+La CI construit donc dans le dossier qu'utilise F-Droid (`/home/vagrant/build/app.lubio`). Un brouillon de recette F-Droid est dans [fdroid/app.lubio.yml](fdroid/app.lubio.yml) : si le build de F-Droid est identique à celui de la release GitHub, F-Droid publie l'APK avec notre signature, et on passe de l'un à l'autre sans désinstaller. La fiche du store (textes, captures) est dans [fastlane/metadata/android](fastlane/metadata/android), régénérée par `python tool/store_listing.py`.
+
 ### Icônes
 
 Toutes les icônes (application, icônes discrètes, notifications, webapp) sont dessinées par [tool/make_icons.py](tool/make_icons.py) (`python tool/make_icons.py`, nécessite Pillow).
