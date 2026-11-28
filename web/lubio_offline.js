@@ -5,9 +5,18 @@
 // on the browser and is loaded before the worker takes over: once the app is
 // shown, the list of files actually used is sent to the worker to keep.
 //
-// Also asks the browser not to erase Lubio's data when space runs low.
+// Also asks the browser not to erase Lubio's data when space runs low, and
+// removes the loading screen.
 (() => {
   'use strict';
+  // Loading screen of index.html: gone once the app is drawn.
+  window.addEventListener('flutter-first-frame', () => {
+    const s = document.getElementById('splash');
+    if (!s) return;
+    s.style.opacity = '0';
+    setTimeout(() => s.remove(), 300);
+  });
+
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
 
   function used() {

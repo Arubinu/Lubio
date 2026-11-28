@@ -75,6 +75,16 @@ flutter:
   # Previews of the launcher icons (drawn by tool/make_icons.py).
   assets:
     - assets/launcher/
+    # Non-Latin writing systems, cut down to what Lubio needs
+    # (tool/make_fonts.py, Noto fonts, OFL-Noto.txt). Loaded when needed
+    # (loadScriptFonts in lib/app/theme.dart): on the web, a French
+    # visitor does not download the Japanese font.
+    - assets/fonts/NotoSansArabic-Lubio.ttf
+    - assets/fonts/NotoSansDevanagari-Lubio.ttf
+    - assets/fonts/NotoSansBengali-Lubio.ttf
+    - assets/fonts/NotoSansJP-Lubio.ttf
+    - assets/fonts/NotoSansSC-Lubio.ttf
+    - assets/fonts/NotoSansKR-Lubio.ttf
 
   # Embedded fonts (SIL Open Font License, see assets/fonts/OFL-*.txt).
   # Not loaded from the network: no request leaves the device.
@@ -85,23 +95,3 @@ flutter:
     - family: SpaceGrotesk
       fonts:
         - asset: assets/fonts/SpaceGrotesk.ttf
-    # Non-Latin writing systems, cut down to what Lubio needs
-    # (tool/make_fonts.py, Noto fonts, OFL-Noto.txt).
-    - family: NotoSansArabic
-      fonts:
-        - asset: assets/fonts/NotoSansArabic-Lubio.ttf
-    - family: NotoSansDevanagari
-      fonts:
-        - asset: assets/fonts/NotoSansDevanagari-Lubio.ttf
-    - family: NotoSansBengali
-      fonts:
-        - asset: assets/fonts/NotoSansBengali-Lubio.ttf
-    - family: NotoSansJP
-      fonts:
-        - asset: assets/fonts/NotoSansJP-Lubio.ttf
-    - family: NotoSansSC
-      fonts:
-        - asset: assets/fonts/NotoSansSC-Lubio.ttf
-    - family: NotoSansKR
-      fonts:
-        - asset: assets/fonts/NotoSansKR-Lubio.ttf

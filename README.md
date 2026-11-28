@@ -42,7 +42,8 @@ git clone --depth 1 -b stable https://github.com/flutter/flutter.git .tooling/fl
 ./tool/flutter.sh test
 ./tool/flutter.sh run            # téléphone Android branché (débogage USB)
 ./tool/flutter.sh build apk --debug
-MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --release --no-web-resources-cdn --base-href /lubio/app/
+MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --wasm --release --no-web-resources-cdn --base-href /lubio/app/
+python tool/web_fallback_fonts.py build/web   # polices de secours (emoji…) servies par le site, pas par Google
 python tool/web_offline.py build/web   # mode hors ligne : version du service worker
 ```
 

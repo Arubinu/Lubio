@@ -7,6 +7,7 @@
 // taken from the system (Android 12+). Cobalt (taken / pause) and mandarin
 // (outside the window / alert) carry a meaning and do not change.
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/model/treatment.dart';
@@ -156,6 +157,42 @@ List<String> _scriptsFor(String language) => [
 
 /// Called when the language of the app changes.
 void setScriptFallback(String language) => scriptFallback = _scriptsFor(language);
+
+const _scriptFontFiles = {
+  'NotoSansArabic': 'assets/fonts/NotoSansArabic-Lubio.ttf',
+  'NotoSansDevanagari': 'assets/fonts/NotoSansDevanagari-Lubio.ttf',
+  'NotoSansBengali': 'assets/fonts/NotoSansBengali-Lubio.ttf',
+  'NotoSansJP': 'assets/fonts/NotoSansJP-Lubio.ttf',
+  'NotoSansSC': 'assets/fonts/NotoSansSC-Lubio.ttf',
+  'NotoSansKR': 'assets/fonts/NotoSansKR-Lubio.ttf',
+};
+
+/// Fonts of the writing system of [language] (null: all of them, for the
+/// list of languages, each written in its own script).
+List<String> scriptFontsFor(String? language) => switch (language) {
+  null => _scriptFontFiles.keys.toList(),
+  'ar' || 'fa' || 'ur' => ['NotoSansArabic'],
+  'hi' => ['NotoSansDevanagari'],
+  'bn' => ['NotoSansBengali'],
+  'ja' => ['NotoSansJP'],
+  'zh' => ['NotoSansSC'],
+  'ko' => ['NotoSansKR'],
+  _ => const [],
+};
+
+final _scriptFontsLoaded = <String, Future<void>>{};
+
+/// Loads the Noto fonts of [language] once (null: all). Until then, a
+/// character they cover is drawn by the system (Android) or by a piece of
+/// font served by the site (web, tool/web_fallback_fonts.py).
+Future<void> loadScriptFonts(String? language) => Future.wait([
+  for (final family in scriptFontsFor(language))
+    _scriptFontsLoaded[family] ??= (FontLoader(family)..addFont(rootBundle.load(_scriptFontFiles[family]!)))
+        .load()
+        .catchError((Object _) {
+          _scriptFontsLoaded.remove(family);
+        }),
+]);
 
 /// Text style using the embedded variable fonts. The weight is applied to the
 /// `wght` axis explicitly so variable fonts render the right weight.

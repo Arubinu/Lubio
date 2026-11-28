@@ -17,9 +17,8 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
-  <!-- Only Lubio's own files run here; data can only go to this site
-       (and Google Fonts, for a rare character missing from the app's fonts). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <!-- Only Lubio's own files run here, and nothing can be sent elsewhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Lubio - rappels de prise de pilule et de traitements, local et open source.">
@@ -48,8 +47,30 @@
   <title>Lubio</title>
   <meta name="theme-color" content="#0D0E11">
   <link rel="manifest" href="manifest.json">
+  <!-- Shown while the app loads, removed at its first frame (lubio_offline.js). -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #0D0E11; }
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; color: #F4F5F7; font: 600 22px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -.02em;
+      transition: opacity .25s ease;
+    }
+    #splash i {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #EBFFB0, #C8F169 45%, #9CC63C);
+      box-shadow: 0 0 48px rgba(200, 241, 105, .35);
+      animation: lubio-breathe 1.6s ease-in-out infinite;
+    }
+    @keyframes lubio-breathe { 50% { transform: scale(.9); opacity: .8; } }
+    @media (prefers-color-scheme: light) {
+      html, body { background: #F6F7F9; }
+      #splash { color: #0D0E11; }
+    }
+    @media (prefers-reduced-motion: reduce) { #splash i { animation: none; } }
+  </style>
 </head>
 <body>
+  <div id="splash"><i></i><span>Lubio</span></div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

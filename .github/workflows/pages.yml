@@ -29,8 +29,12 @@ jobs:
       - run: flutter pub get
       # --no-web-resources-cdn: the rendering engine is served with the app
       # (works offline, no request to Google).
-      - run: flutter build web --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/app/"
+      # --wasm: WebAssembly where the browser supports it (faster start),
+      # JavaScript elsewhere; the browser picks.
+      - run: flutter build web --wasm --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/app/"
       # Offline mode: version and start-up files of the service worker.
+      # Fonts for characters missing from the app's own: served by the site.
+      - run: python3 tool/web_fallback_fonts.py build/web
       - run: python3 tool/web_offline.py build/web
       - name: Assemble the site
         run: |

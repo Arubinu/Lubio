@@ -227,6 +227,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       locale = resolved;
       await applyLocale(locale);
       setScriptFallback(locale.languageCode);
+      await loadScriptFonts(locale.languageCode);
     }
     final mode = LockMode.parse(await _store.lockMode());
     if (mode != lockMode || !loaded) {

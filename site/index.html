@@ -3,117 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lubio — rappels de pilule et de traitements</title>
-  <link rel="icon" type="image/png" href="app/favicon.png">
+  <title>Lubio · rappels de pilule et de traitements</title>
+  <meta name="description" content="Lubio rappelle votre pilule et vos traitements. Un « Pris ✓ » sur la notification suffit. Logiciel libre, sans compte ni serveur.">
+  <meta name="theme-color" content="#0D0E11">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Lubio : rappels de pilule et de traitements, libres, gratuits et sans serveur. Validez la prise depuis la notification.">
-  <style>
-    :root {
-      --bg: #0D0E11; --card: #16181D; --text: #F4F5F7; --muted: #A1A1AA;
-      --accent: #C8F169; --cobalt: #4F8BFF; --border: rgba(255,255,255,.08);
-    }
-    @media (prefers-color-scheme: light) {
-      :root { --bg: #F6F7F9; --card: #fff; --text: #0D0E11; --muted: #5B6170; --border: rgba(13,14,17,.08); --cobalt: #2F6BE0; }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    main { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
-    .pill { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E3FF9E, #A8D63E); box-shadow: 0 8px 24px rgba(168,214,62,.35); }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 20px 0 4px; letter-spacing: -.02em; }
-    .lead { color: var(--muted); font-size: 1.15rem; margin: 0 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-    .btn { display: inline-block; padding: 12px 20px; border-radius: 16px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--card); }
-    .btn.primary { background: var(--accent); color: #0D0E11; border-color: transparent; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; }
-    .card h2 { font-size: 1rem; margin: 0 0 6px; }
-    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-    .install { margin-top: 14px; }
-    .install ul { margin: 8px 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
-    .install p + p { margin-top: 8px; }
-    .note { margin-top: 36px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
-    .lang { float: right; }
-    .lang a { color: var(--muted); margin-left: 10px; }
-    [lang="en"] { display: none; }
-    body.en [lang="fr"] { display: none; }
-    body.en [lang="en"] { display: revert; }
-    footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
-    a { color: var(--cobalt); }
-  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" type="image/png" href="app/favicon.png">
+  <link rel="preload" href="fonts/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <nav class="lang" aria-label="Langue / Language">
-    <a href="#" onclick="document.body.classList.remove('en');document.documentElement.lang='fr';return false">Français</a>
-    <a href="#" onclick="document.body.classList.add('en');document.documentElement.lang='en';return false">English</a>
+<header class="bar wrap">
+  <a class="brand" href="./" aria-label="Lubio"><span class="dot" aria-hidden="true"></span>Lubio</a>
+  <nav class="bar-links">
+    <a href="#" id="source" data-en="Source code">Code source</a>
+    <button type="button" id="lang" aria-label="English">EN</button>
   </nav>
-  <div class="pill" aria-hidden="true"></div>
-  <h1>Lubio</h1>
+</header>
 
-  <p class="lead" lang="fr">Les rappels de pilule et de traitements qui se valident depuis la notification. Libres, gratuits, sans compte ni serveur.</p>
-  <p class="lead" lang="en">Pill and treatment reminders you confirm right from the notification. Free software, free of charge, no account, no server.</p>
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow" data-en="Free software · Android and web">Logiciel libre · Android et web</p>
+      <h1>
+        <span data-en="Taken ✓,">Pris ✓,</span><br>
+        <span class="muted" data-en="right from the notification.">depuis la notification.</span>
+      </h1>
+      <p class="lead" data-en="Lubio reminds you of your pill and your treatments. One tap on the reminder and it's noted: follow-ups stop, your pack moves on.">Lubio vous rappelle votre pilule et vos traitements. Un geste sur le rappel et c'est noté : les relances s'arrêtent, la plaquette avance.</p>
+      <div class="actions">
+        <a class="btn primary" href="app/" data-en="Open the web app">Ouvrir la version web</a>
+        <a class="btn" href="#" id="android" data-en="Android app">Application Android</a>
+      </div>
+      <p class="facts" data-en="No account · No server · No ads · GPL-3.0">Sans compte · Sans serveur · Sans publicité · GPL-3.0</p>
+    </div>
 
-  <div class="actions">
-    <a class="btn primary" href="app/" lang="fr">Ouvrir la version web</a>
-    <a class="btn primary" href="app/" lang="en">Open the web app</a>
-    <a class="btn" href="../" id="source" lang="fr">Code source et Android</a>
-    <a class="btn" href="../" id="source-en" lang="en">Source code and Android</a>
-  </div>
+    <div class="hero-visual">
+      <div class="notif" role="img" aria-label="Notification : C'est l'heure : Pilule. Boutons Pris et +15 min." data-en-label="Notification: Time for: Pill. Buttons Taken and +15 min.">
+        <div class="notif-head">
+          <span class="notif-icon" aria-hidden="true"></span>
+          <span>Lubio</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span data-en="now">maintenant</span>
+        </div>
+        <p class="notif-body" data-en="Time for: Pill">C'est l'heure : Pilule</p>
+        <div class="notif-actions">
+          <span class="notif-btn" data-en="Taken ✓">Pris ✓</span>
+          <span class="notif-btn" data-en="+15 min">+15 min</span>
+        </div>
+      </div>
+      <img class="phone" src="img/fr-focus.webp" data-en-src="img/en-focus.webp" width="600" height="1298"
+           alt="Écran principal de Lubio : la prise du jour, le stock, la régularité."
+           data-en-alt="Lubio's main screen: today's dose, stock, regularity.">
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="card" lang="fr"><h2>« Pris ✓ » dans la notification</h2><p>Validez votre prise sans ouvrir l'app, les relances s'arrêtent aussitôt.</p></div>
-    <div class="card" lang="en"><h2>"Taken ✓" in the notification</h2><p>Confirm your dose without opening the app; follow-ups stop at once.</p></div>
-    <div class="card" lang="fr"><h2>Votre plaquette à l'écran</h2><p>Cycles 21/7, 24/4, continu, un jour sur deux, prises ponctuelles.</p></div>
-    <div class="card" lang="en"><h2>Your pack on screen</h2><p>21/7, 24/4, continuous, every other day, as-needed doses.</p></div>
-    <div class="card" lang="fr"><h2>Stock et ordonnance</h2><p>Prévenu avant d'être à court et avant la fin de l'ordonnance.</p></div>
-    <div class="card" lang="en"><h2>Stock and prescription</h2><p>Warned before running out and before the prescription ends.</p></div>
-    <div class="card" lang="fr"><h2>Privé par conception</h2><p>Données chiffrées sur le téléphone, verrouillage, mode discret, sauvegarde chiffrée par un code.</p></div>
-    <div class="card" lang="en"><h2>Private by design</h2><p>Data encrypted on the phone, app lock, discreet mode, backup encrypted with a code.</p></div>
-  </div>
+  <section class="feature wrap">
+    <div class="feature-text">
+      <h2 data-en="Your pack, as in your hand.">Votre plaquette, comme dans la main.</h2>
+      <p data-en="Each blister shows what was taken, late, on break or to come. Tap a past day to fix a time or report a missed dose.">Chaque alvéole montre ce qui a été pris, en retard, en pause ou à venir. Touchez un jour passé pour corriger une heure ou signaler un oubli.</p>
+      <ul class="rhythms" aria-label="Rythmes" data-en-label="Rhythms">
+        <li>21/7</li><li>24/4</li><li data-en="continuous">continu</li><li data-en="every other day">un jour sur deux</li>
+        <li data-en="chosen days">jours choisis</li><li data-en="as needed">à la demande</li>
+      </ul>
+      <p class="small" data-en="Several treatments, several times a day, and several people if you look after someone.">Plusieurs traitements, plusieurs prises par jour, et plusieurs personnes si vous vous occupez de quelqu'un.</p>
+    </div>
+    <img class="phone" src="img/fr-blister.webp" data-en-src="img/en-blister.webp" width="600" height="1298" loading="lazy"
+         alt="La plaquette de 28 jours, alvéole par alvéole." data-en-alt="The 28-day pack, blister by blister.">
+  </section>
 
-  <div class="card install" lang="fr">
-    <h2>Installer la version web</h2>
-    <p>Ouvrez-la une fois, puis ajoutez-la à l'écran d'accueil : elle fonctionne ensuite hors ligne, comme une app.</p>
-    <ul>
-      <li><b>Android (Chrome)</b> : menu ⋮ › Ajouter à l'écran d'accueil › Installer.</li>
-      <li><b>iPhone, iPad (Safari)</b> : bouton Partager › Sur l'écran d'accueil.</li>
-      <li><b>Ordinateur (Chrome, Edge)</b> : icône d'installation dans la barre d'adresse.</li>
-    </ul>
-    <p>Les données restent dans le navigateur où vous les saisissez. Sur iPhone, l'app ajoutée à l'écran d'accueil a ses propres données, séparées de Safari : commencez directement depuis l'icône, ou passez par une sauvegarde.</p>
-  </div>
-  <div class="card install" lang="en">
-    <h2>Install the web app</h2>
-    <p>Open it once, then add it to your home screen: it then works offline, like an app.</p>
-    <ul>
-      <li><b>Android (Chrome)</b>: menu ⋮ › Add to home screen › Install.</li>
-      <li><b>iPhone, iPad (Safari)</b>: Share button › Add to Home Screen.</li>
-      <li><b>Computer (Chrome, Edge)</b>: install icon in the address bar.</li>
-    </ul>
-    <p>Data stays in the browser where you enter it. On iPhone, the app added to the home screen has its own data, separate from Safari: start right from the icon, or go through a backup.</p>
-  </div>
+  <section class="pair wrap">
+    <figure>
+      <img class="phone" src="img/fr-regularity.webp" data-en-src="img/en-regularity.webp" width="600" height="1298" loading="lazy"
+           alt="Régularité : prises validées et écart à l'heure prévue." data-en-alt="Regularity: confirmed doses and gap to the planned time.">
+      <figcaption>
+        <strong data-en="Regularity">Régularité</strong>
+        <span data-en="How far from the planned time, over 30 or 90 days. Exported as PDF for an appointment.">L'écart à l'heure prévue, sur 30 ou 90 jours. Exportable en PDF pour un rendez-vous.</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img class="phone" src="img/fr-journal.webp" data-en-src="img/en-journal.webp" width="600" height="1298" loading="lazy"
+           alt="Journal : notes et ressentis du jour." data-en-alt="Journal: notes and how you felt.">
+      <figcaption>
+        <strong data-en="Journal">Journal</strong>
+        <span data-en="A note, a symptom, a mood. Lubio doesn't interpret them: they're for you and your doctor.">Une note, un symptôme, une humeur. Lubio ne les interprète pas : ils sont pour vous et votre médecin.</span>
+      </figcaption>
+    </figure>
+    <div class="stock">
+      <strong data-en="Stock and prescription">Stock et ordonnance</strong>
+      <span data-en="Lubio counts what's left and warns you a few days before you run out, and before the prescription ends.">Lubio compte ce qui reste et prévient quelques jours avant d'être à court, et avant la fin de l'ordonnance.</span>
+    </div>
+  </section>
 
-  <p class="note" lang="fr">La version web fonctionne hors ligne, mais ses rappels ne sonnent que lorsqu'elle est ouverte. Pour des rappels fiables, installez l'application Android. Lubio ne fournit aucun avis médical.</p>
-  <p class="note" lang="en">The web app works offline, but its reminders only ring while it is open. For reliable reminders, install the Android app. Lubio gives no medical advice.</p>
+  <section class="privacy wrap">
+    <h2 data-en="Your data stays with you.">Vos données restent chez vous.</h2>
+    <div class="columns">
+      <div>
+        <h3 data-en="What Lubio does">Ce que Lubio fait</h3>
+        <ul>
+          <li data-en="Encrypts everything on the device.">Chiffre tout sur l'appareil.</li>
+          <li data-en="Locks with a code or your fingerprint.">Se verrouille par code ou empreinte.</li>
+          <li data-en="Can pass for another app: discreet icon and name.">Peut passer pour une autre app : icône et nom discrets.</li>
+          <li data-en="Backs up to a file encrypted with a code only you have.">Sauvegarde dans un fichier chiffré par un code que vous seul avez.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-en="What Lubio doesn't do">Ce que Lubio ne fait pas</h3>
+        <ul class="nots">
+          <li data-en="No account to create.">Pas de compte à créer.</li>
+          <li data-en="Sends nothing: no server, no statistics, no ads.">N'envoie rien : ni serveur, ni statistiques, ni publicité.</li>
+          <li data-en="No request to Google, even on the web.">Aucune requête vers Google, même sur le web.</li>
+          <li data-en="No medical advice: it helps you remember, nothing more.">Aucun avis médical : il aide à se souvenir, rien de plus.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    <span lang="fr">Logiciel libre sous licence GPL-3.0.</span>
-    <span lang="en">Free software under the GPL-3.0 licence.</span>
-  </footer>
+  <section class="install wrap" id="install">
+    <h2 data-en="Install">Installer</h2>
+    <div class="columns three">
+      <div>
+        <h3>Android</h3>
+        <p data-en="The app, with reminders even when closed, a home screen widget and a quick settings tile.">L'application, avec rappels même fermée, widget d'écran d'accueil et tuile des réglages rapides.</p>
+        <a class="link" href="#" id="android2" data-en="Download the APK →">Télécharger l'APK →</a>
+      </div>
+      <div>
+        <h3>iPhone, iPad</h3>
+        <p data-en="Open the web app in Safari, then Share › Add to Home Screen. It has its own data, separate from Safari.">Ouvrez la version web dans Safari, puis Partager › Sur l'écran d'accueil. Elle a ses propres données, séparées de Safari.</p>
+      </div>
+      <div>
+        <h3 data-en="Computer">Ordinateur</h3>
+        <p data-en="Open the web app in Chrome or Edge, then the install icon in the address bar.">Ouvrez la version web dans Chrome ou Edge, puis l'icône d'installation dans la barre d'adresse.</p>
+      </div>
+    </div>
+    <p class="note" data-en="Once opened, the web app works offline. Its reminders only ring while it is open: for reliable reminders, use the Android app.">Une fois ouverte, la version web fonctionne hors ligne. Ses rappels ne sonnent que lorsqu'elle est ouverte : pour des rappels fiables, utilisez l'application Android.</p>
+  </section>
 </main>
-<script>
-  // English for visitors whose browser is not in French.
-  if (!(navigator.language || 'fr').toLowerCase().startsWith('fr')) {
-    document.body.classList.add('en');
-    document.documentElement.lang = 'en';
-  }
-  // Link to the repository: https://<user>.github.io/<repo>/ -> https://github.com/<user>/<repo>
-  var host = location.hostname.split('.');
-  if (host.length > 2 && host[1] === 'github') {
-    var repo = location.pathname.split('/')[1];
-    var url = 'https://github.com/' + host[0] + '/' + repo;
-    document.getElementById('source').href = url;
-    document.getElementById('source-en').href = url;
-  }
-</script>
+
+<footer class="foot wrap">
+  <span data-en="Lubio is free software (GPL-3.0). It gives no medical advice: if in doubt, ask your pharmacist or doctor.">Lubio est un logiciel libre (GPL-3.0). Il ne donne aucun avis médical : en cas de doute, demandez à votre pharmacien ou à votre médecin.</span>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

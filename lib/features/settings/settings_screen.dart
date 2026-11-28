@@ -1447,6 +1447,8 @@ class LanguagePicker extends StatelessWidget {
     final l = context.l10n;
     final system = resolveLocale('system').languageCode;
     final codes = [...translatedLanguages]..sort((a, b) => languageNames[a]!.compareTo(languageNames[b]!));
+    // Each language is written in its own script.
+    loadScriptFonts(null);
     return showLubioSheet<void>(
       context,
       title: l.language,

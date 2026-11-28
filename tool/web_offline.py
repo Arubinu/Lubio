@@ -19,11 +19,15 @@ for f in sorted(p for p in out.rglob('*') if p.is_file() and p != sw):
     h.update(hashlib.sha256(f.read_bytes()).digest())
 version = h.hexdigest()[:16]
 
-shell = ['./', 'index.html', 'flutter_bootstrap.js', 'flutter.js', 'main.dart.js', 'manifest.json',
+# The app itself (main.dart.wasm or main.dart.js, depending on the browser)
+# and its engine are kept once loaded (lubio_offline.js).
+shell = ['./', 'index.html', 'flutter_bootstrap.js', 'flutter.js', 'manifest.json',
          'favicon.png', 'lubio_vault.js', 'lubio_offline.js', 'icons/Icon-192.png', 'icons/Icon-512.png',
          'assets/FontManifest.json', 'assets/AssetManifest.bin', 'assets/AssetManifest.bin.json',
          'assets/fonts/MaterialIcons-Regular.otf']
-shell += sorted(p.relative_to(out).as_posix() for p in (out / 'assets' / 'assets').rglob('*') if p.is_file())
+# Script fonts (Noto) only when a language needs them: kept once used.
+shell += sorted(p.relative_to(out).as_posix() for p in (out / 'assets' / 'assets').rglob('*')
+                if p.is_file() and not p.name.startswith('Noto'))
 shell = [s for s in shell if s == './' or (out / s).is_file()]
 
 text = sw.read_text(encoding='utf-8')

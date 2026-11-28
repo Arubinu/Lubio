@@ -9,7 +9,8 @@
 
 const VERSION = '__VERSION__';
 const CACHE = 'lubio-' + VERSION;
-// Small files needed to start; the rest is kept as soon as it is used.
+// Small files needed to start; the rest (the app in WebAssembly or
+// JavaScript, its engine) is kept as soon as it is used.
 const SHELL = __SHELL__;
 
 self.addEventListener('install', (event) => {
