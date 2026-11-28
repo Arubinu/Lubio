@@ -266,4 +266,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   });
   shot('en_dark_blister', language: 'en', home: () => const HomeShell(), then: _tab('Pack'));
+  shot('en_light_focus', language: 'en', dark: false, home: () => const HomeShell());
+  shot('en_dark_protocols', language: 'en', home: () => const HomeShell(), then: _tab('Treatments'));
+  shot('en_dark_journal', language: 'en', home: () => const HomeShell(), then: _tab('Journal'));
 }

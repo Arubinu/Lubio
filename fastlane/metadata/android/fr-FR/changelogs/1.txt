@@ -1,0 +1,1 @@
+Première version : rappels avec « Pris ✓ » sur la notification, plaquette numérique, plusieurs traitements, stock et ordonnance, journal, sauvegarde chiffrée, synthèse PDF et CSV, verrouillage, icône discrète.

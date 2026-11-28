@@ -1,0 +1,36 @@
+<p><b>Lubio</b> (an anagram of "oubli", French for "forgetting") reminds you to take your pill or your treatments. Free and open source, no account, no ads, no trackers: everything stays on your phone, encrypted.</p>
+
+<p><b>Reminders that keep going</b></p>
+<ul>
+<li>A reminder, then follow-ups at +15, +30 and +60 min until the dose is confirmed.</li>
+<li>"Taken ✓" button right on the notification, even with the app closed.</li>
+<li>One or several doses a day, each with its own reminder.</li>
+<li>When travelling: reminders at local time or at home time, your choice.</li>
+</ul>
+
+<p><b>Your treatments</b></p>
+<ul>
+<li>Pill (21/7, 24/4, continuous or custom rhythm), daily treatment, every N days, as needed.</li>
+<li>Digital pack: every day at a glance, and easy to correct.</li>
+<li>Quantity and strength can change from a given day on, without rewriting the history.</li>
+<li>Suspend over a period, alert the day before a new pack.</li>
+<li>Stock and end of prescription: warned before running out.</li>
+<li>Dated journal (markers and notes), with no interpretation at all.</li>
+</ul>
+
+<p><b>Discretion</b></p>
+<ul>
+<li>Encrypted data (AES-256-GCM), lock with your fingerprint or a code.</li>
+<li>Discreet mode: an alias instead of the treatment name.</li>
+<li>Choose the icon and name on the home screen: Calendar, Notes, Weather or Calculator.</li>
+</ul>
+
+<p><b>Your data is yours</b></p>
+<ul>
+<li>Backup encrypted with a code, to import on another phone.</li>
+<li>PDF summary for your doctor or pharmacist, history as CSV.</li>
+</ul>
+
+<p>Lubio gives no medical advice. If in doubt, check your medicine's leaflet, or ask your pharmacist or doctor.</p>
+
+<p>Free software (GPL-3.0-or-later).</p>

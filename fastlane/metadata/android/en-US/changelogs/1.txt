@@ -1,0 +1,1 @@
+First release: reminders with "Taken ✓" on the notification, digital pack, several treatments, stock and prescription, journal, encrypted backup, PDF and CSV summaries, app lock, discreet icon.

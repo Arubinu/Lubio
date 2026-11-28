@@ -1,0 +1,36 @@
+<p><b>Lubio</b> (l'anagramme d'« oubli ») vous rappelle de prendre votre pilule ou vos traitements. Libre, sans compte, sans publicité, sans traceur : tout reste sur votre téléphone, chiffré.</p>
+
+<p><b>Rappels qui ne lâchent pas</b></p>
+<ul>
+<li>Rappel puis relances à +15, +30 et +60 min tant que la prise n'est pas validée.</li>
+<li>Bouton « Pris ✓ » directement sur la notification, même app fermée.</li>
+<li>Une ou plusieurs prises par jour, chacune avec son rappel.</li>
+<li>En voyage : rappels à l'heure locale ou à l'heure de chez vous, au choix.</li>
+</ul>
+
+<p><b>Vos traitements</b></p>
+<ul>
+<li>Pilule (21/7, 24/4, continue ou rythme personnalisé), traitement quotidien, un jour sur N, à la demande.</li>
+<li>Plaquette numérique : chaque jour d'un coup d'œil, corrigeable.</li>
+<li>Dose et dosage modifiables à partir d'une date, sans réécrire l'historique.</li>
+<li>Suspension sur une période, alerte la veille d'une nouvelle plaquette.</li>
+<li>Stock et fin d'ordonnance : alerte avant d'en manquer.</li>
+<li>Journal daté (repères et notes), sans aucune interprétation.</li>
+</ul>
+
+<p><b>Discrétion</b></p>
+<ul>
+<li>Données chiffrées (AES-256-GCM), verrouillage par empreinte ou par code.</li>
+<li>Mode discret : un alias à la place du nom du traitement.</li>
+<li>Icône et nom au choix sur l'écran d'accueil : Agenda, Notes, Météo ou Calculatrice.</li>
+</ul>
+
+<p><b>Vos données vous appartiennent</b></p>
+<ul>
+<li>Sauvegarde chiffrée par un code, à importer sur un autre téléphone.</li>
+<li>Synthèse PDF pour votre médecin ou pharmacien, historique en CSV.</li>
+</ul>
+
+<p>Lubio ne fournit aucun avis médical. En cas de doute, consultez la notice de votre médicament, votre pharmacien ou votre médecin.</p>
+
+<p>Logiciel libre (GPL-3.0-or-later).</p>
