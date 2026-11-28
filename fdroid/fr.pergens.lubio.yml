@@ -1,7 +1,7 @@
 # Draft of the F-Droid recipe (to submit to https://gitlab.com/fdroid/fdroiddata
-# as metadata/fr.pergens.lubio.yml). To adapt before submitting:
-#   - AllowedAPKSigningKeys: SHA-256 of the release certificate
-#     (apksigner verify --print-certs lubio-X.Y.Z-arm64-v8a.apk).
+# as metadata/fr.pergens.lubio.yml).
+# AllowedAPKSigningKeys: SHA-256 of the release certificate
+# (apksigner verify --print-certs lubio-X.Y.Z-arm64-v8a.apk).
 #
 # Reproducible build: F-Droid builds in /home/vagrant/build/fr.pergens.lubio, like the
 # release workflow, with the same Flutter version and exactly the same command
@@ -70,7 +70,7 @@ Builds:
         --split-per-abi
     ndk: r28c
 
-AllowedAPKSigningKeys: TODO_SHA256_OF_THE_RELEASE_CERTIFICATE
+AllowedAPKSigningKeys: 5e780a7fe7a0058d8a542945a6532dc80f4100895ecf1d424c69232182818d72
 
 AutoUpdateMode: Version
 # Release tags only: v1.2.0-rc.1 and -beta.N are pre-releases, kept off F-Droid.
