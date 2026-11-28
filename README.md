@@ -69,6 +69,22 @@ Les textes sont dans [lib/l10n/app_fr.arb](lib/l10n/app_fr.arb) (source) et [lib
 
   Les APK servent à l'installation directe et aux stores alternatifs qui lisent les *releases* GitHub (Obtainium, IzzyOnDroid). F-Droid recompile lui-même depuis les sources.
 
+  **Release ou pré-release** :
+  - `v1.2.0` (`version: 1.2.0+N` dans `pubspec.yaml`) est une release. Elle est marquée comme la dernière, et Obtainium, IzzyOnDroid et F-Droid la proposent.
+  - `v1.2.0-rc.1` ou `-beta.1` (`version: 1.2.0-rc.1+N`) est une pré-release. Aucun store ne la propose, sauf Obtainium avec « Include prereleases ».
+  - Chaque tag doit avoir un `+N` plus grand que le précédent, car Android refuse d'installer un numéro plus petit.
+
+  **Note de release** : en anglais. Elle part de `release-notes/<version>.md` s'il existe, sinon de lignes `TODO` à compléter dans le brouillon. La CI y ajoute :
+  - le badge *tree-hash* ;
+  - le paragraphe de mise à jour, remplaçable par un `> …` écrit à la main ;
+  - la liste des fichiers ;
+  - l'empreinte du certificat ;
+  - les commandes de vérification.
+
+  Pour une release, il faut aussi `fastlane/metadata/android/{en-US,fr-FR}/changelogs/<N>.txt` (500 caractères au plus), que lisent F-Droid et IzzyOnDroid. `python tool/release_notes.py check vX.Y.Z` vérifie tout cela avant de tagger.
+
+  **Tree hash** : `python tool/tree_hash.py [tag]` calcule une empreinte des seules sources de l'app (`lib/`, `android/`, `assets/`, `web/`, `pubspec.*`…). Deux versions qui ont le même tree hash livrent la même app.
+
   Vérifier un fichier téléchargé :
   - **empreinte** : GitHub affiche le `sha256:` de chaque fichier de la *release*, et `SHA256SUMS.txt` les reprend tous (`sha256sum -c SHA256SUMS.txt --ignore-missing`) ;
   - **provenance** : chaque fichier a une attestation signée par GitHub, qui prouve qu'il a été construit par ce workflow, depuis ce commit : `gh attestation verify lubio-X.Y.Z-universal.apk -R <propriétaire>/<dépôt>`.

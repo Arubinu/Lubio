@@ -75,7 +75,8 @@ Builds:
 AllowedAPKSigningKeys: TODO_SHA256_OF_THE_RELEASE_CERTIFICATE
 
 AutoUpdateMode: Version
-UpdateCheckMode: Tags
+# Release tags only: v1.2.0-rc.1 and -beta.N are pre-releases, kept off F-Droid.
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
 CurrentVersion: 1.0.0
 CurrentVersionCode: 2001

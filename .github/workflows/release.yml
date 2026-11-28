@@ -1,6 +1,14 @@
-# Signed release on every version tag (v1.2.3): APKs for direct install and
+# Signed release on every version tag: APKs for direct install and
 # alternative stores (one per processor + a universal one), an Android App
 # Bundle kept for a later Play Store release, and the debug symbols.
+#
+#   v1.2.0         release: offered by Obtainium, IzzyOnDroid and F-Droid
+#   v1.2.0-rc.1    pre-release (also -beta.N): offered by no store, except
+#                  Obtainium with "Include prereleases" on
+#
+# Before tagging: version in pubspec.yaml and, for a release, the store
+# changelogs. The draft notes come from release-notes/<version>.md if it
+# exists, TODO lines otherwise (see tool/release_notes.py).
 #
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
 #   LUBIO_KEYSTORE_BASE64    the .jks file, base64-encoded on one line
@@ -35,6 +43,9 @@ jobs:
         working-directory: /home/vagrant/build/app.lubio
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # Every tag: the version code is checked against the previous one.
+          fetch-depth: 0
       - name: Move to the F-Droid build folder
         working-directory: ${{ github.workspace }}
         run: |
@@ -114,8 +125,25 @@ jobs:
         with:
           subject-path: ${{ env.BUILD_DIR }}/dist/*
 
+      - name: Release notes
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner"
+          cert=$("$apksigner" verify --print-certs "dist/lubio-$VERSION-universal.apk" \
+            | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          python3 tool/release_notes.py write "$GITHUB_REF_NAME" --dist dist \
+            --cert "$cert" --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+
       # Created as a draft: check it, then publish it from the Releases page.
+      # A pre-release is never marked as the latest release: the stores and
+      # Obtainium (by default) follow the latest one only.
       - name: GitHub release (draft)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --generate-notes --title "Lubio $VERSION"
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) kind="--prerelease --latest=false"; title="Lubio $VERSION (pre-release)" ;;
+            *)   kind="--latest"; title="Lubio $VERSION" ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" dist/* --draft $kind \
+            --title "$title" --notes-file "$RUNNER_TEMP/notes.md"
