@@ -80,10 +80,21 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.LUBIO_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Secret LUBIO_KEYSTORE_BASE64 is missing (see README, Publication)"
+            echo "::error::Secret LUBIO_KEYSTORE_BASE64 is missing (see docs/releasing.md)"
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/lubio.jks"
+          # Spaces and line breaks (CRLF from a Windows clipboard) are dropped.
+          clean=$(printf '%s' "$KEYSTORE_BASE64" | tr -d ' \t\r\n')
+          if ! printf '%s' "$clean" | base64 --decode > "$RUNNER_TEMP/lubio.jks" 2>/dev/null; then
+            echo "::error::Secret LUBIO_KEYSTORE_BASE64 is not valid base64 (${#clean} characters after removing spaces and line breaks)"
+            exit 1
+          fi
+          # JKS starts with FEEDFEED, PKCS12 with an ASN.1 sequence (30).
+          magic=$(head -c 4 "$RUNNER_TEMP/lubio.jks" | od -An -tx1 | tr -d ' \n')
+          case "$magic" in
+            feedfeed|30*) ;;
+            *) echo "::error::Secret LUBIO_KEYSTORE_BASE64 does not decode to a keystore ($(stat -c %s "$RUNNER_TEMP/lubio.jks") bytes)"; exit 1 ;;
+          esac
           echo "LUBIO_KEYSTORE=$RUNNER_TEMP/lubio.jks" >> "$GITHUB_ENV"
 
       - name: Build
