@@ -79,15 +79,20 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
 
 ## Nouvelles demandes
 
-- [ ] **Fiche pour les stores alternatifs** : description, captures et notes de version au format `fastlane/metadata` (F-Droid, IzzyOnDroid).
-- [ ] **Build reproductible** pour F-Droid : leur APK identique au nôtre, donc même signature.
-- [ ] **Voyage / fuseau horaire** : choisir si le rappel suit l'heure locale ou garde la même heure absolue (sans rien recommander).
-- [ ] **Prévenir avant la plaquette suivante** (option), utile aussi pour remplir un pilulier.
-- [ ] **Suspendre les rappels sur une période**, sans compter ces jours comme oubliés.
-- [ ] **Modifier ou supprimer une prise « à la demande »**.
-- [ ] **Export CSV** de l'historique.
-- [ ] **Passe d'accessibilité** : TalkBack, très grandes polices, contrastes.
-- [ ] **Langues** : langues européennes et langues les plus parlées dans le monde.
+- [x] **Fiche pour les stores alternatifs** : description, captures et notes de version au format `fastlane/metadata` (F-Droid, IzzyOnDroid).
+  *Fait :* français et anglais, 7 captures, icône et bannière, régénérables avec `tool/store_listing.py`.
+- [x] **Build reproductible** pour F-Droid : leur APK identique au nôtre, donc même signature.
+  *Fait :* 0 différence entre deux builds propres dans le même dossier ; recette brouillon dans `fdroid/app.lubio.yml`.
+- [x] **Voyage / fuseau horaire** : choisir si le rappel suit l'heure locale ou garde la même heure absolue (sans rien recommander).
+  *Fait :* Réglages › Voyage et fuseau horaire.
+- [x] **Prévenir avant la plaquette suivante** (option), utile aussi pour remplir un pilulier.
+- [x] **Suspendre les rappels sur une période**, sans compter ces jours comme oubliés.
+- [x] **Modifier ou supprimer une prise « à la demande »**.
+- [x] **Export CSV** de l'historique.
+- [x] **Passe d'accessibilité** : TalkBack, très grandes polices, contrastes.
+  *Fait :* zones de toucher de 48 dp, libellés, police ×2 sans débordement, contrastes ≥ 4,5 (tests automatiques).
+- [x] **Langues** : langues européennes et langues les plus parlées dans le monde.
+  *Fait :* 38 langues, dont l'arabe, le persan et l'ourdou (de droite à gauche). Traductions automatiques, à faire relire. Le PDF reste en anglais pour l'arabe, le persan, l'ourdou, le hindi, le bengali, le chinois, le japonais et le coréen (sa police n'a pas ces écritures).
 - [ ] *À confirmer* : tuile « Pris ✓ » dans les réglages rapides d'Android.
 
 ## Reste à faire
