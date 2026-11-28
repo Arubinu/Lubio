@@ -245,7 +245,7 @@
   "accentColor": "Accent colour",
   "language": "Language",
   "languageSystem": "System",
-  "languageHint": "\"System\" follows the phone language (English when it is not available).",
+  "languageHint": "\"Phone language\" follows the language of Android (English when it is not translated).",
   "lockDisabled": "Lock turned off",
   "lockDeviceOn": "Lubio now locks with your phone",
   "lockCheckCancelled": "Check cancelled: nothing changed",
@@ -558,5 +558,8 @@
   "tilePackAlertOn": "pack alert",
   "tileNameColor": "Name and colour",
   "deleteProtocolConfirm": "Delete this protocol?",
-  "deleteProtocolText": "It disappears from the app, along with its reminders."
+  "deleteProtocolText": "It disappears from the app, along with its reminders.",
+  "languageAuto": "Phone language ({name})",
+  "translationNote": "Translations other than French and English were machine-made: corrections are welcome.",
+  "pdfInEnglish": "The PDF summary is in English in this language."
 }

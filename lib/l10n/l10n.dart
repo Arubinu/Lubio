@@ -13,18 +13,71 @@ import 'gen/app_localizations.dart';
 
 export 'gen/app_localizations.dart';
 
-const supportedLocales = [Locale('fr'), Locale('en')];
+/// Languages of the app, each named in its own language.
+const languageNames = {
+  'fr': 'Français',
+  'en': 'English',
+  'ar': 'العربية',
+  'bg': 'Български',
+  'bn': 'বাংলা',
+  'ca': 'Català',
+  'cs': 'Čeština',
+  'da': 'Dansk',
+  'de': 'Deutsch',
+  'el': 'Ελληνικά',
+  'es': 'Español',
+  'et': 'Eesti',
+  'fa': 'فارسی',
+  'fi': 'Suomi',
+  'ga': 'Gaeilge',
+  'hi': 'हिन्दी',
+  'hr': 'Hrvatski',
+  'hu': 'Magyar',
+  'id': 'Bahasa Indonesia',
+  'it': 'Italiano',
+  'ja': '日本語',
+  'ko': '한국어',
+  'lt': 'Lietuvių',
+  'lv': 'Latviešu',
+  'nb': 'Norsk bokmål',
+  'nl': 'Nederlands',
+  'pl': 'Polski',
+  'pt': 'Português',
+  'ro': 'Română',
+  'ru': 'Русский',
+  'sk': 'Slovenčina',
+  'sl': 'Slovenščina',
+  'sv': 'Svenska',
+  'tr': 'Türkçe',
+  'uk': 'Українська',
+  'ur': 'اردو',
+  'vi': 'Tiếng Việt',
+  'zh': '中文（简体）',
+};
+
+/// Languages that have a translation (an ARB file). Kept in sync with
+/// lib/l10n/app_*.arb by test/l10n_test.dart.
+const translatedLanguages = ['fr', 'en'];
+
+final supportedLocales = [for (final code in translatedLanguages) Locale(code)];
+
+/// Scripts the PDF fonts cannot draw: the summary is made in English.
+const pdfEnglishLanguages = {'ar', 'fa', 'ur', 'hi', 'bn', 'zh', 'ja', 'ko'};
+
+/// Scripts the title font of the PDF lacks (Cyrillic, Greek): body font.
+const pdfPlainTitleLanguages = {'ru', 'uk', 'bg', 'el'};
 
 extension L10nContext on BuildContext {
   L10n get l10n => L10n.of(this);
 }
 
-/// [setting]: 'system', 'fr' or 'en'. The system language is used when it
-/// is supported, English otherwise.
+/// [setting]: 'system' or a language code. The system language is used when
+/// it is translated, English otherwise.
 Locale resolveLocale(String setting, [Locale? system]) {
-  if (setting == 'fr' || setting == 'en') return Locale(setting);
-  final lang = (system ?? PlatformDispatcher.instance.locale).languageCode;
-  return supportedLocales.any((l) => l.languageCode == lang) ? Locale(lang) : const Locale('en');
+  if (translatedLanguages.contains(setting)) return Locale(setting);
+  var lang = (system ?? PlatformDispatcher.instance.locale).languageCode;
+  if (lang == 'no' || lang == 'nn') lang = 'nb'; // Norwegian: Bokmål
+  return translatedLanguages.contains(lang) ? Locale(lang) : const Locale('en');
 }
 
 /// Makes [locale] the default of the date formats (see core/format).

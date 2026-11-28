@@ -33,15 +33,16 @@ String rhythmLabel(L10n l, Treatment t) => switch (t.kind) {
 Future<void> exportPdfReport(BuildContext context) async {
   final s = AppScope.of(context);
   final l = context.l10n;
+  final pl = pdfL10n(l);
   try {
     final bytes = await buildReport(
-      l,
+      pl,
       ReportInput(
         now: DateTime.now(),
         treatments: s.treatments,
         intakes: s.intakes,
         journal: s.journal,
-        tagLabel: (t) => journalTagLabel(l, t),
+        tagLabel: (t) => journalTagLabel(pl, t),
       ),
     );
     final uri = await FilePicker.saveFile(
@@ -160,6 +161,8 @@ class ProtocolsView extends StatelessWidget {
                     Text(l.reportCardSubtitle, style: lubioText(11, color: k.textSecondary)),
                     const SizedBox(height: 2),
                     Text(l.reportCardCsv, style: lubioText(11, color: k.textMuted)),
+                    if (pdfEnglishLanguages.contains(l.localeName))
+                      Text(l.pdfInEnglish, style: lubioText(11, color: k.textMuted)),
                   ],
                 ),
               ),

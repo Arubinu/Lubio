@@ -15,6 +15,8 @@ import '../../core/model/journal.dart';
 import '../../core/model/treatment.dart';
 import '../../core/schedule/schedule.dart';
 import '../../l10n/l10n.dart';
+import 'package:intl/intl.dart';
+import 'dart:ui' show Locale;
 
 /// Everything the report needs, so it can be built without the widget tree
 /// (and tested).
@@ -60,9 +62,19 @@ String rhythmText(L10n l, Treatment t) => switch (t.kind) {
   RhythmKind.prn => l.rhythmOnDemand,
 };
 
-Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.Font? display}) async {
+/// Texts of the PDF: English for the scripts its fonts cannot draw.
+L10n pdfL10n(L10n l) => pdfEnglishLanguages.contains(l.localeName) ? lookupL10n(const Locale('en')) : l;
+
+/// Builds the PDF in the language of [l] (dates included).
+Future<Uint8List> buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.Font? display}) =>
+    Intl.withLocale(l.localeName, () => _buildReport(l, input, regular: regular, display: display));
+
+Future<Uint8List> _buildReport(L10n l, ReportInput input, {pw.Font? regular, pw.Font? display}) async {
   final base = regular ?? await _font('assets/fonts/Inter.ttf');
-  final head = display ?? await _font('assets/fonts/SpaceGrotesk.ttf');
+  // The title font has no Cyrillic nor Greek letters.
+  final head = pdfPlainTitleLanguages.contains(l.localeName)
+      ? base
+      : display ?? await _font('assets/fonts/SpaceGrotesk.ttf');
   final theme = pw.ThemeData.withFont(base: base, bold: base);
   final today = dateOnly(input.now);
   final from = DateTime(today.year, today.month, today.day - input.days + 1);

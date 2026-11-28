@@ -1225,21 +1225,59 @@ class LanguagePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final k = context.tokens;
+    final l = context.l10n;
+    final current = s.language == 'system'
+        ? l.languageAuto(languageNames[s.locale.languageCode] ?? s.locale.languageCode)
+        : languageNames[s.language] ?? s.language;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SegmentedChoice<String>(
-          choices: [
-            SegmentOption('system', context.l10n.languageSystem, icon: Icons.translate_rounded),
-            const SegmentOption('fr', 'Français'),
-            const SegmentOption('en', 'English'),
-          ],
-          selected: s.language,
-          onChanged: s.setLanguage,
+        Material(
+          color: k.inner,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: k.border)),
+          child: ListTile(
+            leading: Icon(Icons.translate_rounded, color: k.textSecondary),
+            title: Text(current, style: lubioText(14, weight: FontWeight.w600, color: k.text)),
+            trailing: Icon(Icons.expand_more_rounded, color: k.textSecondary),
+            onTap: () => _choose(context, s),
+          ),
         ),
         const SizedBox(height: 8),
-        Text(context.l10n.languageHint, style: lubioText(11, color: k.textMuted, height: 1.4)),
+        Text(l.languageHint, style: lubioText(11, color: k.textMuted, height: 1.4)),
+        if (s.locale.languageCode != 'fr' && s.locale.languageCode != 'en') ...[
+          const SizedBox(height: 4),
+          Text(l.translationNote, style: lubioText(11, color: k.textMuted, height: 1.4)),
+        ],
       ],
+    );
+  }
+
+  Future<void> _choose(BuildContext context, AppState s) {
+    final l = context.l10n;
+    final system = resolveLocale('system').languageCode;
+    final codes = [...translatedLanguages]..sort((a, b) => languageNames[a]!.compareTo(languageNames[b]!));
+    return showLubioSheet<void>(
+      context,
+      title: l.language,
+      child: RadioGroup<String>(
+        groupValue: s.language,
+        onChanged: (v) {
+          if (v == null) return;
+          Navigator.of(context).pop();
+          s.setLanguage(v);
+        },
+        child: Column(
+          children: [
+            RadioListTile<String>(
+              contentPadding: EdgeInsets.zero,
+              value: 'system',
+              title: Text(l.languageAuto(languageNames[system] ?? system)),
+            ),
+            for (final code in codes)
+              RadioListTile<String>(contentPadding: EdgeInsets.zero, value: code, title: Text(languageNames[code]!)),
+          ],
+        ),
+      ),
     );
   }
 }

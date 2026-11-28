@@ -725,7 +725,7 @@
   "accentColor": "Couleur d'accent",
   "language": "Langue",
   "languageSystem": "Système",
-  "languageHint": "« Système » suit la langue du téléphone (anglais si elle n'est pas disponible).",
+  "languageHint": "« Langue du téléphone » suit la langue d'Android (anglais si elle n'est pas traduite).",
   "lockDisabled": "Verrouillage désactivé",
   "lockDeviceOn": "Lubio se verrouille avec votre téléphone",
   "lockCheckCancelled": "Vérification annulée : rien n'a changé",
@@ -1407,5 +1407,15 @@
   "tilePackAlertOn": "alerte plaquette",
   "tileNameColor": "Nom et couleur",
   "deleteProtocolConfirm": "Supprimer ce protocole ?",
-  "deleteProtocolText": "Il disparaît de l’application, ainsi que ses rappels."
+  "deleteProtocolText": "Il disparaît de l’application, ainsi que ses rappels.",
+  "languageAuto": "Langue du téléphone ({name})",
+  "@languageAuto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "translationNote": "Les traductions autres que le français et l’anglais ont été produites automatiquement : corrections bienvenues.",
+  "pdfInEnglish": "La synthèse PDF est en anglais dans cette langue."
 }

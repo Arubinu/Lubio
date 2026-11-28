@@ -9,20 +9,24 @@ import '../../l10n/gen/app_localizations.dart';
 
 String get _lang => Intl.getCurrentLocale().split(RegExp('[_-]')).first;
 
-bool get _fr => _lang == 'fr';
-
 String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
 /// "Mercredi" / "Wednesday"
 String weekdayName(DateTime d) => _cap(DateFormat.EEEE(_lang).format(d));
 
-/// One-letter initial (L M M J V S D / M T W T F S S).
-String weekdayInitial(DateTime d) => weekdayName(d)[0];
+/// One-letter initial (L M M J V S D / M T W T F S S); the narrow form of
+/// the language elsewhere (一 二 三… in Chinese).
+String weekdayInitial(DateTime d) =>
+    _lang == 'fr' || _lang == 'en' ? weekdayName(d)[0] : _cap(DateFormat('EEEEE', _lang).format(d));
+
+String _longRaw(DateTime d) => switch (_lang) {
+  'fr' => DateFormat('EEEE d MMM', 'fr').format(d),
+  'en' => DateFormat('EEEE, MMM d', 'en').format(d),
+  _ => DateFormat.MMMMEEEEd(_lang).format(d),
+};
 
 /// "Mercredi 25 nov." / "Wednesday, Nov 25"
-String longDate(DateTime d) => _cap(
-  _fr ? DateFormat('EEEE d MMM', 'fr').format(d) : DateFormat('EEEE, MMM d', _lang).format(d),
-);
+String longDate(DateTime d) => _cap(_longRaw(d));
 
 /// "25 novembre 2026" / "November 25, 2026"
 String fullDate(DateTime d) => DateFormat.yMMMMd(_lang).format(d);
@@ -49,8 +53,9 @@ String doseLabel(L10n l, DoseStep step) {
     0.75 => '¾',
     _ => whole ? q.round().toString() : decimal(q, digits: 2).replaceAll(RegExp(r'[,.]?0+$'), ''),
   };
-  // French uses the singular below 2 ("1,5 comprimé"), English only for 1.
-  final n = l.localeName.startsWith('fr') ? (q < 2 ? 1 : 2) : (q == 1 ? 1 : 2);
+  // Whole numbers follow the plural rules of the language; for fractions,
+  // French uses the singular below 2 ("1,5 comprimé"), others the plural.
+  final n = whole ? q.round() : (l.localeName.startsWith('fr') && q < 2 ? 1 : 2);
   final dose = l.doseQuantity(qty, n);
   final strength = step.strength?.trim() ?? '';
   return strength.isEmpty ? dose : l.doseWithStrength(dose, strength);
@@ -67,9 +72,9 @@ String durationLabel(Duration d) {
 String decimal(double v, {int digits = 1}) =>
     NumberFormat.decimalPatternDigits(locale: _lang, decimalDigits: digits).format(v);
 
-/// Date inside a sentence: lower case in French ("jusqu'au mardi 1 dec."),
-/// unchanged in English ("until Tuesday, Dec 1").
-String inlineDate(DateTime d) => _fr ? longDate(d).toLowerCase() : longDate(d);
+/// Date inside a sentence, as the language writes it: lower case in French
+/// ("jusqu'au mardi 1 dec."), capitalised in English ("until Tuesday, Dec 1").
+String inlineDate(DateTime d) => _longRaw(d);
 
 /// Weekday inside a sentence.
-String inlineWeekday(DateTime d) => _fr ? weekdayName(d).toLowerCase() : weekdayName(d);
+String inlineWeekday(DateTime d) => DateFormat.EEEE(_lang).format(d);

@@ -24,18 +24,30 @@ void main() {
     final en = _arb('en');
     final keys = fr.keys.where((k) => !k.startsWith('@')).toSet();
 
-    test('English has exactly the French keys', () {
-      expect(en.keys.where((k) => !k.startsWith('@')).toSet(), keys);
-    });
+    final files = {
+      for (final f in Directory('lib/l10n').listSync())
+        if (RegExp(r'app_(\w+)\.arb$').firstMatch(f.path) case final m?) m.group(1)!,
+    };
 
-    test('no empty text, same placeholders in both languages', () {
-      for (final k in keys) {
-        final f = fr[k]! as String, e = en[k]! as String;
-        expect(f.trim(), isNotEmpty, reason: k);
-        expect(e.trim(), isNotEmpty, reason: k);
-        expect(_placeholders(e), _placeholders(f), reason: k);
+    test('the list of languages matches the ARB files, each has a name', () {
+      expect(translatedLanguages.toSet(), files);
+      for (final code in files) {
+        expect(languageNames[code], isNotNull, reason: code);
       }
     });
+
+    for (final code in files.difference({'fr'})) {
+      test('$code: exactly the French keys, no empty text, same placeholders', () {
+        final t = _arb(code);
+        expect(t['@@locale'], code);
+        expect(t.keys.where((k) => !k.startsWith('@')).toSet(), keys);
+        for (final k in keys) {
+          final f = fr[k]! as String, x = t[k]! as String;
+          expect(x.trim(), isNotEmpty, reason: '$code $k');
+          expect(_placeholders(x), _placeholders(f), reason: '$code $k');
+        }
+      });
+    }
 
     test('English texts are translated (no French left)', () {
       final french = RegExp(r"[éèàùç]|\b(le|la|les|des|une|pour|avec|votre)\b");
@@ -58,7 +70,7 @@ void main() {
   group('locale', () {
     test('system language when supported, English otherwise', () {
       expect(resolveLocale('system', const Locale('fr', 'BE')), const Locale('fr'));
-      expect(resolveLocale('system', const Locale('de')), const Locale('en'));
+      expect(resolveLocale('system', const Locale('xx')), const Locale('en'));
       expect(resolveLocale('fr', const Locale('en')), const Locale('fr'));
       expect(resolveLocale('en', const Locale('fr')), const Locale('en'));
     });
