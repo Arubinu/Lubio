@@ -42,7 +42,8 @@ git clone --depth 1 -b stable https://github.com/flutter/flutter.git .tooling/fl
 ./tool/flutter.sh test
 ./tool/flutter.sh run            # téléphone Android branché (débogage USB)
 ./tool/flutter.sh build apk --debug
-MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --base-href /lubio/app/
+MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --release --no-web-resources-cdn --base-href /lubio/app/
+python tool/web_offline.py build/web   # mode hors ligne : version du service worker
 ```
 
 Captures d'écran sans téléphone (rendu avec les vraies polices, dans `test/goldens/`) :
@@ -59,6 +60,8 @@ Les textes sont dans [lib/l10n/app_fr.arb](lib/l10n/app_fr.arb) (source) et [lib
 
 - **CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)) : analyse, tests, APK de débogage en artefact, à chaque push.
 - **GitHub Pages** ([.github/workflows/pages.yml](.github/workflows/pages.yml)) : page de présentation ([site/](site/)) à la racine et webapp dans `/app/`, à chaque push sur `main`. À activer une fois : *Settings → Pages → Source : GitHub Actions*.
+  - La webapp s'installe depuis le navigateur (« Ajouter à l'écran d'accueil ») et fonctionne ensuite hors ligne : [web/lubio_sw.js](web/lubio_sw.js) garde ses fichiers, une nouvelle version est prise à l'ouverture suivante.
+  - **Adresse partagée** : toutes les pages GitHub d'un même compte ont la même origine (`<compte>.github.io`). Une autre page publiée sur ce compte pourrait lire le stockage de Lubio et utiliser la clé « Ce navigateur ». Tant que Lubio est la seule page du compte, rien à faire. Sinon, lui donner un domaine à elle (*Settings → Pages → Custom domain*) ; la clé d'accès et la phrase secrète, elles, ne sont jamais stockées.
 - **Version signée** ([.github/workflows/release.yml](.github/workflows/release.yml)) : à chaque tag `vX.Y.Z` (identique à `version:` de `pubspec.yaml`), la CI construit, vérifie et joint à une *release* GitHub en brouillon :
   - `lubio-X.Y.Z-arm64-v8a.apk` (la plupart des téléphones), `-armeabi-v7a.apk` (anciens), `-x86_64.apk` (émulateurs) et `-universal.apk` (tous, plus lourd) ;
   - `lubio-X.Y.Z.aab` pour un futur Play Store, les symboles de débogage et `SHA256SUMS.txt`.

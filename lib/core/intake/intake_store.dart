@@ -123,9 +123,13 @@ class IntakeStore {
   };
 
   /// Writes back what [openAll] returned, encrypted with this store's vault.
-  Future<void> sealAll(Map<String, String> clear) async {
-    for (final e in clear.entries) {
-      await _writeSealed(e.key, e.value);
+  /// Everything is encrypted first, then [beforeWrite] runs (switch of key)
+  /// and the values are written right after it, with no pause in between.
+  Future<void> sealAll(Map<String, String> clear, {void Function()? beforeWrite}) async {
+    final sealed = {for (final e in clear.entries) e.key: await _vault.seal(e.value)};
+    beforeWrite?.call();
+    for (final e in sealed.entries) {
+      await _prefs.setString(e.key, e.value);
     }
   }
 

@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lubio — rappels de pilule et de traitements</title>
+  <link rel="icon" type="image/png" href="app/favicon.png">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Lubio : rappels de pilule et de traitements, libres, gratuits et sans serveur. Validez la prise depuis la notification.">
   <style>
     :root {
@@ -26,6 +28,9 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; }
     .card h2 { font-size: 1rem; margin: 0 0 6px; }
     .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .install { margin-top: 14px; }
+    .install ul { margin: 8px 0; padding-left: 20px; color: var(--muted); font-size: .95rem; }
+    .install p + p { margin-top: 8px; }
     .note { margin-top: 36px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
     .lang { float: right; }
     .lang a { color: var(--muted); margin-left: 10px; }
@@ -66,8 +71,29 @@
     <div class="card" lang="en"><h2>Private by design</h2><p>Data encrypted on the phone, app lock, discreet mode, backup encrypted with a code.</p></div>
   </div>
 
-  <p class="note" lang="fr">La version web fonctionne hors ligne, mais ses rappels ne sonnent que lorsque la page est ouverte. Pour des rappels fiables, installez l'application Android. Lubio ne fournit aucun avis médical.</p>
-  <p class="note" lang="en">The web app works offline, but its reminders only ring while the page is open. For reliable reminders, install the Android app. Lubio gives no medical advice.</p>
+  <div class="card install" lang="fr">
+    <h2>Installer la version web</h2>
+    <p>Ouvrez-la une fois, puis ajoutez-la à l'écran d'accueil : elle fonctionne ensuite hors ligne, comme une app.</p>
+    <ul>
+      <li><b>Android (Chrome)</b> : menu ⋮ › Ajouter à l'écran d'accueil › Installer.</li>
+      <li><b>iPhone, iPad (Safari)</b> : bouton Partager › Sur l'écran d'accueil.</li>
+      <li><b>Ordinateur (Chrome, Edge)</b> : icône d'installation dans la barre d'adresse.</li>
+    </ul>
+    <p>Les données restent dans le navigateur où vous les saisissez. Sur iPhone, l'app ajoutée à l'écran d'accueil a ses propres données, séparées de Safari : commencez directement depuis l'icône, ou passez par une sauvegarde.</p>
+  </div>
+  <div class="card install" lang="en">
+    <h2>Install the web app</h2>
+    <p>Open it once, then add it to your home screen: it then works offline, like an app.</p>
+    <ul>
+      <li><b>Android (Chrome)</b>: menu ⋮ › Add to home screen › Install.</li>
+      <li><b>iPhone, iPad (Safari)</b>: Share button › Add to Home Screen.</li>
+      <li><b>Computer (Chrome, Edge)</b>: install icon in the address bar.</li>
+    </ul>
+    <p>Data stays in the browser where you enter it. On iPhone, the app added to the home screen has its own data, separate from Safari: start right from the icon, or go through a backup.</p>
+  </div>
+
+  <p class="note" lang="fr">La version web fonctionne hors ligne, mais ses rappels ne sonnent que lorsqu'elle est ouverte. Pour des rappels fiables, installez l'application Android. Lubio ne fournit aucun avis médical.</p>
+  <p class="note" lang="en">The web app works offline, but its reminders only ring while it is open. For reliable reminders, install the Android app. Lubio gives no medical advice.</p>
 
   <footer>
     <span lang="fr">Logiciel libre sous licence GPL-3.0.</span>

@@ -726,11 +726,12 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (v == null) return false;
     final clear = await _store.openAll();
     try {
-      await v.setup(mode, passphrase: passphrase);
+      await v.prepare(mode, passphrase: passphrase);
     } on Object {
+      v.cancel();
       return false;
     }
-    await _store.sealAll(clear);
+    await IntakeStore(null, v.next).sealAll(clear, beforeWrite: v.commit);
     await refresh();
     return true;
   }

@@ -36,8 +36,8 @@ Future<Vault> initWebVault() async {
       } on Object {
         // Nothing readable: nothing to move.
       }
-      await v.setup(WebProtection.device);
-      if (clear.isNotEmpty) await IntakeStore(null, v).sealAll(clear);
+      await v.prepare(WebProtection.device);
+      await IntakeStore(null, v.next).sealAll(clear, beforeWrite: v.commit);
       await SecureStorageKeyProvider.forget();
     case WebProtection.device:
       // Key gone (site data partly cleared): a new one; the old data then

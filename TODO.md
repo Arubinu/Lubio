@@ -123,6 +123,15 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - *Clé d'accès (passkey)* : empreinte, visage ou code de l'appareil à chaque ouverture ;
   - *Phrase secrète* : demandée à chaque ouverture (12 caractères minimum).
   Changer de choix rechiffre tout avec une nouvelle clé. Les anciennes données passent automatiquement à la nouvelle clé.
+- [x] **Webapp installable et hors ligne.**
+  *Fait :* service worker de Lubio (celui de Flutter ne fait plus que se désinscrire) ; il garde les fichiers au premier passage, seulement le moteur de rendu utilisé par ce navigateur (environ 17 Mo). Les données sont protégées de l'effacement automatique quand le navigateur l'accepte. Aide à l'installation sur la page de présentation.
+- [x] **Deuxième revue de sécurité (web).**
+  - changement de clé en deux temps : tout est rechiffré avant de basculer, une page fermée au milieu ne perd plus rien ;
+  - anciennes clés effacées d'IndexedDB après un changement ;
+  - phrase secrète : facteur de travail falsifié refusé ;
+  - politique de sécurité du contenu : seuls les fichiers de Lubio s'exécutent, les données ne peuvent partir que vers le site (et Google Fonts pour un caractère rare) ;
+  - page jamais affichée dans le cadre d'un autre site ;
+  - pas de « Referer » envoyé.
 
 ## Reste à faire
 
@@ -140,5 +149,7 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - mise à jour depuis l'ancienne version : les données doivent passer à la nouvelle clé sans perte ;
   - clé d'accès (passkey) : création, déverrouillage à la réouverture, refus, puis « Accès perdu ? » ;
   - phrase secrète : changement, déverrouillage, mauvaise phrase.
-  (Déjà vérifié dans Edge sans interface : clé non exportable, verrouillage par phrase, chargement sans aucune requête vers Google.)
+  - installation (« Ajouter à l'écran d'accueil »), ouverture hors ligne, passage à une nouvelle version ;
+  - Safari (iPhone) : l'app installée a des données séparées de Safari.
+  (Déjà vérifié dans Edge sans interface : clé non exportable, verrouillage par phrase, changement de clé interrompu sans perte, chargement sans aucune requête vers Google, installable sans erreur, ouverture avec le serveur coupé. Le Chrome portable échoue dans son propre stockage de cache, avant tout fichier de Lubio : à revérifier dans un Chrome installé.)
 - [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.

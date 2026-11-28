@@ -1,8 +1,11 @@
 {
+    "id": "./",
     "name": "Lubio",
     "short_name": "Lubio",
-    "start_url": ".",
+    "start_url": "./",
+    "scope": "./",
     "display": "standalone",
+    "lang": "fr",
     "background_color": "#0D0E11",
     "theme_color": "#0D0E11",
     "description": "Lubio - rappels de prise de pilule et de traitements, local et open source.",

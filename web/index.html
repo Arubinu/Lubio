@@ -17,6 +17,10 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <!-- Only Lubio's own files run here; data can only go to this site
+       (and Google Fonts, for a rare character missing from the app's fonts). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Lubio - rappels de prise de pilule et de traitements, local et open source.">
 
@@ -35,13 +39,14 @@
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="lubio">
+  <meta name="apple-mobile-web-app-title" content="Lubio">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>lubio</title>
+  <title>Lubio</title>
+  <meta name="theme-color" content="#0D0E11">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -55,6 +60,8 @@
   -->
   <!-- Encryption key of the data in this browser (Settings > Privacy). -->
   <script src="lubio_vault.js"></script>
+  <!-- Works offline once opened (and installable: "Add to home screen"). -->
+  <script src="lubio_offline.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

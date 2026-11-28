@@ -22,8 +22,16 @@ class WebVault extends Vault {
 
   Future<bool> unlockPassphrase(String phrase) async => false;
 
-  Future<void> setup(WebProtection mode, {String? passphrase, String name = 'Lubio'}) =>
+  Future<void> prepare(WebProtection mode, {String? passphrase, String name = 'Lubio'}) =>
       throw UnsupportedError('web only');
+
+  Vault get next => throw UnsupportedError('web only');
+
+  void commit() {}
+
+  void cancel() {}
+
+  Future<void> setup(WebProtection mode, {String? passphrase}) => throw UnsupportedError('web only');
 
   Future<void> reset() async {}
 }

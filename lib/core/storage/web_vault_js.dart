@@ -22,6 +22,9 @@ extension type _Js._(JSObject _) implements JSObject {
   external JSPromise<JSAny?> setupPasskey(JSString name);
   external JSPromise<JSBoolean> unlockPasskey();
   external JSPromise<JSString> seal(JSString text);
+  external JSPromise<JSString> sealNext(JSString text);
+  external void commit();
+  external void cancel();
   external JSPromise<JSString> open(JSString sealed);
   external JSPromise<JSAny?> reset();
 }
@@ -52,9 +55,9 @@ class WebVault extends Vault {
 
   Future<bool> unlockPassphrase(String phrase) async => (await _v.unlockPassphrase(phrase.toJS).toDart).toDart;
 
-  /// A new data key, opened the chosen way. Throws when cancelled or not
-  /// possible; the current key then stays.
-  Future<void> setup(WebProtection mode, {String? passphrase, String name = 'Lubio'}) async {
+  /// Prepares a new data key, opened the chosen way, without touching the
+  /// current one (see [commit]). Throws when cancelled or not possible.
+  Future<void> prepare(WebProtection mode, {String? passphrase, String name = 'Lubio'}) async {
     switch (mode) {
       case WebProtection.device:
         await _v.setupDevice().toDart;
@@ -63,6 +66,20 @@ class WebVault extends Vault {
       case WebProtection.passphrase:
         await _v.setupPassphrase(passphrase!.toJS).toDart;
     }
+  }
+
+  /// Encrypts with the prepared key, to write just after [commit].
+  late final Vault next = _NextVault(this);
+
+  /// Switches to the prepared key, in one go.
+  void commit() => _v.commit();
+
+  void cancel() => _v.cancel();
+
+  /// A new key, nothing to encrypt again.
+  Future<void> setup(WebProtection mode, {String? passphrase}) async {
+    await prepare(mode, passphrase: passphrase);
+    commit();
   }
 
   Future<void> reset() async => _v.reset().toDart;
@@ -83,4 +100,16 @@ class WebVault extends Vault {
       throw const VaultException('wrong key');
     }
   }
+}
+
+class _NextVault extends Vault {
+  _NextVault(this._web) : super(MemoryKeyProvider());
+
+  final WebVault _web;
+
+  @override
+  Future<String> seal(String clear) async => (await _web._v.sealNext(clear.toJS).toDart).toDart;
+
+  @override
+  Future<String> open(String sealed) => throw UnsupportedError('write only');
 }

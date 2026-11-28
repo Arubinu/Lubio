@@ -30,6 +30,18 @@ IntakeRecord _intake(int day) => IntakeRecord(
   source: IntakeSource.app,
 );
 
+class _SpyVault extends Vault {
+  _SpyVault(super.keys, this.events);
+
+  final List<String> events;
+
+  @override
+  Future<String> seal(String clear) {
+    events.add('seal');
+    return super.seal(clear);
+  }
+}
+
 void main() {
   late SharedPreferencesAsync prefs;
 
@@ -75,6 +87,20 @@ void main() {
       expect((await after.treatments()).single.name, 'Pilule secrète');
       expect(await after.intakes(), hasLength(1));
       await expectLater(before.treatments(), throwsA(isA<VaultException>()));
+    });
+
+    test('change of key: everything is encrypted before the switch, written right after', () async {
+      final oldKey = Vault(MemoryKeyProvider());
+      final store = IntakeStore(null, oldKey);
+      await store.saveTreatments([_pill()]);
+      await store.addIntake(_intake(5));
+      final clear = await store.openAll();
+
+      final events = <String>[];
+      final newKey = _SpyVault(MemoryKeyProvider(List.filled(32, 5)), events);
+      await IntakeStore(null, newKey).sealAll(clear, beforeWrite: () => events.add('switch'));
+      expect(events, [...List.filled(clear.length, 'seal'), 'switch']);
+      expect((await IntakeStore(null, newKey).treatments()).single.name, 'Pilule secrète');
     });
   });
 

@@ -11,8 +11,18 @@
 //               extension): fingerprint, face or device code at each opening;
 //   passphrase  wrapped with a key derived from a phrase (PBKDF2-SHA256).
 // Values: "enc1:" + base64(nonce | ciphertext | tag), as on Android.
+//
+// A change of key is done in two steps so that nothing is lost if the page
+// closes in between: setup*() prepares the new key without touching the
+// current one, the app encrypts everything again with sealNext(), then
+// commit() switches in one go (localStorage writes are synchronous).
 (() => {
   'use strict';
+  // Never shown inside another site's frame (taps on hidden buttons).
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    throw new Error('framed');
+  }
   const DB = 'lubio-vault';
   const STORE = 'keys';
   const META = 'lubio.vault';
@@ -23,6 +33,11 @@
 
   /** Data key in memory, null while locked. */
   let key = null;
+  /** Prepared change of key: {key, meta}, until commit(). */
+  let pending = null;
+  /** Passphrase: work factor accepted (a tampered value cannot freeze or weaken). */
+  const MIN_ITERATIONS = 100000;
+  const MAX_ITERATIONS = 10000000;
 
   const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
 
@@ -61,7 +76,13 @@
     });
   }
 
-  const meta = () => JSON.parse(localStorage.getItem(META) || 'null');
+  function meta() {
+    try {
+      return JSON.parse(localStorage.getItem(META) || 'null');
+    } catch (e) {
+      return null;
+    }
+  }
   const setMeta = (m) => (m ? localStorage.setItem(META, JSON.stringify(m)) : localStorage.removeItem(META));
 
   /** A fresh data key: raw bytes (to wrap, then erased) and the usable key. */
@@ -107,6 +128,27 @@
     );
   }
 
+  /** Removes the keys of IndexedDB that the current settings no longer use
+   *  (former device key, change of key interrupted). */
+  async function cleanup() {
+    const m = meta() || {};
+    const keep = m.mode === 'device' ? m.slot || 'device' : null;
+    const names = await idb('readonly', (s) => s.getAllKeys());
+    const stale = (names || []).filter((n) => n !== keep && !(pending && pending.slot === n));
+    if (stale.length) await idb('readwrite', (s) => stale.forEach((n) => s.delete(n)));
+  }
+
+  function encrypt(k, text) {
+    const iv = rnd(12);
+    return subtle.encrypt({ name: 'AES-GCM', iv }, k, enc.encode(text)).then((ct) => {
+      const c = new Uint8Array(ct);
+      const out = new Uint8Array(12 + c.length);
+      out.set(iv);
+      out.set(c, 12);
+      return 'enc1:' + b64(out);
+    });
+  }
+
   /** Secret of the passkey for [salt]: needs the user's gesture. */
   async function prf(credId, salt) {
     const cred = await navigator.credentials.get({
@@ -147,15 +189,18 @@
     async setupDevice() {
       const [raw, k] = await newDataKey();
       raw.fill(0);
-      await idb('readwrite', (s) => s.put(k, 'device'));
-      key = k;
-      setMeta({ mode: 'device' });
+      const slot = 'device-' + b64(rnd(9)).replace(/[+/=]/g, '');
+      await idb('readwrite', (s) => s.put(k, slot));
+      pending = { key: k, slot, meta: { mode: 'device', slot } };
     },
 
     async unlockDevice() {
-      const k = await idb('readonly', (s) => s.get('device'));
+      const m = meta();
+      if (!m || m.mode !== 'device') return false;
+      const k = await idb('readonly', (s) => s.get(m.slot || 'device'));
       if (!k) return false;
       key = k;
+      cleanup().catch(() => {});
       return true;
     },
 
@@ -164,15 +209,16 @@
       const kek = await passphraseKek(phrase, salt, PASSPHRASE_ITERATIONS);
       const [raw, k] = await newDataKey();
       const w = await wrap(raw, kek);
-      await idb('readwrite', (s) => s.clear());
-      key = k;
-      setMeta({ mode: 'passphrase', salt: b64(salt), iterations: PASSPHRASE_ITERATIONS, ...w });
+      pending = { key: k, meta: { mode: 'passphrase', salt: b64(salt), iterations: PASSPHRASE_ITERATIONS, ...w } };
     },
 
     async unlockPassphrase(phrase) {
       const m = meta();
       try {
-        key = await unwrap(m, await passphraseKek(phrase, unb64(m.salt), m.iterations));
+        const n = Number(m.iterations);
+        if (!(n >= MIN_ITERATIONS && n <= MAX_ITERATIONS)) return false;
+        key = await unwrap(m, await passphraseKek(phrase, unb64(m.salt), n));
+        cleanup().catch(() => {});
         return true;
       } catch (e) {
         return false;
@@ -201,9 +247,7 @@
       const hkdfSalt = rnd(16);
       const [raw, k] = await newDataKey();
       const w = await wrap(raw, await secretKek(secret, hkdfSalt));
-      await idb('readwrite', (s) => s.clear());
-      key = k;
-      setMeta({ mode: 'passkey', credId: b64(cred.rawId), salt: b64(salt), hkdfSalt: b64(hkdfSalt), ...w });
+      pending = { key: k, meta: { mode: 'passkey', credId: b64(cred.rawId), salt: b64(salt), hkdfSalt: b64(hkdfSalt), ...w } };
     },
 
     async unlockPasskey() {
@@ -211,6 +255,7 @@
       try {
         const secret = await prf(unb64(m.credId), unb64(m.salt));
         key = await unwrap(m, await secretKek(secret, unb64(m.hkdfSalt)));
+        cleanup().catch(() => {});
         return true;
       } catch (e) {
         return false;
@@ -219,12 +264,29 @@
 
     async seal(text) {
       if (!key) throw new Error('locked');
-      const iv = rnd(12);
-      const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text)));
-      const out = new Uint8Array(12 + ct.length);
-      out.set(iv);
-      out.set(ct, 12);
-      return 'enc1:' + b64(out);
+      return encrypt(key, text);
+    },
+
+    /** Encrypts with the prepared key (before commit). */
+    async sealNext(text) {
+      if (!pending) throw new Error('nothing prepared');
+      return encrypt(pending.key, text);
+    },
+
+    /** Switches to the prepared key, synchronously; the former keys are
+     *  then removed from IndexedDB. */
+    commit() {
+      if (!pending) throw new Error('nothing prepared');
+      setMeta(pending.meta);
+      key = pending.key;
+      pending = null;
+      cleanup().catch(() => {});
+    },
+
+    /** Drops the prepared key (cancelled). */
+    cancel() {
+      pending = null;
+      cleanup().catch(() => {});
     },
 
     async open(sealed) {
@@ -237,6 +299,7 @@
     /** Forgets the key (the data becomes unreadable). */
     async reset() {
       key = null;
+      pending = null;
       setMeta(null);
       await idb('readwrite', (s) => s.clear());
     },
