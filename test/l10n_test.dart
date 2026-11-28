@@ -15,8 +15,11 @@ import 'package:lubio/l10n/l10n.dart';
 Map<String, Object?> _arb(String locale) =>
     jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync()) as Map<String, Object?>;
 
-Set<String> _placeholders(String text) =>
-    {for (final m in RegExp(r'(?<![=\w])\{(\w+)[,}]').allMatches(text)) m.group(1)!};
+/// Placeholders of a message; the branches of a plural (`=1{…}`,
+/// `few{…}`…) are not placeholders.
+Set<String> _placeholders(String text) => {
+  for (final m in RegExp(r'(?<!=\d|=\d\d|zero|one|two|few|many|other)\{(\w+)[,}]').allMatches(text)) m.group(1)!,
+};
 
 void main() {
   group('ARB files', () {
