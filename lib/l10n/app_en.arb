@@ -547,5 +547,16 @@
   "pausesAndAlerts": "Suspensions and new pack",
   "nameAndColor": "Name and colour",
   "stealthAlias": "Name in discreet mode",
-  "doseHistory": "Dose changes"
+  "doseHistory": "Dose changes",
+  "tileDose": "Dose",
+  "tileStock": "Stock",
+  "tileRegularity": "Regularity",
+  "tileRegularityValue": "{percent}% over 30 days",
+  "tileSuspensions": "Suspensions",
+  "tileNone": "None",
+  "tileSuspendedCount": "{n, plural, =1{1 period} other{{n} periods}}",
+  "tilePackAlertOn": "pack alert",
+  "tileNameColor": "Name and colour",
+  "deleteProtocolConfirm": "Delete this protocol?",
+  "deleteProtocolText": "It disappears from the app, along with its reminders."
 }

@@ -1382,5 +1382,30 @@
   "pausesAndAlerts": "Suspensions et nouvelle plaquette",
   "nameAndColor": "Nom et couleur",
   "stealthAlias": "Nom en mode discret",
-  "doseHistory": "Changements de dose"
+  "doseHistory": "Changements de dose",
+  "tileDose": "Dose",
+  "tileStock": "Stock",
+  "tileRegularity": "Régularité",
+  "tileRegularityValue": "{percent} % sur 30 jours",
+  "@tileRegularityValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "tileSuspensions": "Suspensions",
+  "tileNone": "Aucune",
+  "tileSuspendedCount": "{n, plural, =1{1 période} other{{n} périodes}}",
+  "@tileSuspendedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tilePackAlertOn": "alerte plaquette",
+  "tileNameColor": "Nom et couleur",
+  "deleteProtocolConfirm": "Supprimer ce protocole ?",
+  "deleteProtocolText": "Il disparaît de l’application, ainsi que ses rappels."
 }

@@ -230,57 +230,197 @@ class _Details extends StatelessWidget {
           _TimesEditor(t: t),
           const SizedBox(height: 12),
         ],
-        _DoseEditor(t: t),
-        if (t.kind != RhythmKind.prn)
-          SheetButton(
-            label: l.pausesAndAlerts,
-            trailing: '›',
-            onTap: () => showLubioSheet<void>(
-              context,
-              title: l.pausesAndAlerts,
-              subtitle: s.displayName(t),
-              child: _PausesPanel(id: t.id),
+        _TileGrid(
+          tiles: [
+            _Tile(
+              icon: Icons.medication_outlined,
+              title: l.tileDose,
+              value: doseLabel(l, t.doseOn(s.today)),
+              onTap: () async {
+                final step = await showDoseDialog(context, t);
+                if (step != null) await s.updateTreatment(t.withDoseStep(step));
+              },
+            ),
+            _Tile(
+              icon: Icons.inventory_2_outlined,
+              title: l.tileStock,
+              value: l.inStock(s.stockOf(t)),
+              warning: s.stockLow(t),
+              onTap: () {
+                Navigator.of(context).pop();
+                showSupplySheet(outer, t);
+              },
+            ),
+            if (t.kind != RhythmKind.prn)
+              _Tile(
+                icon: Icons.insights_rounded,
+                title: l.tileRegularity,
+                value: l.tileRegularityValue(decimal(s.adherenceOf(t).ratio * 100, digits: 0)),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(outer).push(MaterialPageRoute(builder: (_) => RegularityScreen(treatmentId: t.id)));
+                },
+              ),
+            if (t.kind != RhythmKind.prn)
+              _Tile(
+                icon: Icons.event_busy_outlined,
+                title: l.tileSuspensions,
+                value: [
+                  if (t.suspensions.any((x) => x.to.compareTo(s.today) >= 0))
+                    l.tileSuspendedCount(t.suspensions.where((x) => x.to.compareTo(s.today) >= 0).length)
+                  else
+                    l.tileNone,
+                  if (t.packAlert) l.tilePackAlertOn,
+                ].join(' · '),
+                onTap: () => showLubioSheet<void>(
+                  context,
+                  title: l.pausesAndAlerts,
+                  subtitle: s.displayName(t),
+                  child: _PausesPanel(id: t.id),
+                ),
+              ),
+            _Tile(
+              icon: Icons.palette_outlined,
+              title: l.tileNameColor,
+              value: t.alias,
+              trailing: PillDot(color: t.color, size: 14),
+              onTap: () => showLubioSheet<void>(
+                context,
+                title: l.nameAndColor,
+                subtitle: s.displayName(t),
+                child: _NamePanel(id: t.id),
+              ),
+            ),
+          ],
+        ),
+        if (!t.isMain)
+          Align(
+            alignment: Alignment.center,
+            child: TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: k.mandarin),
+              icon: const Icon(Icons.delete_outline_rounded, size: 18),
+              label: Text(l.deleteProtocol),
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (c) => AlertDialog(
+                    title: Text(l.deleteProtocolConfirm),
+                    content: Text(l.deleteProtocolText),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
+                      TextButton(
+                        style: TextButton.styleFrom(foregroundColor: k.mandarin),
+                        onPressed: () => Navigator.pop(c, true),
+                        child: Text(l.delete),
+                      ),
+                    ],
+                  ),
+                );
+                if (ok != true || !context.mounted) return;
+                Navigator.of(context).pop();
+                await s.removeTreatment(t);
+                if (outer.mounted) showToast(outer, l.protocolDeleted);
+              },
             ),
           ),
-        SheetButton(
-          label: l.nameAndColor,
-          trailing: '›',
-          onTap: () => showLubioSheet<void>(
-            context,
-            title: l.nameAndColor,
-            subtitle: s.displayName(t),
-            child: _NamePanel(id: t.id),
-          ),
-        ),
-        SheetButton(
-          label: l.stockAndPrescription,
-          trailing: '›',
-          onTap: () {
-            Navigator.of(context).pop();
-            showSupplySheet(outer, t);
-          },
-        ),
-        if (t.kind != RhythmKind.prn)
-          SheetButton(
-            label: l.viewRegularity,
-            trailing: '›',
-            onTap: () {
-              Navigator.of(context).pop();
-              Navigator.of(outer).push(MaterialPageRoute(builder: (_) => RegularityScreen(treatmentId: t.id)));
-            },
-          ),
-        if (!t.isMain)
-          SheetButton(
-            label: l.deleteProtocol,
-            trailing: '×',
-            style: SheetButtonStyle.warning,
-            onTap: () async {
-              Navigator.of(context).pop();
-              await s.removeTreatment(t);
-              if (outer.mounted) showToast(outer, l.protocolDeleted);
-            },
-          ),
       ],
+    );
+  }
+}
+
+/// Two tiles per row, same height in a row.
+class _TileGrid extends StatelessWidget {
+  const _TileGrid({required this.tiles});
+
+  final List<Widget> tiles;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var i = 0; i < tiles.length; i += 2)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              // A last tile alone takes the whole width.
+              children: i + 1 < tiles.length
+                  ? [Expanded(child: tiles[i]), const SizedBox(width: 10), Expanded(child: tiles[i + 1])]
+                  : [Expanded(child: tiles[i])],
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+/// Icon, title and current value; opens the matching settings.
+class _Tile extends StatelessWidget {
+  const _Tile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onTap,
+    this.trailing,
+    this.warning = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String value;
+  final VoidCallback onTap;
+  final Widget? trailing;
+  final bool warning;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tokens;
+    final tint = warning ? k.mandarin : k.accentText;
+    return Material(
+      color: k.chip,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: warning ? k.mandarin.withValues(alpha: 0.4) : k.border),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(11)),
+                child: Icon(icon, size: 20, color: tint),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(child: Text(title, style: lubioText(13, weight: FontWeight.w600, color: k.text))),
+                        if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+                      ],
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      value,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: lubioText(11, color: warning ? k.mandarin : k.textSecondary),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -496,27 +636,6 @@ class _SuspensionEditor extends StatelessWidget {
           child: Text(l.suspendHelp, style: lubioText(11, color: k.textMuted)),
         ),
       ],
-    );
-  }
-}
-
-/// Current quantity / strength, its history, and the dialog to change it.
-class _DoseEditor extends StatelessWidget {
-  const _DoseEditor({required this.t});
-
-  final Treatment t;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final l = context.l10n;
-    return SheetButton(
-      label: l.doseValue(doseLabel(l, t.doseOn(s.today))),
-      trailing: '›',
-      onTap: () async {
-        final step = await showDoseDialog(context, t);
-        if (step != null) await s.updateTreatment(t.withDoseStep(step));
-      },
     );
   }
 }
