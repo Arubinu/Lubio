@@ -176,6 +176,8 @@ class _Segmented extends StatelessWidget {
                 onTap: () => onChanged(i),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
+                  constraints: const BoxConstraints(minHeight: 48),
+                  alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(vertical: 9),
                   decoration: BoxDecoration(color: i == index ? k.accent : Colors.transparent, borderRadius: BorderRadius.circular(12)),
                   child: Text(
@@ -282,13 +284,20 @@ class _Well extends StatelessWidget {
               ),
               border: Border.all(color: isToday ? k.accentText : k.border, width: isToday ? 2 : 1),
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('$number', style: lubioText(9, weight: FontWeight.w600, color: k.textSecondary, tabular: true)),
-                const SizedBox(height: 2),
-                visual,
-              ],
+            // Very large fonts: the content shrinks to fit the cell.
+            child: Padding(
+              padding: const EdgeInsets.all(3),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('$number', style: lubioText(9, weight: FontWeight.w600, color: k.textSecondary, tabular: true)),
+                    const SizedBox(height: 2),
+                    visual,
+                  ],
+                ),
+              ),
             ),
           ),
         ),

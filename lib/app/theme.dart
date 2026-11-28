@@ -101,7 +101,7 @@ class LubioTokens extends ThemeExtension<LubioTokens> {
     border: const Color(0x14FFFFFF),
     text: const Color(0xFFF4F5F7),
     textSecondary: const Color(0xFFA1A1AA),
-    textMuted: const Color(0xFF71717A),
+    textMuted: const Color(0xFF9696A0),
     accent: a.fill,
     accentText: a.fill,
     cobalt: LubioColors.cobalt,
@@ -117,11 +117,11 @@ class LubioTokens extends ThemeExtension<LubioTokens> {
     border: const Color(0x140D0E11),
     text: const Color(0xFF0D0E11),
     textSecondary: const Color(0xFF5B6170),
-    textMuted: const Color(0xFF8A909E),
+    textMuted: const Color(0xFF636977),
     accent: a.fill,
     accentText: a.lightText,
     cobalt: const Color(0xFF2F6BE0),
-    mandarin: const Color(0xFFD2601F),
+    mandarin: const Color(0xFFA9481A),
     chip: const Color(0x0D0D0E11),
   );
 

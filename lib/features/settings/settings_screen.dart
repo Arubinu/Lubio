@@ -172,7 +172,7 @@ class SettingsScreen extends StatelessWidget {
           Text(
             context.l10n.disclaimer,
             textAlign: TextAlign.center,
-            style: lubioText(11, color: k.textMuted, height: 1.4),
+            style: lubioText(12, color: k.textSecondary, height: 1.4),
           ),
         ],
       ),

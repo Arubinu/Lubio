@@ -207,7 +207,7 @@ class _Setting extends StatelessWidget {
   Widget build(BuildContext context) {
     final k = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+      padding: const EdgeInsets.fromLTRB(14, 0, 2, 0),
       decoration: BoxDecoration(color: k.chip, borderRadius: BorderRadius.circular(16), border: Border.all(color: k.border)),
       child: Row(
         children: [

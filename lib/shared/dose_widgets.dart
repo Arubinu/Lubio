@@ -29,7 +29,7 @@ class QuantityRow extends StatelessWidget {
     final k = context.tokens;
     final l = context.l10n;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+      padding: const EdgeInsets.fromLTRB(14, 0, 2, 0),
       decoration: BoxDecoration(color: k.inner, borderRadius: BorderRadius.circular(12), border: Border.all(color: k.border)),
       child: Row(
         children: [

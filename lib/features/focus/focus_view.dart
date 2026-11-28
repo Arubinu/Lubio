@@ -187,8 +187,10 @@ class _StealthButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final k = context.tokens;
-    return Semantics(
+    return MinTapTarget(
+      label: context.l10n.stealthButton,
       toggled: active,
+      onTap: onTap,
       child: Material(
         color: active ? k.accent : k.card,
         shape: RoundedRectangleBorder(
@@ -346,16 +348,19 @@ class _PendingActions extends StatelessWidget {
       children: [
         SlideToConfirm(label: context.l10n.slideToConfirm, onConfirmed: () => s.takeToday(t)),
         const SizedBox(height: 6),
-        Row(
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             TextButton(
               onPressed: () => s.takeToday(t),
               child: Text(
                 context.l10n.quickConfirm,
-                style: lubioText(11, color: k.textSecondary).copyWith(decoration: TextDecoration.underline),
+                style: lubioText(12, color: k.text).copyWith(decoration: TextDecoration.underline),
               ),
             ),
-            const Spacer(),
             TextButton(
               onPressed: () async {
                 await s.snoozeToday(t);
@@ -364,9 +369,10 @@ class _PendingActions extends StatelessWidget {
                   showToast(context, context.l10n.snoozed(hhmm(at)));
                 }
               },
-              child: Text('+15 min', style: lubioText(11, weight: FontWeight.w600, color: k.mandarin)),
+              child: Text('+15 min', style: lubioText(12, weight: FontWeight.w700, color: k.mandarin)),
             ),
           ],
+        ),
         ),
       ],
     );
@@ -662,10 +668,13 @@ class _StockCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
             children: [
               Text(context.l10n.stockBox, style: lubioText(11, weight: FontWeight.w500, color: k.textSecondary)),
-              const Spacer(),
               Badge2(
                 label: low ? context.l10n.stockAlertBadge : daysLeft >= 999 ? context.l10n.stockYearsBadge : context.l10n.stockDaysBadge(daysLeft),
                 color: low ? k.mandarin : k.accentText,
@@ -680,7 +689,7 @@ class _StockCard extends StatelessWidget {
             children: [
               Text('$stock', style: lubioText(26, weight: FontWeight.w700, display: true, color: k.text, tabular: true)),
               const SizedBox(width: 4),
-              Text(context.l10n.stockPerBox(t.stockPerBox), style: lubioText(12, color: k.textMuted, tabular: true)),
+              Flexible(child: Text(context.l10n.stockPerBox(t.stockPerBox), style: lubioText(12, color: k.textMuted, tabular: true))),
             ],
           ),
           Text(

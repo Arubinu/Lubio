@@ -575,37 +575,44 @@ class _StepperRow extends StatelessWidget {
     Widget btn(String text, int delta) {
       final next = (value + delta).clamp(min, max);
       return Padding(
-        padding: const EdgeInsets.only(left: 6),
+        padding: const EdgeInsets.only(left: 2),
         child: ChipButton(label: text, onTap: next == value ? null : () => onChanged(next)),
       );
     }
 
+    final labelText = Text(label, style: lubioText(13, color: k.textSecondary));
+    final controls = <Widget>[
+      if (bigStep != null) btn(context.l10n.minusBox, -bigStep!),
+      btn('−', -step),
+      Semantics(
+        liveRegion: true,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 52),
+          alignment: Alignment.center,
+          child: Text(
+            suffix == null ? '$value' : '$value $suffix',
+            style: lubioText(16, weight: FontWeight.w700, color: k.text, tabular: true),
+          ),
+        ),
+      ),
+      btn('+', step),
+      if (bigStep != null) btn(context.l10n.plusBox, bigStep!),
+    ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        padding: EdgeInsets.fromLTRB(14, bigStep == null ? 2 : 10, 2, 2),
         decoration: BoxDecoration(color: k.inner, borderRadius: BorderRadius.circular(14), border: Border.all(color: k.border)),
-        child: Row(
-          children: [
-            Expanded(child: Text(label, style: lubioText(13, color: k.textSecondary))),
-            const SizedBox(width: 6),
-            if (bigStep != null) btn(context.l10n.minusBox, -bigStep!),
-            btn('−', -step),
-            Semantics(
-              liveRegion: true,
-              child: Container(
-                constraints: const BoxConstraints(minWidth: 52),
-                alignment: Alignment.center,
-                child: Text(
-                  suffix == null ? '$value' : '$value $suffix',
-                  style: lubioText(16, weight: FontWeight.w700, color: k.text, tabular: true),
-                ),
+        // With the "± box" buttons, the label goes above them.
+        child: bigStep == null
+            ? Row(children: [Expanded(child: labelText), const SizedBox(width: 6), ...controls])
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  labelText,
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: controls),
+                ],
               ),
-            ),
-            btn('+', step),
-            if (bigStep != null) btn(context.l10n.plusBox, bigStep!),
-          ],
-        ),
       ),
     );
   }

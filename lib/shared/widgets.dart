@@ -404,11 +404,16 @@ class GlassNavBar extends StatelessWidget {
                       onTap: () => onChanged(i),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
+                        // Fills the bar: the whole height stays tappable.
+                        alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: i == index ? k.chip : Colors.transparent,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Column(
+                        // Very large fonts: the label shrinks to fit the bar.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(items[i].icon, size: 20, color: i == index ? k.accentText : k.textMuted),
@@ -418,6 +423,7 @@ class GlassNavBar extends StatelessWidget {
                               style: lubioText(11, weight: FontWeight.w500, color: i == index ? k.text : k.textMuted),
                             ),
                           ],
+                        ),
                         ),
                       ),
                     ),
@@ -529,7 +535,7 @@ class LimeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final k = context.tokens;
     final enabled = onTap != null;
-    return Material(
+    final button = Material(
       color: enabled ? k.accent : k.chip,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
@@ -545,7 +551,44 @@ class LimeButton extends StatelessWidget {
         ),
       ),
     );
+    return expand ? button : MinTapTarget(label: label, onTap: onTap, child: button);
   }
+}
+
+/// Keeps a small button as drawn, but makes its touch area (and the one
+/// TalkBack reports) at least 48 x 48 dp.
+class MinTapTarget extends StatelessWidget {
+  const MinTapTarget({
+    super.key,
+    required this.label,
+    required this.onTap,
+    required this.child,
+    this.toggled,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final Widget child;
+  final bool? toggled;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    enabled: onTap != null,
+    toggled: toggled,
+    label: label,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Center(widthFactor: 1, heightFactor: 1, child: child),
+      ),
+    ),
+  );
 }
 
 /// Small neutral button ("Annuler", "Exporter", "+ Prise").
@@ -558,17 +601,21 @@ class ChipButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final k = context.tokens;
-    return Opacity(
-      opacity: onTap == null ? 0.5 : 1,
-      child: Material(
-        color: k.dark ? const Color(0x1AFFFFFF) : const Color(0x140D0E11),
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
+    return MinTapTarget(
+      label: label,
+      onTap: onTap,
+      child: Opacity(
+        opacity: onTap == null ? 0.5 : 1,
+        child: Material(
+          color: k.dark ? const Color(0x1AFFFFFF) : const Color(0x140D0E11),
           borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Text(label, style: lubioText(12, weight: FontWeight.w600, color: k.text)),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Text(label, style: lubioText(12, weight: FontWeight.w600, color: k.text)),
+            ),
           ),
         ),
       ),
