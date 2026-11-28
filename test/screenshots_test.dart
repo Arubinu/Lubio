@@ -171,7 +171,7 @@ void main() {
     await tester.tap(find.text('Vitamine D3 2000 UI'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(find.text('Suspensions et nouvelle plaquette'));
+    await tester.tap(find.text('Suspensions'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
   });
