@@ -168,6 +168,23 @@ class IntakeStore {
     await _save(all);
   }
 
+  /// Replaces one record (same treatment, day and time) by [updated], or
+  /// removes it when [updated] is null. Used for on-demand doses, which can
+  /// have several records a day.
+  Future<void> replaceIntake(IntakeRecord old, IntakeRecord? updated) async {
+    final all = await intakes();
+    final i = all.indexWhere(
+      (r) => r.treatmentId == old.treatmentId && r.day == old.day && r.takenAt == old.takenAt && r.test == old.test,
+    );
+    if (i < 0) return;
+    if (updated == null) {
+      all.removeAt(i);
+    } else {
+      all[i] = updated;
+    }
+    await _save(all);
+  }
+
   /// Removes the real record of [day] and [dose] (the "Annuler" button).
   Future<void> removeIntakeFor(String day, {String treatmentId = mainTreatmentId, int dose = 0}) async {
     final all = await intakes()

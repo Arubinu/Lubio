@@ -321,12 +321,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> snoozeToday(Treatment t) =>
       ReminderNotifications.snooze(today, treatmentId: t.id, dose: nextDoseToday(t) ?? 0);
 
-  Future<void> logOnDemand(Treatment t) async {
-    final step = t.doseOn(today);
+  /// Records an on-demand dose, now or at [at].
+  Future<void> logOnDemand(Treatment t, {DateTime? at}) async {
+    final when = at ?? DateTime.now();
+    final day = dayKey(when);
+    final step = t.doseOn(day);
     await _store.addIntake(
       IntakeRecord(
-        day: today,
-        takenAt: DateTime.now(),
+        day: day,
+        takenAt: when,
         source: IntakeSource.app,
         treatmentId: t.id,
         quantity: step.quantity,
@@ -335,6 +338,29 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       allowMultiple: true,
     );
     await refresh();
+  }
+
+  /// Moves an on-demand entry to another date / time.
+  Future<void> moveIntake(IntakeRecord r, DateTime at) async {
+    await _store.replaceIntake(
+      r,
+      IntakeRecord(
+        day: dayKey(at),
+        takenAt: at,
+        source: r.source,
+        treatmentId: r.treatmentId,
+        status: r.status,
+        dose: r.dose,
+        quantity: r.quantity,
+        strength: r.strength,
+      ),
+    );
+    await refresh(reschedule: true);
+  }
+
+  Future<void> deleteIntake(IntakeRecord r) async {
+    await _store.replaceIntake(r, null);
+    await refresh(reschedule: true);
   }
 
   /// Edit of a blister cell: taken at [takenAt], or not taken.

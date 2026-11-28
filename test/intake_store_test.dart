@@ -71,4 +71,26 @@ void main() {
     expect(await store.reminderMinutes(), 18 * 60);
     expect(await store.reminderEnabled(), isFalse);
   });
+
+  test('on-demand entries: one can be moved or deleted, the others stay', () async {
+    final store = IntakeStore();
+    IntakeRecord prn(int hour) => IntakeRecord(
+      day: '2026-11-27',
+      takenAt: DateTime(2026, 11, 27, hour),
+      source: IntakeSource.app,
+      treatmentId: 'prn',
+    );
+    await store.addIntake(prn(8), allowMultiple: true);
+    await store.addIntake(prn(14), allowMultiple: true);
+    await store.replaceIntake(
+      prn(8),
+      IntakeRecord(day: '2026-11-26', takenAt: DateTime(2026, 11, 26, 22), source: IntakeSource.app, treatmentId: 'prn'),
+    );
+    var all = await store.intakes();
+    expect(all.map((r) => r.takenAt.hour), [14, 22]);
+    expect(all.last.day, '2026-11-26');
+    await store.replaceIntake(prn(14), null);
+    all = await store.intakes();
+    expect(all.single.takenAt, DateTime(2026, 11, 26, 22));
+  });
 }

@@ -508,5 +508,12 @@
   "launcherAgenda": "Calendar",
   "launcherNotes": "Notes",
   "launcherWeather": "Weather",
-  "launcherCalc": "Calculator"
+  "launcherCalc": "Calculator",
+  "onDemandHistory": "Recorded doses",
+  "onDemandNone": "No dose in the last {days} days.",
+  "addPastIntake": "Add a dose taken at another time…",
+  "changeDateTime": "Change the date or time",
+  "deleteIntakeConfirm": "Delete this dose?",
+  "intakeDeleted": "Dose deleted",
+  "intakeUpdated": "Dose updated"
 }

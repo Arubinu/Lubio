@@ -170,6 +170,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   });
 
+  shot('dark_on_demand_sheet', home: () => const HomeShell(), then: (tester) async {
+    await tester.tap(find.byIcon(Icons.history_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  });
+
   shot('dark_data_settings', height: 1400, home: () => const DataSettingsPage());
 
   shot('dark_plaquette_vitd', home: () => const HomeShell(), then: (tester) async {

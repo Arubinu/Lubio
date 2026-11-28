@@ -1278,5 +1278,19 @@
   "launcherAgenda": "Agenda",
   "launcherNotes": "Notes",
   "launcherWeather": "Météo",
-  "launcherCalc": "Calculatrice"
+  "launcherCalc": "Calculatrice",
+  "onDemandHistory": "Prises enregistrées",
+  "onDemandNone": "Aucune prise sur les {days} derniers jours.",
+  "@onDemandNone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "addPastIntake": "Ajouter une prise à une autre heure…",
+  "changeDateTime": "Changer la date ou l’heure",
+  "deleteIntakeConfirm": "Supprimer cette prise ?",
+  "intakeDeleted": "Prise supprimée",
+  "intakeUpdated": "Prise modifiée"
 }

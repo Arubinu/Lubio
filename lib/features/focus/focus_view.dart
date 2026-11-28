@@ -17,6 +17,7 @@ import '../settings/permission_checklist.dart';
 import '../settings/settings_screen.dart';
 import '../supply/supply_sheet.dart';
 import '../../l10n/l10n.dart';
+import 'on_demand_sheet.dart';
 
 class FocusView extends StatelessWidget {
   const FocusView({super.key});
@@ -720,6 +721,7 @@ class _OnDemandCard extends StatelessWidget {
     final waiting = nextAt != null && s.now.isBefore(nextAt);
 
     return BentoCard(
+      onTap: () => showOnDemandSheet(context, t),
       child: Row(
         children: [
           PillTile(color: t.color, size: 40, capsule: true),
@@ -751,7 +753,11 @@ class _OnDemandCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          IconButton(
+            tooltip: context.l10n.onDemandHistory,
+            icon: Icon(Icons.history_rounded, size: 20, color: k.textSecondary),
+            onPressed: () => showOnDemandSheet(context, t),
+          ),
           ChipButton(
             label: waiting ? context.l10n.onDemandRecorded : context.l10n.onDemandAdd,
             onTap: waiting
