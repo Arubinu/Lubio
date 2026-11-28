@@ -393,6 +393,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         bigStep: _cycle.$1,
         onChanged: (v) => setState(() => _stock = v),
       ),
+      // Stock counts from the start of today: today's pill, not taken yet, is in it.
+      if (_dayInPack <= _cycle.$1) Text(context.l10n.stockIncludesToday, style: lubioText(11, color: k.textMuted)),
       Text(context.l10n.boxButtonsHint, style: lubioText(11, color: k.textMuted)),
       const SizedBox(height: 12),
       _StepperRow(

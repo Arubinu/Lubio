@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package app.lubio
+package fr.pergens.lubio
 
 import android.content.ComponentName
 import android.content.Context
@@ -78,7 +78,7 @@ class QuickTileService : TileService() {
                             e.destroy()
                         }
                     }
-                    MethodChannel(e.dartExecutor.binaryMessenger, "app.lubio/tile").setMethodCallHandler { call, result ->
+                    MethodChannel(e.dartExecutor.binaryMessenger, "fr.pergens.lubio/tile").setMethodCallHandler { call, result ->
                         result.success(null)
                         if (call.method == "done") main.post(release)
                     }

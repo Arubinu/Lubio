@@ -9,7 +9,7 @@
 
 [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-C8F169?labelColor=16181D)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-APK-C8F169?logo=android&logoColor=white&labelColor=16181D)](../../releases/latest)
-[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/lubio/app/)
+[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/Lubio/app/)
 [![38 languages](https://img.shields.io/badge/🌐-38-C8F169?labelColor=16181D)](#lubio)
 
 <sub>[English](README.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [Български](README.bg.md) · [বাংলা](README.bn.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Ελληνικά](README.el.md) · **Español** · [Eesti](README.et.md) · [فارسی](README.fa.md) · [Suomi](README.fi.md) · [Gaeilge](README.ga.md) · [हिन्दी](README.hi.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Norsk bokmål](README.nb.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [اردو](README.ur.md) · [Tiếng Việt](README.vi.md) · [中文（简体）](README.zh.md)</sub>
@@ -40,7 +40,7 @@ Lubio te recuerda tu píldora y tus tratamientos. Un toque en el recordatorio y 
 ## Instalar
 
 - **Android**: Descarga el APK de la [última versión](../../releases/latest) (`arm64-v8a` sirve para la mayoría de los teléfonos) o sigue las versiones con [Obtainium](https://obtainium.imranr.dev). Los recordatorios suenan incluso con la app cerrada.
-- **iPhone, iPad, ordenador**: Abre la [versión web](https://arubinu.github.io/lubio/app/) y añádela a la pantalla de inicio. Funciona sin conexión; sus recordatorios solo suenan mientras está abierta.
+- **iPhone, iPad, ordenador**: Abre la [versión web](https://arubinu.github.io/Lubio/app/) y añádela a la pantalla de inicio. Funciona sin conexión; sus recordatorios solo suenan mientras está abierta.
 
 ## Tus datos se quedan contigo
 

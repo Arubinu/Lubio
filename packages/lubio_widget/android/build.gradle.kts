@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-group = "app.lubio.widget"
+group = "fr.pergens.lubio.widget"
 version = "1.0"
 
 plugins {
@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "app.lubio.widget"
+    namespace = "fr.pergens.lubio.widget"
     compileSdk = 36
 
     compileOptions {

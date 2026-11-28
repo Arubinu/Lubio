@@ -700,7 +700,12 @@
   "data": "Données",
   "dataSummary": "Uniquement sur ce téléphone",
   "about": "À propos",
-  "aboutSummary": "Version 1.0 • logiciel libre, sans publicité",
+  "aboutSummary": "Version {version} • logiciel libre, sans publicité",
+  "@aboutSummary": {
+    "placeholders": {
+      "version": {"type": "String", "example": "1.0.0"}
+    }
+  },
   "disclaimer": "Lubio ne fournit aucun avis médical. En cas de doute, consultez la notice, votre pharmacien ou votre médecin.",
   "stepNotifications": "Notifications",
   "stepExact": "Heure exacte",
@@ -739,6 +744,8 @@
   "lockWhenLeaving": "Se verrouille quand on quitte l'app",
   "lockAtOnce": "Aussitôt",
   "lockNote": "Le bouton « Pris ✓ » des notifications fonctionne même quand Lubio est verrouillé. Le contenu de l'app est masqué dans l'écran des applications récentes.",
+  "widgetAliasTitle": "Alias sur le widget si verrouillé",
+  "widgetAliasSubtitle": "Tant que Lubio est verrouillé, le widget affiche les alias. Désactivé, il suit seulement le mode discret.",
   "stealthMode": "Mode discret",
   "stealthTitle": "Masquer le nom des traitements",
   "stealthSubtitle": "Affiche un alias (« Routine #01 ») dans l'app et les notifications.",
@@ -790,7 +797,12 @@
   "eraseConfirmTitle": "Tout effacer ?",
   "eraseConfirmText": "Cette action est définitive.",
   "eraseAndRestart": "Tout effacer et recommencer",
-  "aboutVersion": "Lubio 1.0",
+  "aboutVersion": "Lubio {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {"type": "String", "example": "1.0.0"}
+    }
+  },
   "aboutText": "Rappels de prise de pilule et de traitements. Logiciel libre (licence GPL-3.0), gratuit, sans publicité ni pisteur.",
   "warning": "Avertissement",
   "aboutDisclaimer": "Lubio aide à se souvenir des prises que vous avez vous-même décidées avec votre médecin. Il ne donne aucun avis médical et ne remplace ni la notice, ni votre pharmacien, ni votre médecin.",
@@ -1135,6 +1147,7 @@
   "pillsLeft": "Comprimés restants (toutes boîtes)",
   "inStockLabel": "En stock",
   "boxButtonsHint": "Les boutons « ± boîte » ajoutent ou retirent une plaquette entière.",
+  "stockIncludesToday": "Comprimé d'aujourd'hui compris.",
   "prescriptionEndOptional": "Fin de l'ordonnance (facultatif)",
   "noDate": "Aucune date",
   "rxWarnHint": "Lubio vous préviendra 14 jours avant, pour avoir le temps de la renouveler.",

@@ -9,7 +9,7 @@
 
 [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-C8F169?labelColor=16181D)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-APK-C8F169?logo=android&logoColor=white&labelColor=16181D)](../../releases/latest)
-[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/lubio/app/)
+[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/Lubio/app/)
 [![38 languages](https://img.shields.io/badge/🌐-38-C8F169?labelColor=16181D)](#lubio)
 
 <sub>[English](README.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [Български](README.bg.md) · [বাংলা](README.bn.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Ελληνικά](README.el.md) · [Español](README.es.md) · [Eesti](README.et.md) · [فارسی](README.fa.md) · [Suomi](README.fi.md) · [Gaeilge](README.ga.md) · [हिन्दी](README.hi.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · **日本語** · [한국어](README.ko.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Norsk bokmål](README.nb.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [اردو](README.ur.md) · [Tiếng Việt](README.vi.md) · [中文（简体）](README.zh.md)</sub>
@@ -40,7 +40,7 @@ Lubio はピルや薬の時間をお知らせします。リマインダーを�
 ## インストール
 
 - **Android**：[最新リリース](../../releases/latest)から APK をダウンロード（ほとんどのスマートフォンには `arm64-v8a`）、または [Obtainium](https://obtainium.imranr.dev) でリリースを追跡できます。アプリを閉じていてもリマインダーが鳴ります。
-- **iPhone, iPad, パソコン**：[ウェブアプリ](https://arubinu.github.io/lubio/app/)を開き、ホーム画面に追加してください。オフラインで動作しますが、リマインダーが鳴るのは開いている間だけです。
+- **iPhone, iPad, パソコン**：[ウェブアプリ](https://arubinu.github.io/Lubio/app/)を開き、ホーム画面に追加してください。オフラインで動作しますが、リマインダーが鳴るのは開いている間だけです。
 
 ## データはあなたの手元に
 

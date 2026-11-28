@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 README = ROOT / 'tool' / 'readme'
 # Address of the GitHub Pages site (presentation page, web app in /app/).
-SITE = 'https://arubinu.github.io/lubio/'
+SITE = 'https://arubinu.github.io/Lubio/'
 RTL = {'ar', 'fa', 'ur'}
 DEFAULT = 'en'
 # End of sentence, where it is not '.'.

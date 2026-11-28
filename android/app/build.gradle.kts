@@ -19,7 +19,7 @@ fun signing(property: String, env: String): String? =
 val releaseStoreFile = signing("storeFile", "LUBIO_KEYSTORE")
 
 android {
-    namespace = "app.lubio"
+    namespace = "fr.pergens.lubio"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // Provisional application ID: final ID to decide before the first public release.
-        applicationId = "app.lubio"
+        applicationId = "fr.pergens.lubio"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

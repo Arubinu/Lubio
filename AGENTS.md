@@ -30,7 +30,7 @@ python tool/release_notes.py check vX.Y.Z    # before tagging
 
 - Scheduling and models: `lib/core/schedule`, `lib/core/model` (pure Dart, unit-tested; any change needs tests, including time zones and DST).
 - Storage and encryption: `lib/core/intake`, `lib/core/storage`, `web/lubio_vault.js`.
-- Notifications: `lib/core/notifications`, Android side in `android/app/src/main/kotlin/app/lubio/`.
+- Notifications: `lib/core/notifications`, Android side in `android/app/src/main/kotlin/fr/pergens/lubio/`.
 - Screens: `lib/features/<screen>`.
 - Build, release and asset scripts: `tool/` (see [docs/development.md](docs/development.md) and [docs/releasing.md](docs/releasing.md)).
 

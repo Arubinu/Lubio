@@ -57,7 +57,7 @@ Future<void> quickTileTapped() async {
     await ReminderNotifications.takeFromTile();
   } finally {
     // Lets the service release this short-lived engine.
-    await const MethodChannel('app.lubio/tile').invokeMethod<void>('done').catchError((_) {});
+    await const MethodChannel('fr.pergens.lubio/tile').invokeMethod<void>('done').catchError((_) {});
   }
 }
 

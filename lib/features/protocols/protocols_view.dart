@@ -3,6 +3,8 @@
 // "Protocoles" tab: list of treatments, their settings (reminders, time,
 // stock), the "Nouveau protocole" sheet and the PDF summary export.
 
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,6 +32,14 @@ String rhythmLabel(L10n l, Treatment t) => switch (t.kind) {
   RhythmKind.prn => l.rhythmLabelPrn(t.minIntervalHours),
 };
 
+/// Saves [bytes] where the user chooses. On Android, the full content:// URI
+/// (file_picker only returns its path part, which no app can open).
+Future<String?> _saveFile(String name, String mimeType, Uint8List bytes) async {
+  if (SystemBridge.canOpenDocuments) return SystemBridge.saveDocument(name, mimeType, bytes);
+  final uri = await FilePicker.saveFile(fileName: name, bytes: bytes, mimeType: mimeType);
+  return uri?.toString();
+}
+
 Future<void> exportPdfReport(BuildContext context) async {
   final s = AppScope.of(context);
   final l = context.l10n;
@@ -46,11 +56,7 @@ Future<void> exportPdfReport(BuildContext context) async {
         person: s.multiProfile ? s.profile?.name : null,
       ),
     );
-    final uri = await FilePicker.saveFile(
-      fileName: l.reportFileName(dayKey(DateTime.now())),
-      bytes: bytes,
-      mimeType: 'application/pdf',
-    );
+    final uri = await _saveFile(l.reportFileName(dayKey(DateTime.now())), 'application/pdf', bytes);
     if (uri == null || !context.mounted) return;
     showToast(
       context,
@@ -58,7 +64,7 @@ Future<void> exportPdfReport(BuildContext context) async {
       actionLabel: SystemBridge.canOpenDocuments ? l.open : null,
       onAction: SystemBridge.canOpenDocuments
           ? () async {
-              final ok = await SystemBridge.openDocument(uri.toString(), 'application/pdf');
+              final ok = await SystemBridge.openDocument(uri, 'application/pdf');
               if (!ok && context.mounted) showToast(context, l.noAppToOpen);
             }
           : null,
@@ -83,11 +89,7 @@ Future<void> exportCsv(BuildContext context) async {
         tagLabel: (t) => journalTagLabel(l, t),
       ),
     );
-    final uri = await FilePicker.saveFile(
-      fileName: l.csvFileName(dayKey(DateTime.now())),
-      bytes: bytes,
-      mimeType: 'text/csv',
-    );
+    final uri = await _saveFile(l.csvFileName(dayKey(DateTime.now())), 'text/csv', bytes);
     if (uri == null || !context.mounted) return;
     showToast(
       context,
@@ -95,7 +97,7 @@ Future<void> exportCsv(BuildContext context) async {
       actionLabel: SystemBridge.canOpenDocuments ? l.open : null,
       onAction: SystemBridge.canOpenDocuments
           ? () async {
-              final ok = await SystemBridge.openDocument(uri.toString(), 'text/csv');
+              final ok = await SystemBridge.openDocument(uri, 'text/csv');
               if (!ok && context.mounted) showToast(context, l.noAppToOpen);
             }
           : null,
@@ -151,6 +153,8 @@ class ProtocolsView extends StatelessWidget {
           const SizedBox(height: 12),
         ],
         BentoCard(
+          // The buttons' 48 px tap targets already add 8 px above and below them.
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               Expanded(
@@ -174,7 +178,6 @@ class ProtocolsView extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ChipButton(label: 'PDF', onTap: () => exportPdfReport(context)),
-                    const SizedBox(height: 6),
                     ChipButton(label: 'CSV', onTap: () => exportCsv(context)),
                   ],
                 ),
@@ -760,6 +763,8 @@ class _AddProtocolFormState extends State<_AddProtocolForm> {
         const SizedBox(height: 6),
         GridView.count(
           crossAxisCount: 2,
+          // No padding: by default it would add the status bar height above the grid.
+          padding: EdgeInsets.zero,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 8,

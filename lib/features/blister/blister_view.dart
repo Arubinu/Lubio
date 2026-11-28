@@ -94,6 +94,8 @@ class _BlisterViewState extends State<BlisterView> {
               const SizedBox(height: 8),
               GridView.count(
                 crossAxisCount: 7,
+                // No padding: by default it would add the status bar height above the grid.
+                padding: EdgeInsets.zero,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 8,

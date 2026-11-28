@@ -96,6 +96,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   /// Web app protected by a passkey or a passphrase, not unlocked yet.
   bool vaultLocked = false;
   bool stealth = false;
+  bool widgetAliasWhenLocked = true;
   ThemeMode themeMode = ThemeMode.system;
 
   /// 'system' | 'fr' | 'en', and the language it resolves to.
@@ -235,6 +236,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     intakes = multiProfile ? [for (final r in allIntakes) if (ids.contains(r.treatmentId)) r] : allIntakes;
     journal = [for (final e in allJournal) if (mine(e.profile)) e];
     stealth = await _store.stealth();
+    widgetAliasWhenLocked = await _store.widgetAliasWhenLocked();
     remindersEnabled = await _store.reminderEnabled();
     supplyAlerts = await _store.supplyAlerts();
     yesterdayCheck = await _store.yesterdayCheck();
@@ -273,8 +275,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     loaded = true;
     notifyListeners();
     await _syncQuickTile();
-    // On the home screen: the alias when discreet or when the app is locked.
-    await HomeWidget.push(allTreatments, allIntakes, profiles, lookupL10n(locale), stealth: stealth || lockMode != LockMode.none);
+    // On the home screen: the alias when discreet, and also while the app is
+    // locked unless the user chose to follow the stealth mode only.
+    await HomeWidget.push(
+      allTreatments,
+      allIntakes,
+      profiles,
+      lookupL10n(locale),
+      stealth: stealth || (lockMode != LockMode.none && widgetAliasWhenLocked),
+    );
   }
 
   /// Label in the app language, neutral icon when disguised or discreet.
@@ -573,6 +582,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _store.setLauncherIcon(name);
     // Notification icon follows (neutral when disguised).
     await refresh(reschedule: true);
+  }
+
+  Future<void> setWidgetAliasWhenLocked(bool value) async {
+    await _store.setWidgetAliasWhenLocked(value);
+    await refresh();
   }
 
   Future<void> toggleStealth() async {

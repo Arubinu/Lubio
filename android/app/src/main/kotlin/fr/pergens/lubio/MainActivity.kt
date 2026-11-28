@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package app.lubio
+package fr.pergens.lubio
 
 import android.annotation.SuppressLint
 import android.app.StatusBarManager
@@ -15,6 +15,7 @@ import android.os.PersistableBundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
+import androidx.activity.result.contract.ActivityResultContracts
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -25,9 +26,34 @@ import io.flutter.plugin.common.MethodChannel
  * optimisation status, and shortcuts to the system settings screens.
  */
 class MainActivity : FlutterFragmentActivity() {
+    // File being saved through the system "create document" dialog.
+    private var pendingSave: Pair<ByteArray, MethodChannel.Result>? = null
+
+    private val createDocument =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+            val (bytes, result) = pendingSave ?: return@registerForActivityResult
+            pendingSave = null
+            val uri = res.data?.data
+            if (res.resultCode != RESULT_OK || uri == null) {
+                result.success(null)
+                return@registerForActivityResult
+            }
+            Thread {
+                val written = try {
+                    contentResolver.openOutputStream(uri, "w")?.use { it.write(bytes) } != null
+                } catch (e: Exception) {
+                    false
+                }
+                runOnUiThread {
+                    // The whole content:// URI, so that another app can open it.
+                    if (written) result.success(uri.toString()) else result.error("write", null, null)
+                }
+            }.start()
+        }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.lubio/system")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "fr.pergens.lubio/system")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "accentColors" -> result.success(accentColors())
@@ -65,6 +91,12 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     "launcherIcon" -> result.success(currentLauncherIcon())
                     "setLauncherIcon" -> result.success(setLauncherIcon(call.arguments as String))
+                    "saveDocument" -> saveDocument(
+                        call.argument<String>("name")!!,
+                        call.argument<String>("mime")!!,
+                        call.argument<ByteArray>("bytes")!!,
+                        result,
+                    )
                     // Open a file saved by the user (PDF summary) in another app.
                     "openDocument" -> {
                         val uri = Uri.parse(call.argument<String>("uri"))
@@ -146,6 +178,24 @@ class MainActivity : FlutterFragmentActivity() {
         val direct = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
             .setData(Uri.parse("package:$packageName"))
         return start(direct) || start(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    }
+
+    private fun saveDocument(name: String, mime: String, bytes: ByteArray, result: MethodChannel.Result) {
+        if (pendingSave != null) {
+            result.error("busy", null, null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(mime)
+            .putExtra(Intent.EXTRA_TITLE, name)
+        pendingSave = bytes to result
+        try {
+            createDocument.launch(intent)
+        } catch (e: Exception) {
+            pendingSave = null
+            result.error("unavailable", e.message, null)
+        }
     }
 
     private fun start(intent: Intent): Boolean = try {

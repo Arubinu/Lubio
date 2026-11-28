@@ -33,14 +33,14 @@ permissions:
 # APKs are built where F-Droid builds them (/home/vagrant/build/<app id>).
 # F-Droid can then check that its build is identical and ship our signature.
 env:
-  BUILD_DIR: /home/vagrant/build/app.lubio
+  BUILD_DIR: /home/vagrant/build/fr.pergens.lubio
 
 jobs:
   release:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: /home/vagrant/build/app.lubio
+        working-directory: /home/vagrant/build/fr.pergens.lubio
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:

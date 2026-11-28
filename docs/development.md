@@ -68,7 +68,7 @@ From these, the scripts make the published images:
 ## Web app
 
 ```sh
-MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --wasm --release --no-web-resources-cdn --base-href /lubio/app/
+MSYS_NO_PATHCONV=1 ./tool/flutter.sh build web --wasm --release --no-web-resources-cdn --base-href /Lubio/app/
 python tool/web_fallback_fonts.py build/web   # fallback fonts (emoji…) served by the site, not by Google
 python tool/web_offline.py build/web          # offline mode: version of the service worker
 ```

@@ -8,9 +8,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_state.dart';
 import '../../app/theme.dart';
+import '../../app/version.dart';
 import '../../core/format/format.dart';
 import '../../core/lock/app_lock.dart';
 import '../../core/notifications/reminder_notifications.dart';
+import '../../core/platform/home_widget.dart';
 import '../../core/platform/system_bridge.dart';
 import '../../core/storage/web_protection.dart';
 import '../../shared/widgets.dart';
@@ -175,7 +177,7 @@ class SettingsScreen extends StatelessWidget {
             icon: Icons.info_outline_rounded,
             color: k.textSecondary,
             title: context.l10n.about,
-            summary: context.l10n.aboutSummary,
+            summary: context.l10n.aboutSummary(appVersion),
             onTap: () => open(const AboutSettingsPage()),
           ),
           const SizedBox(height: 20),
@@ -666,6 +668,17 @@ class PrivacySettingsPage extends StatelessWidget {
                   onChanged: s.setLockDelay,
                 ),
                 const SizedBox(height: 10),
+                if (HomeWidget.supported)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(context.l10n.widgetAliasTitle),
+                    subtitle: Text(
+                      context.l10n.widgetAliasSubtitle,
+                      style: lubioText(12, color: k.textSecondary),
+                    ),
+                    value: s.widgetAliasWhenLocked,
+                    onChanged: s.setWidgetAliasWhenLocked,
+                  ),
                 Text(
                   context.l10n.lockNote,
                   style: lubioText(11, color: k.textMuted, height: 1.4),
@@ -1187,7 +1200,7 @@ class AboutSettingsPage extends StatelessWidget {
       title: context.l10n.about,
       children: [
         SettingsSection(
-          title: context.l10n.aboutVersion,
+          title: context.l10n.aboutVersion(appVersion),
           child: Text(
             context.l10n.aboutText,
             style: body,

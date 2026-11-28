@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package app.lubio
+package fr.pergens.lubio
 
 import android.content.BroadcastReceiver
 import android.content.Context

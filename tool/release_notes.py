@@ -3,7 +3,7 @@
 
     python tool/release_notes.py check v1.2.0
     python tool/release_notes.py write v1.2.0 --dist dist --cert <SHA-256> \\
-        --repo owner/lubio > notes.md
+        --repo Arubinu/Lubio > notes.md
 
 A tag is either a release (v1.2.0) or a pre-release (v1.2.0-rc.1, -beta.1):
 pubspec.yaml must say the same (version: 1.2.0-rc.1+7).
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tree_hash import tree_hash  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "app.lubio"
+APP_ID = "fr.pergens.lubio"
 # The stores read these, one file per version code (500 characters at most).
 CHANGELOG_LANGS = ("en-US", "fr-FR")
 CHANGELOG_MAX = 500
@@ -91,6 +91,9 @@ def check(tag):
     name, code = pubspec_version()
     if f"v{name}" != tag:
         raise Problem(f"tag {tag} does not match pubspec version {name}")
+    shown = re.search(r"appVersion = '([^']+)'", (ROOT / "lib/app/version.dart").read_text(encoding="utf-8"))
+    if not shown or shown.group(1) != name:
+        raise Problem(f"lib/app/version.dart does not say {name}")
     if code > VERSION_CODE_MAX:
         raise Problem(f"version code {code} is over {VERSION_CODE_MAX} (Flutter adds 1000 x ABI)")
 

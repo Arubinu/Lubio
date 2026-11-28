@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package app.lubio.widget;
+package fr.pergens.lubio.widget;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
@@ -19,7 +19,7 @@ public final class LubioWidgetPlugin implements FlutterPlugin, MethodChannel.Met
     /** Read by the widget provider of the app. */
     public static final String PREFS = "home_widget";
     public static final String KEY = "snapshot";
-    public static final String ACTION_REFRESH = "app.lubio.widget.REFRESH";
+    public static final String ACTION_REFRESH = "fr.pergens.lubio.widget.REFRESH";
 
     private MethodChannel channel;
     private Context context;
@@ -27,7 +27,7 @@ public final class LubioWidgetPlugin implements FlutterPlugin, MethodChannel.Met
     @Override
     public void onAttachedToEngine(FlutterPluginBinding binding) {
         context = binding.getApplicationContext();
-        channel = new MethodChannel(binding.getBinaryMessenger(), "app.lubio/widget");
+        channel = new MethodChannel(binding.getBinaryMessenger(), "fr.pergens.lubio/widget");
         channel.setMethodCallHandler(this);
     }
 

@@ -91,7 +91,7 @@ class HomeWidget {
       await store.intakes(),
       await store.profiles(),
       await l10nFor(await store.language()),
-      stealth: await store.stealth() || await store.lockMode() != 'none',
+      stealth: await store.stealth() || (await store.lockMode() != 'none' && await store.widgetAliasWhenLocked()),
     );
   }
 }

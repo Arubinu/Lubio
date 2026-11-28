@@ -1,11 +1,9 @@
 # Draft of the F-Droid recipe (to submit to https://gitlab.com/fdroid/fdroiddata
-# as metadata/app.lubio.yml). To adapt before submitting:
-#   - OWNER: the GitHub account of the repository;
-#   - the final application id, if it changes (file name, folder, paths);
+# as metadata/fr.pergens.lubio.yml). To adapt before submitting:
 #   - AllowedAPKSigningKeys: SHA-256 of the release certificate
 #     (apksigner verify --print-certs lubio-X.Y.Z-arm64-v8a.apk).
 #
-# Reproducible build: F-Droid builds in /home/vagrant/build/app.lubio, like the
+# Reproducible build: F-Droid builds in /home/vagrant/build/fr.pergens.lubio, like the
 # release workflow, with the same Flutter version and exactly the same command
 # (all ABIs at once: the merged manifest depends on it), then keeps one APK
 # per build entry. If its
@@ -17,21 +15,21 @@
 Categories:
   - Sports & Health
 License: GPL-3.0-or-later
-SourceCode: https://github.com/OWNER/lubio
-IssueTracker: https://github.com/OWNER/lubio/issues
-Changelog: https://github.com/OWNER/lubio/releases
+SourceCode: https://github.com/Arubinu/Lubio
+IssueTracker: https://github.com/Arubinu/Lubio/issues
+Changelog: https://github.com/Arubinu/Lubio/releases
 
 AutoName: Lubio
 
 RepoType: git
-Repo: https://github.com/OWNER/lubio.git
+Repo: https://github.com/Arubinu/Lubio.git
 
 Builds:
   - versionName: 1.0.0
     versionCode: 1001
     commit: v1.0.0
     output: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
-    binary: https://github.com/OWNER/lubio/releases/download/v%v/lubio-%v-armeabi-v7a.apk
+    binary: https://github.com/Arubinu/Lubio/releases/download/v%v/lubio-%v-armeabi-v7a.apk
     srclibs:
       - flutter@3.50.1
     prebuild:
@@ -46,7 +44,7 @@ Builds:
     versionCode: 2001
     commit: v1.0.0
     output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-    binary: https://github.com/OWNER/lubio/releases/download/v%v/lubio-%v-arm64-v8a.apk
+    binary: https://github.com/Arubinu/Lubio/releases/download/v%v/lubio-%v-arm64-v8a.apk
     srclibs:
       - flutter@3.50.1
     prebuild:
@@ -61,7 +59,7 @@ Builds:
     versionCode: 3001
     commit: v1.0.0
     output: build/app/outputs/flutter-apk/app-x86_64-release.apk
-    binary: https://github.com/OWNER/lubio/releases/download/v%v/lubio-%v-x86_64.apk
+    binary: https://github.com/Arubinu/Lubio/releases/download/v%v/lubio-%v-x86_64.apk
     srclibs:
       - flutter@3.50.1
     prebuild:

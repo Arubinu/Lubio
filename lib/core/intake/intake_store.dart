@@ -390,6 +390,12 @@ class IntakeStore {
 
   Future<void> setStealth(bool value) => _prefs.setBool(_kStealth, value);
 
+  /// Home screen widget: aliases while the app is locked (true), or the
+  /// stealth mode setting only (false).
+  Future<bool> widgetAliasWhenLocked() async => await _prefs.getBool('widget.aliasWhenLocked') ?? true;
+
+  Future<void> setWidgetAliasWhenLocked(bool value) => _prefs.setBool('widget.aliasWhenLocked', value);
+
   /// 'system' | 'light' | 'dark'
   Future<String> theme() async => await _prefs.getString(_kTheme) ?? 'system';
 

@@ -17,5 +17,5 @@ flutter:
   plugin:
     platforms:
       android:
-        package: app.lubio.widget
+        package: fr.pergens.lubio.widget
         pluginClass: LubioWidgetPlugin

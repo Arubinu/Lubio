@@ -82,7 +82,7 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
 - [x] **Fiche pour les stores alternatifs** : description, captures et notes de version au format `fastlane/metadata` (F-Droid, IzzyOnDroid).
   *Fait :* français et anglais, 7 captures, icône et bannière, régénérables avec `tool/store_listing.py`.
 - [x] **Build reproductible** pour F-Droid : leur APK identique au nôtre, donc même signature.
-  *Fait :* 0 différence entre deux builds propres dans le même dossier ; recette brouillon dans `fdroid/app.lubio.yml`.
+  *Fait :* 0 différence entre deux builds propres dans le même dossier ; recette brouillon dans `fdroid/fr.pergens.lubio.yml`.
 - [x] **Voyage / fuseau horaire** : choisir si le rappel suit l'heure locale ou garde la même heure absolue (sans rien recommander).
   *Fait :* Réglages › Voyage et fuseau horaire.
 - [x] **Prévenir avant la plaquette suivante** (option), utile aussi pour remplir un pilulier.
@@ -152,4 +152,4 @@ Vérifié par l'analyse, les tests (51) et des captures, mais **pas encore sur u
   - installation (« Ajouter à l'écran d'accueil »), ouverture hors ligne, passage à une nouvelle version ;
   - Safari (iPhone) : l'app installée a des données séparées de Safari.
   (Déjà vérifié dans Edge sans interface : clé non exportable, verrouillage par phrase, changement de clé interrompu sans perte, chargement sans aucune requête vers Google, installable sans erreur, ouverture avec le serveur coupé. Le Chrome portable échoue dans son propre stockage de cache, avant tout fichier de Lubio : à revérifier dans un Chrome installé.)
-- [ ] Choisir l'identifiant définitif de l'app (`app.lubio` est provisoire) **avant la première version publique** : il ne pourra plus changer ensuite.
+- [x] Choisir l'identifiant définitif de l'app **avant la première version publique** : `fr.pergens.lubio` (domaine pergens.fr). Il ne pourra plus changer ensuite.

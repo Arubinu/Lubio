@@ -5,7 +5,7 @@
 
 import 'package:flutter/services.dart';
 
-const _channel = MethodChannel('app.lubio/widget');
+const _channel = MethodChannel('fr.pergens.lubio/widget');
 
 /// Stores [json] for the widget and redraws it. Returns false when nothing
 /// was stored: no widget on the home screen (the data is then erased, so no

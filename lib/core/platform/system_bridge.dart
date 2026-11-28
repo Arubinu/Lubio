@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Dart side of the "app.lubio/system" channel (see MainActivity.kt).
+// Dart side of the "fr.pergens.lubio/system" channel (see MainActivity.kt).
 // Every call degrades gracefully on the web, in tests and on old Android.
 
 import 'package:flutter/foundation.dart';
@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 class SystemBridge {
   SystemBridge._();
 
-  static const _channel = MethodChannel('app.lubio/system');
+  static const _channel = MethodChannel('fr.pergens.lubio/system');
 
   static bool get _android =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -117,6 +117,11 @@ class SystemBridge {
 
   /// Whether a saved file can be opened in another app (Android only).
   static bool get canOpenDocuments => _android;
+
+  /// Saves [bytes] where the user chooses (system dialog) and returns the
+  /// file's content:// URI, for [openDocument]; null if cancelled. Android only.
+  static Future<String?> saveDocument(String name, String mimeType, Uint8List bytes) =>
+      _channel.invokeMethod<String>('saveDocument', {'name': name, 'mime': mimeType, 'bytes': bytes});
 
   /// Opens a saved file (content:// URI) in the app chosen by the user.
   static Future<bool> openDocument(String uri, String mimeType) async {

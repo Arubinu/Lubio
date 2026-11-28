@@ -9,7 +9,7 @@
 
 [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-C8F169?labelColor=16181D)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-APK-C8F169?logo=android&logoColor=white&labelColor=16181D)](../../releases/latest)
-[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/lubio/app/)
+[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/Lubio/app/)
 [![38 languages](https://img.shields.io/badge/🌐-38-C8F169?labelColor=16181D)](#lubio)
 
 <sub>[English](README.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [Български](README.bg.md) · [বাংলা](README.bn.md) · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Ελληνικά](README.el.md) · [Español](README.es.md) · [Eesti](README.et.md) · [فارسی](README.fa.md) · [Suomi](README.fi.md) · [Gaeilge](README.ga.md) · [हिन्दी](README.hi.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · **한국어** · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Norsk bokmål](README.nb.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [اردو](README.ur.md) · [Tiếng Việt](README.vi.md) · [中文（简体）](README.zh.md)</sub>
@@ -40,7 +40,7 @@ Lubio는 피임약과 복용 중인 약을 알려 줍니다. 알림을 한 번 �
 ## 설치
 
 - **Android**: [최신 릴리스](../../releases/latest)에서 APK를 내려받거나(대부분의 휴대폰은 `arm64-v8a`), [Obtainium](https://obtainium.imranr.dev)으로 릴리스를 따라가세요. 앱이 닫혀 있어도 알림이 울립니다.
-- **iPhone, iPad, 컴퓨터**: [웹 앱](https://arubinu.github.io/lubio/app/)을 열고 홈 화면에 추가하세요. 오프라인에서도 작동하지만, 알림은 열려 있을 때만 울립니다.
+- **iPhone, iPad, 컴퓨터**: [웹 앱](https://arubinu.github.io/Lubio/app/)을 열고 홈 화면에 추가하세요. 오프라인에서도 작동하지만, 알림은 열려 있을 때만 울립니다.
 
 ## 데이터는 내 곁에
 

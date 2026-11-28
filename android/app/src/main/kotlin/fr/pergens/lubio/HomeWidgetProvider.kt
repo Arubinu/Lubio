@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package app.lubio
+package fr.pergens.lubio
 
 import android.app.KeyguardManager
 import android.app.PendingIntent
@@ -11,7 +11,7 @@ import android.content.Intent
 import android.os.Build
 import android.view.View
 import android.widget.RemoteViews
-import app.lubio.widget.LubioWidgetPlugin
+import fr.pergens.lubio.widget.LubioWidgetPlugin
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -42,7 +42,7 @@ class HomeWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
-        private const val ACTION_TAKE = "app.lubio.widget.TAKE"
+        private const val ACTION_TAKE = "fr.pergens.lubio.widget.TAKE"
 
         fun refreshAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)

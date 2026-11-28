@@ -9,7 +9,7 @@
 
 [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-C8F169?labelColor=16181D)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-APK-C8F169?logo=android&logoColor=white&labelColor=16181D)](../../releases/latest)
-[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/lubio/app/)
+[![Web](https://img.shields.io/badge/web-offline-C8F169?logo=googlechrome&logoColor=white&labelColor=16181D)](https://arubinu.github.io/Lubio/app/)
 [![38 languages](https://img.shields.io/badge/🌐-38-C8F169?labelColor=16181D)](#lubio)
 
 <sub>[English](README.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [Български](README.bg.md) · **বাংলা** · [Català](README.ca.md) · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Ελληνικά](README.el.md) · [Español](README.es.md) · [Eesti](README.et.md) · [فارسی](README.fa.md) · [Suomi](README.fi.md) · [Gaeilge](README.ga.md) · [हिन्दी](README.hi.md) · [Hrvatski](README.hr.md) · [Magyar](README.hu.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Lietuvių](README.lt.md) · [Latviešu](README.lv.md) · [Norsk bokmål](README.nb.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Slovenščina](README.sl.md) · [Svenska](README.sv.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [اردو](README.ur.md) · [Tiếng Việt](README.vi.md) · [中文（简体）](README.zh.md)</sub>
@@ -40,7 +40,7 @@ Lubio আপনাকে আপনার বড়ি ও চিকিৎসা�
 ## ইনস্টল
 
 - **Android**: [সর্বশেষ রিলিজ](../../releases/latest) থেকে APK ডাউনলোড করুন (বেশিরভাগ ফোনের জন্য `arm64-v8a`), অথবা [Obtainium](https://obtainium.imranr.dev) দিয়ে রিলিজ অনুসরণ করুন। অ্যাপ বন্ধ থাকলেও রিমাইন্ডার বাজে।
-- **iPhone, iPad, কম্পিউটার**: [ওয়েব অ্যাপ](https://arubinu.github.io/lubio/app/) খুলুন, তারপর হোম স্ক্রিনে যোগ করুন। এটি অফলাইনে কাজ করে; খোলা থাকলেই কেবল এর রিমাইন্ডার বাজে।
+- **iPhone, iPad, কম্পিউটার**: [ওয়েব অ্যাপ](https://arubinu.github.io/Lubio/app/) খুলুন, তারপর হোম স্ক্রিনে যোগ করুন। এটি অফলাইনে কাজ করে; খোলা থাকলেই কেবল এর রিমাইন্ডার বাজে।
 
 ## আপনার ডেটা আপনার কাছেই থাকে
 
